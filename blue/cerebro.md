@@ -28,6 +28,12 @@ Sin contraseñas, tokens ni datos personales.
 16. Fondo ilustrado completo y animación constante por capas con código, sin Flow ni video de Gemini (Azu 28 nov: "mucho espacio vacío").
 17. Arranque suave: los primeros 3 s nunca más fuertes que el resto, sin alarma (Azu 28 nov: "me asustó").
 18. 1 remix por día a las 12:00; si las 12:00 están ocupadas, ese mismo día a las 18:00.
+19. ANTES DE TOCAR NADA (Azu 28 nov, "solo me lo digas no sirve porque sigue pasando"):
+   1. Escribir en una línea qué pidió, con sus palabras.
+   2. Listar qué se va a cambiar; cada punto tiene que salir de sus palabras.
+   3. Nunca borrar ni reemplazar nada salvo que ella lo diga. Ante duda, agregar y conservar lo viejo.
+   4. Si el mensaje se puede leer de dos formas, preguntarle antes de tocar nada.
+   5. Al mostrar el resultado, decir qué NO se tocó.
 
 ## Hecho
 | Fecha | Qué | Estado |
