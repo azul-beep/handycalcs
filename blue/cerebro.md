@@ -23,6 +23,11 @@ Sin contraseñas, tokens ni datos personales.
 11. Costo EXACTO antes de gastar créditos (27 nov: la voz Karpathy salió 1.310 en vez de ~950). Nunca dar por aprobado algo sin un sí que lo nombre.
 12. Perfil y frecuencia de Instagram: skill `perfil-instagram-viral` (sección Blue), guardada 28 nov.
 13. Serie de Claude: se recrean Shorts virales que ya funcionaron (mismos planos, tiempos, gancho y cierre), con palabras propias de Blue y solo hechos reales.
+14. REMIX = copiar lo que dicen Y lo que pasa en pantalla (Azu 28 nov, "ponelo como regla"): transcripción con tiempos + hoja visual (tabla cada 5 s, cada 1-2 s en el gancho: plano, qué se ve, carteles textuales, movimiento, efectos, ritmo; resumen del ritmo al final). Modelo: PC `investigaciones\simon-claude-code-visual.md`. Se recrea con dibujos propios.
+15. Caption con el PROMPT exacto (Azu 28 nov): "El prompt exacto está abajo 👇 guárdalo" + bloque 📋 + máx. 5 hashtags; cartel final "📌 el prompt está en la descripción".
+16. Fondo ilustrado completo y animación constante por capas con código, sin Flow ni video de Gemini (Azu 28 nov: "mucho espacio vacío").
+17. Arranque suave: los primeros 3 s nunca más fuertes que el resto, sin alarma (Azu 28 nov: "me asustó").
+18. 1 remix por día a las 12:00; si las 12:00 están ocupadas, ese mismo día a las 18:00.
 
 ## Hecho
 | Fecha | Qué | Estado |
@@ -35,8 +40,8 @@ Sin contraseñas, tokens ni datos personales.
 | 26 nov | Web del perfil nueva con menú (handycalcs #70) | Hecho |
 
 ## Remix de virales (lista: `/mnt/project-files/cuenta-ia/recrear/10-virales-claude.md`)
-- Hechos: 6, 9 "El ring" (programado mar 1 dic 12 PM) y 10 (falta música).
-- En curso: 1 "Ya no edito" (tira espera OK + voz) y 3 Karpathy (voz hecha, 1.310 créditos, 86 s; espera OK para armar).
+- Programados (28 nov): Ya no edito dom 29 18:00 · Mejóralo 100 veces (Nate Herk) lun 30 18:00 · El ring mar 1 · Claude Code 60 s mié 2 · Karpathy jue 3 · Agentes vie 4 (todos 12:00 salvo indicado, IG+FB, con prompt en el caption).
+- En curso: remix 15 "Todo Claude Code explicado" (Simon Scrapes) para sáb 5 dic: estructura + hoja visual hechas, guion y tira en armado.
 - Cada recreación tiene que verse distinta a la anterior (set, colores, subtítulos) y usar sinónimos en el guion.
 
 ## Programación
