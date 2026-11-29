@@ -6,7 +6,7 @@
   <ns0:link href="https://gethandycalcs.pages.dev/herramientas-gratis/rss.xml" rel="self" type="application/rss+xml" />
   <description>Guías en español de herramientas gratis para vender productos digitales y emprender online.</description>
   <language>es</language>
-  <lastBuildDate>Sat, 28 Nov 2026 15:01:16 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 15:01:02 +0000</lastBuildDate>
   <item>
     <title>Herramientas gratis para emprender online (guía en español)</title>
     <link>https://gethandycalcs.pages.dev/herramientas-gratis/</link>
@@ -47,5 +47,21 @@
     <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/canva-gratis.png" type="image/png" length="0" />
     <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/canva-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
   <pubDate>Sat, 28 Nov 2026 15:00:00 +0000</pubDate></item>
+  <item>
+    <title>Cómo uso Pinterest gratis para llevar visitas a mi web</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/pinterest-gratis.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/pinterest-gratis.html</guid>
+    <description>Pinterest para emprendedores: cuenta de empresa gratis, reclamar tu web y publicar pines automáticamente desde tu RSS (hasta 200 por día).</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/pinterest-gratis.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/pinterest-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate></item>
+  <item>
+    <title>Cómo uso Printify gratis para vender productos impresos</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/printify-gratis.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/printify-gratis.html</guid>
+    <description>Printify gratis: hasta 5 tiendas y diseños ilimitados, sin inventario. Cómo funciona la impresión bajo demanda, costos reales y cuándo vale Premium.</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/printify-gratis.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/printify-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate></item>
   </channel>
 </rss>

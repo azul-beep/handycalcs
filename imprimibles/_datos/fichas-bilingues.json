@@ -367,6 +367,22 @@
    "slug": "numero-12-doce-twelve",
    "alt": "Ficha para repasar el número 12, contar estrellas y escribir doce y twelve",
    "fecha": "2026-11-28"
+  },
+  {
+   "n": 48,
+   "tipo": "animal",
+   "titulo": "Tortuga en inglés: turtle – ficha para colorear y repasar",
+   "slug": "animal-tortuga-turtle",
+   "alt": "Ficha bilingüe: dibujo de la tortuga (turtle) para colorear y palabras para repasar",
+   "fecha": "2026-11-29"
+  },
+  {
+   "n": 47,
+   "tipo": "numero",
+   "titulo": "Número 13 para repasar: trece / thirteen (ficha bilingüe)",
+   "slug": "numero-13-trece-thirteen",
+   "alt": "Ficha para repasar el número 13, contar estrellas y escribir trece y thirteen",
+   "fecha": "2026-11-29"
   }
  ]
 }
