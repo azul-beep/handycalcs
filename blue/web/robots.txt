@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ir/
+
+Sitemap: https://blueautomatica.pages.dev/sitemap.xml

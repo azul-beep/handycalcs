@@ -2,7 +2,9 @@
 
 Página única con las plantillas, prompts y pasos que nombran los videos de @blue.automatica ("está en el link de mi perfil"). Cada sección se abre sola con un ancla: `#instagram`, `#pinterest`, `#herramientas`, `#etsy`, `#prompt`, `#planilla`, `#respuestas`, `#libro`, `#empezar`.
 
-GA4 y Píxel de Meta: cambiar `GA4_ID` y `PIXEL_ID` arriba de `index.html` cuando existan (solo se cargan si la persona acepta cookies).
+GA4: `G-8ELL0ZNG9Q` (propiedad "Blue en Automático", cuenta de Analytics "Skye Solutions AI" de azul canga). Píxel de Meta: cambiar `PIXEL_ID` cuando exista. Ambos se cargan solo si la persona acepta cookies.
+
+Search Console: propiedad https://blueautomatica.pages.dev/ verificada con la etiqueta `google-site-verification` del `<head>` (no borrarla). Sitemap: `sitemap.xml` (agregar acá cada página nueva). `robots.txt` apunta al sitemap.
 
 ## Paso único en Cloudflare (5 minutos)
 1. dash.cloudflare.com > Workers & Pages > Create > Pages > Connect to Git > repo `azul-beep/handycalcs`.
