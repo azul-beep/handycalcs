@@ -771,6 +771,7 @@ def etsy_activos(today):
 
 
 ETSY = []
+AMBIENTE = {}  # {id de Etsy: [fotos con ambiente]} (apps/pines_diarios.fotos_ambiente): sin foto con ambiente no hay pin
 PINES_DIARIOS = []  # los arma make_images (apps/pines_diarios.py) y van al feed.xml
 
 
@@ -837,9 +838,10 @@ def make_images(all_prods, guides_live, tools_live, today=None):
         d = ImageDraw.Draw(c)
         d.rounded_rectangle([30, 30, W - 30, H - 30], 36, outline=GOLD, width=4)
         if len(imgs) == 1:
-            im = Image.open(imgs[0]).convert('RGB').resize((860, 860))
-            m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 859, 859], 30, fill=255)
-            c.paste(im, (70, 70), m)
+            from PIL import ImageOps
+            im = ImageOps.contain(Image.open(imgs[0]).convert('RGB'), (860, 860))  # entera, sin estirar ni recortar
+            m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 30, fill=255)
+            c.paste(im, (70 + (860 - im.width) // 2, 70 + (860 - im.height) // 2), m)
         elif imgs:
             for i, f in enumerate(imgs[:4]):
                 im = Image.open(f).convert('RGB').resize((420, 420))
@@ -871,10 +873,14 @@ def make_images(all_prods, guides_live, tools_live, today=None):
         src = os.path.join(DATA, 'img', p['imagen'])
         shutil.copy(src, os.path.join(OUT, 'img', 'p', p['sku'] + '.jpg'))
         pin(os.path.join(pins_cache, p['sku'] + '.jpg'), p['short'], f"{p['kind']} · Shop on Etsy", [src])
-    for e in ETSY:  # pines de los productos reales de Etsy: foto cuadrada arriba, nombre corto abajo
+    from apps import pines_diarios
+    AMBIENTE.clear(); AMBIENTE.update(pines_diarios.fotos_ambiente(ETSY, DATA))
+    for e in ETSY:  # pines de los productos reales de Etsy: foto cuadrada arriba, nombre corto abajo (e- = portada, la usa la web)
         corto = e['titulo'].split(',')[0]
         sub = (f"${float(e['precio']):g} · Shop on Etsy" if e.get('precio') else 'Shop on Etsy')
         pin(os.path.join(pins_cache, 'e-' + e['id'] + '.jpg'), corto, sub, [e['foto']])
+        if AMBIENTE.get(e['id']):  # ea- = versión con ambiente: la única que va a Pinterest (Azu 30 nov)
+            pin(os.path.join(pins_cache, 'ea-' + e['id'] + '.jpg'), corto, sub, [AMBIENTE[e['id']][0]])
     for g, ps in guides_live:
         pin(os.path.join(pins_cache, 'g-' + g['id'] + '.jpg'), g['h1'], 'Original gift ideas, printed in the USA',
             [os.path.join(DATA, 'img', p['imagen']) for p in ps[:4]])
@@ -886,9 +892,8 @@ def make_images(all_prods, guides_live, tools_live, today=None):
     pin(os.path.join(pins_cache, 'app-diary.jpg'), 'Paw Diary: free pet diary & vet reminders', 'Walks, meds, vaccines, weight and food for dogs and cats', [])
     pin(os.path.join(pins_cache, 'app-fun.jpg'), 'Paw Party: free fun app for dogs & cats', 'Human years, names, personality quiz, pet zodiac and cards', [])
     if today:  # 2 pines nuevos por día de productos que ya están en Etsy (otra frase de búsqueda, imagen nueva)
-        from apps import pines_diarios
         paginas = {p['sku'][2:]: f"/p/{p['slug']}/" for p in all_prods if p['sku'].startswith('e-')}
-        PINES_DIARIOS[:] = pines_diarios.items_feed(ETSY, today, DATA, OUT, font, wrap, paginas)
+        PINES_DIARIOS[:] = pines_diarios.items_feed(ETSY, today, DATA, OUT, font, wrap, paginas, AMBIENTE)
     for f in os.listdir(pins_cache):
         shutil.copy(os.path.join(pins_cache, f), os.path.join(OUT, 'img', 'pin', f))
     # imagen para compartir (1200x630)
@@ -1114,8 +1119,10 @@ def build(today):
 
     items = []
     for e in ETSY:  # pin por producto real de Etsy, con link directo al listado (los del calendario ya no van al feed)
+        if not AMBIENTE.get(e['id']):  # Azu 30 nov: a Pinterest solo fotos con ambiente
+            continue
         items.append((e['live'], e['titulo'][:100].rsplit(',', 1)[0] if len(e['titulo']) > 100 else e['titulo'], e['url'],
-                      f'/img/pin/e-{e["id"]}.jpg',
+                      f'/img/pin/ea-{e["id"]}.jpg',
                       f'{e["titulo"]}. A Cozy Paws gift for dog and cat lovers. Shop it on Etsy.', 'e-' + e['id']))
     for g, ps in guides_live:
         items.append((g['live'], f'{g["h1"]}: {len(ps)} gift ideas', f'/gifts/{g["id"]}/', f'/img/pin/g-{g["id"]}.jpg', g['intro'][:300], 'g-' + g['id']))

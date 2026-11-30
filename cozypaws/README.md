@@ -10,6 +10,7 @@ Web estática (inglés, público de EE. UU.) que vive en https://cozypawsgifts.p
 - **Herramientas gratis** (`/tools/...`): edad del perro, edad del gato, cuánta comida darle al perro, generador de nombres. Traen búsquedas de Google todo el año, no solo en Navidad.
 - **feed.xml**: RSS con imagen de pin 1000x1500 por item. Pinterest lo lee y publica solo.
 - **Pines diarios** (`apps/pines_diarios.py`): además, 2 pines NUEVOS por día de productos que ya están en Etsy. Título = una frase de búsqueda del título de Etsy ("Dog Mom Christmas Sweater"), imagen nueva con esa frase arriba, link directo al listado. Lo publicado queda en `data/pines-diarios.json` (no se repite; al terminar la vuelta arranca otra con otros colores). Frases navideñas solo del 1 nov al 26 dic.
+- **Solo fotos con ambiente en Pinterest** (Azu 30 nov): cada pin de producto usa una foto de Etsy con persona, perro o casa, nunca el producto solo sobre fondo blanco o liso. La lista de fotos con ambiente de cada producto la arma todos los días crux-report (`tools/cozypaws_memoria.py`, que tiene la clave de Etsy) y la publica en thecruxreport.netlify.app/cozypaws/estadisticas/fotos-pinterest.json. Productos sin ninguna: no tienen pin; la lista para arreglarlos está en crux-report `cozypaws/estadisticas/pinterest-sin-foto.md`.
 - GA4 + Pixel de Meta con aviso de cookies (se cargan solo si la persona acepta), política de privacidad, sitemap, robots.
 
 ## Apps instalables (PWA)
