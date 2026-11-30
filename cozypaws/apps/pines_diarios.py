@@ -10,7 +10,8 @@ Cómo:
 - Se van alternando productos (frase 2 de todos, después frase 3 de todos...), así cada día salen productos distintos.
 - Lo publicado queda en data/pines-diarios.json (no se repite). Cuando se terminan las combinaciones, vuelve a empezar.
 - Después del 26 de diciembre y hasta el 31 de octubre no salen frases navideñas.
-- Link directo al listado de Etsy. Pinterest los toma del feed.xml (la cuenta ya lee ese feed).
+- El pin lleva a la página del producto en cozypawsgifts.pages.dev (botón grande a Etsy). Pinterest exige que cada
+  item del RSS lleve a la web RECLAMADA; un link directo a etsy.com puede no publicarse.
 Corre dentro de build.py (workflow cozypaws.yml, 2 PM de Utah). Sin Claude y sin tokens.
 """
 import datetime as dt
@@ -139,7 +140,7 @@ def dibujar(dst, foto, frase, precio, n, font, wrap):
     c.save(dst, 'JPEG', quality=86, optimize=True, progressive=True)
 
 
-def items_feed(etsy, hoy, data_dir, out_dir, font, wrap):
+def items_feed(etsy, hoy, data_dir, out_dir, font, wrap, paginas=None):
     """Arma las imágenes de los pines diarios y devuelve los items para feed.xml:
     (fecha, título, link, imagen, descripción, guid). Incluye los de días anteriores (el feed corta a los más nuevos)."""
     ruta = os.path.join(data_dir, 'pines-diarios.json')
@@ -151,7 +152,7 @@ def items_feed(etsy, hoy, data_dir, out_dir, font, wrap):
     items = []
     for x in log:
         e = por_id.get(x['id'])
-        if not e:
+        if not e or x['id'] not in (paginas or {}):
             continue
         nombre = f"d-{x['id']}-{slug(x['frase'])}-{x.get('vuelta', 0)}.jpg"
         dibujar(os.path.join(cache, nombre), e['foto'], x['frase'], e.get('precio'), x['n'], font, wrap)
@@ -161,7 +162,7 @@ def items_feed(etsy, hoy, data_dir, out_dir, font, wrap):
         otras = [f for f in frases(e['titulo']) if f.lower() != x['frase'].lower()][:4]
         desc = (f"{titulo}. " + (', '.join(otras) + '. ' if otras else '')
                 + 'An original Cozy Paws design, printed on demand in the USA. '
-                + 'A cozy gift for dog moms, cat lovers and pet parents. Tap to shop it on Etsy.')
-        items.append((dt.date.fromisoformat(x['fecha']), titulo[:100], e['url'], f'/img/pin/{nombre}', desc[:500],
+                + 'A cozy gift for dog moms, cat lovers and pet parents. Tap to see it and shop on Etsy.')
+        items.append((dt.date.fromisoformat(x['fecha']), titulo[:100], paginas[x['id']], f'/img/pin/{nombre}', desc[:500],
                       f"d-{x['id']}-{slug(x['frase'])}-{x.get('vuelta', 0)}"))
     return items

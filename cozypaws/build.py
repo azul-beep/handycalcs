@@ -887,7 +887,8 @@ def make_images(all_prods, guides_live, tools_live, today=None):
     pin(os.path.join(pins_cache, 'app-fun.jpg'), 'Paw Party: free fun app for dogs & cats', 'Human years, names, personality quiz, pet zodiac and cards', [])
     if today:  # 2 pines nuevos por día de productos que ya están en Etsy (otra frase de búsqueda, imagen nueva)
         from apps import pines_diarios
-        PINES_DIARIOS[:] = pines_diarios.items_feed(ETSY, today, DATA, OUT, font, wrap)
+        paginas = {p['sku'][2:]: f"/p/{p['slug']}/" for p in all_prods if p['sku'].startswith('e-')}
+        PINES_DIARIOS[:] = pines_diarios.items_feed(ETSY, today, DATA, OUT, font, wrap, paginas)
     for f in os.listdir(pins_cache):
         shutil.copy(os.path.join(pins_cache, f), os.path.join(OUT, 'img', 'pin', f))
     # imagen para compartir (1200x630)
