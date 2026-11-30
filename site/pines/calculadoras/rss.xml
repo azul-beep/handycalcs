@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Menu Price Calculator: Price a Dish from Food Cost</title>
+    <link>https://gethandycalcs.pages.dev/menu-price-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Price any dish from its plate cost and your target food cost percentage. Shows menu price, .99 price, gross profit and markup.</description>
+    <guid isPermaLink="false">handycalcs-calc-menuprice-en-a</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>WiFi QR Code Generator: Share Your WiFi Without the Password</title>
+    <link>https://gethandycalcs.pages.dev/tools/wifi-qr-code-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Make a QR code that connects guests to your WiFi with one scan. Perfect for homes, Airbnbs, cafés and offices. Free, private, printable.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwifi-en</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Calculadora de pozo de propinas: repartir por horas trabajadas</title>
     <link>https://gethandycalcs.pages.dev/es/calculadora-pozo-de-propinas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Reparte el pozo de propinas entre el personal del restaurante según las horas trabajadas. Pon el total y las horas de cada uno.</description>
@@ -40,24 +58,6 @@
     <pubDate>Sat, 28 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Calculadora para dividir la cuenta con impuesto y propina</title>
-    <link>https://gethandycalcs.pages.dev/es/calculadora-dividir-la-cuenta/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Divide la cuenta del restaurante en partes iguales con impuesto y propina. Muestra cuánto paga cada uno, redondeado para pagar en efectivo.</description>
-    <guid isPermaLink="false">handycalcs-calc-split-es-a</guid>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-split-es-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-split-es-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Sorteo de Instagram por comentarios (gratis y sin iniciar sesión)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/sorteo-instagram/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Elige un ganador al azar y justo entre los comentarios de Instagram, TikTok o Facebook. Pega los comentarios, quita repetidos y pide amigos etiquetados. Sin iniciar sesión.</description>
-    <guid isPermaLink="false">handycalcs-tool-giveaway-es</guid>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

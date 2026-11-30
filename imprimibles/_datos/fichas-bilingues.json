@@ -383,6 +383,30 @@
    "slug": "numero-13-trece-thirteen",
    "alt": "Ficha para repasar el número 13, contar estrellas y escribir trece y thirteen",
    "fecha": "2026-11-29"
+  },
+  {
+   "n": 51,
+   "tipo": "animal",
+   "titulo": "Abeja en inglés: bee – ficha para colorear y repasar",
+   "slug": "animal-abeja-bee",
+   "alt": "Ficha bilingüe: dibujo de la abeja (bee) para colorear y palabras para repasar",
+   "fecha": "2026-11-30"
+  },
+  {
+   "n": 49,
+   "tipo": "letra",
+   "titulo": "Letra M para repasar: M de mariposa / M is for mouse",
+   "slug": "letra-m",
+   "alt": "Ficha de caligrafía de la letra M mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-11-30"
+  },
+  {
+   "n": 50,
+   "tipo": "numero",
+   "titulo": "Número 14 para repasar: catorce / fourteen (ficha bilingüe)",
+   "slug": "numero-14-catorce-fourteen",
+   "alt": "Ficha para repasar el número 14, contar estrellas y escribir catorce y fourteen",
+   "fecha": "2026-11-30"
   }
  ]
 }

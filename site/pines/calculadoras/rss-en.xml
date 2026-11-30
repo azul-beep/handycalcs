@@ -6,6 +6,24 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Menu Price Calculator: Price a Dish from Food Cost</title>
+    <link>https://gethandycalcs.pages.dev/menu-price-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Price any dish from its plate cost and your target food cost percentage. Shows menu price, .99 price, gross profit and markup.</description>
+    <guid isPermaLink="false">handycalcs-calc-menuprice-en-a</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>WiFi QR Code Generator: Share Your WiFi Without the Password</title>
+    <link>https://gethandycalcs.pages.dev/tools/wifi-qr-code-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Make a QR code that connects guests to your WiFi with one scan. Perfect for homes, Airbnbs, cafés and offices. Free, private, printable.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwifi-en</guid>
+    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Tip Pool Calculator: Split Tips by Hours Worked</title>
     <link>https://gethandycalcs.pages.dev/tip-pool-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Split pooled tips between restaurant staff by hours worked. Enter the total tips and each person's hours to get every share.</description>
@@ -40,24 +58,6 @@
     <pubDate>Thu, 26 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>How to Calculate Food Cost Percentage for a Restaurant (and Price Your Menu)</title>
-    <link>https://gethandycalcs.pages.dev/guides/food-cost-percentage/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-guide</link>
-    <description>The food cost percentage formula for a single dish and for a whole month, typical targets, how to set menu prices from cost, and ways to lower food cost. Free guide with a calculator, no sign-up.</description>
-    <guid isPermaLink="false">handycalcs-guide-food-cost-percentage</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/guide-food-cost-percentage.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/guide-food-cost-percentage.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Strong Password Generator (Random, Free, Private)</title>
-    <link>https://gethandycalcs.pages.dev/tools/password-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Create strong random passwords with letters, numbers and symbols. Choose the length, avoid look-alike characters and see the strength. Nothing is sent or saved.</description>
-    <guid isPermaLink="false">handycalcs-tool-password-en</guid>
-    <pubDate>Tue, 24 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-password-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-password-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

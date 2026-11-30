@@ -6,7 +6,7 @@
   <ns0:link href="https://gethandycalcs.pages.dev/herramientas-gratis/rss.xml" rel="self" type="application/rss+xml" />
   <description>Guías en español de herramientas gratis para vender productos digitales y emprender online.</description>
   <language>es</language>
-  <lastBuildDate>Sun, 29 Nov 2026 15:01:02 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 15:00:37 +0000</lastBuildDate>
   <item>
     <title>Herramientas gratis para emprender online (guía en español)</title>
     <link>https://gethandycalcs.pages.dev/herramientas-gratis/</link>
@@ -63,5 +63,29 @@
     <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/printify-gratis.png" type="image/png" length="0" />
     <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/printify-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
   <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate></item>
+  <item>
+    <title>Etsy para vender productos digitales: lo que cuesta de verdad</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/etsy-productos-digitales.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/etsy-productos-digitales.html</guid>
+    <description>Cuánto cobra Etsy en 2026: USD 0.20 por publicación, 6.5 % por venta, procesamiento de pago y anuncios externos de 12 a 15 %. Cómo empezar con descargables.</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/etsy-productos-digitales.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/etsy-productos-digitales.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate></item>
+  <item>
+    <title>Cómo uso Amazon KDP gratis para publicar libros y cuadernos</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/amazon-kdp-gratis.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/amazon-kdp-gratis.html</guid>
+    <description>Amazon KDP en español: publicar no cuesta nada. Regalías de 35 % y 70 % en eBook, cómo funcionan los libros de tapa blanda y cómo empezar.</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/amazon-kdp-gratis.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/amazon-kdp-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate></item>
+  <item>
+    <title>Hosting gratis: Cloudflare Pages, Netlify y GitHub comparados</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/hosting-gratis-cloudflare-netlify-github.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/hosting-gratis-cloudflare-netlify-github.html</guid>
+    <description>Cómo publicar tu web gratis en 2026: límites reales de Cloudflare Pages, Netlify (300 créditos) y GitHub Pages, y cuál conviene para un negocio.</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/hosting-gratis-cloudflare-netlify-github.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/hosting-gratis-cloudflare-netlify-github.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate></item>
   </channel>
 </rss>
