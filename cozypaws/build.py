@@ -478,7 +478,7 @@ def page(path, title, desc, body, today, image=None, jsonld=None, canonical=True
     if CONFIG['pinterest_verify']:
         metas += f'<meta name="p:domain_verify" content="{E(CONFIG["pinterest_verify"])}">'
     if CONFIG['google_verify']:
-        metas += f'<meta name="google-site-verification" content="{E(CONFIG["google_verify"])}">'
+        metas += f'<meta name="google-site-verification" content="{E(CONFIG["google_verify"])}"><meta name="msvalidate.01" content="C9C47546335E33678DE455167E4CC6FD">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ''
     pin = f'<a href="{CONFIG["pinterest"]}" rel="me">Pinterest</a>' if CONFIG['pinterest'] else ''
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
