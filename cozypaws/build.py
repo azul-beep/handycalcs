@@ -977,7 +977,7 @@ def build(today):
         shop += (f'<h2>Sneak peek: dropping soon</h2><p>Five new gifts a day, starting {first.strftime("%B")} {first.day}.</p>'
                  '<div class="grid">' + ''.join(card(p, soon=f'{p["live"].strftime("%b")} {p["live"].day}') for p in upcoming) + '</div>')
     body = ('<section class="hero"><div><span class="script">Cozy Paws</span>'
-            '<p class="tag">Vintage club gifts for dogs, cats &amp; the people who love them</p>'
+            '<h1 class="tag">Vintage club gifts for dogs, cats &amp; the people who love them</h1>'
             '<p>Mugs, ornaments, cozy sweatshirts, blankets and goodies for the pets themselves. Original designs from Salt Lake City, printed on demand in the USA by our production partners.</p>'
             f'<a class="btn" href="{CONFIG["shop"]}" data-etsy="hero">Shop on Etsy</a><a class="btn ghost" href="/gifts/">Gift guides</a></div>'
             '<img src="/img/logo-ilustrado.png" alt="Cozy Paws Social Club logo: a sleeping dog and cat" width="340" height="340"></section>'
