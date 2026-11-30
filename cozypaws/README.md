@@ -9,6 +9,7 @@ Web estática (inglés, público de EE. UU.) que vive en https://cozypawsgifts.p
 - **Productos** (`/p/...`): uno por publicación de Etsy, el mismo día de su fecha en el calendario (la web se arma a las 2 PM de Utah, cuando la tanda ya está cargada). Botón "See it on Etsy".
 - **Herramientas gratis** (`/tools/...`): edad del perro, edad del gato, cuánta comida darle al perro, generador de nombres. Traen búsquedas de Google todo el año, no solo en Navidad.
 - **feed.xml**: RSS con imagen de pin 1000x1500 por item. Pinterest lo lee y publica solo.
+- **Pines diarios** (`apps/pines_diarios.py`): además, 2 pines NUEVOS por día de productos que ya están en Etsy. Título = una frase de búsqueda del título de Etsy ("Dog Mom Christmas Sweater"), imagen nueva con esa frase arriba, link directo al listado. Lo publicado queda en `data/pines-diarios.json` (no se repite; al terminar la vuelta arranca otra con otros colores). Frases navideñas solo del 1 nov al 26 dic.
 - GA4 + Pixel de Meta con aviso de cookies (se cargan solo si la persona acepta), política de privacidad, sitemap, robots.
 
 ## Apps instalables (PWA)

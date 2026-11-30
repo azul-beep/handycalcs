@@ -771,6 +771,7 @@ def etsy_activos(today):
 
 
 ETSY = []
+PINES_DIARIOS = []  # los arma make_images (apps/pines_diarios.py) y van al feed.xml
 
 
 def productos_etsy(etsy, today):
@@ -792,7 +793,7 @@ def productos_etsy(etsy, today):
     return out
 
 
-def make_images(all_prods, guides_live, tools_live):
+def make_images(all_prods, guides_live, tools_live, today=None):
     from PIL import Image, ImageDraw, ImageFont
     for sub in ('img/p', 'img/pin', 'fonts'):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
@@ -884,6 +885,10 @@ def make_images(all_prods, guides_live, tools_live):
         pin(os.path.join(pins_cache, 't-' + t['id'] + '.jpg'), t['h1'].split(':')[0], 'Free and instant at ' + CONFIG['url'].split('//')[1], [])
     pin(os.path.join(pins_cache, 'app-diary.jpg'), 'Paw Diary: free pet diary & vet reminders', 'Walks, meds, vaccines, weight and food for dogs and cats', [])
     pin(os.path.join(pins_cache, 'app-fun.jpg'), 'Paw Party: free fun app for dogs & cats', 'Human years, names, personality quiz, pet zodiac and cards', [])
+    if today:  # 2 pines nuevos por día de productos que ya están en Etsy (otra frase de búsqueda, imagen nueva)
+        from apps import pines_diarios
+        paginas = {p['sku'][2:]: f"/p/{p['slug']}/" for p in all_prods if p['sku'].startswith('e-')}
+        PINES_DIARIOS[:] = pines_diarios.items_feed(ETSY, today, DATA, OUT, font, wrap, paginas)
     for f in os.listdir(pins_cache):
         shutil.copy(os.path.join(pins_cache, f), os.path.join(OUT, 'img', 'pin', f))
     # imagen para compartir (1200x630)
@@ -941,7 +946,7 @@ def build(today):
     guides_live = [(g, guide_products(g, prods)) for g in GUIDES if g['live'] and g['live'] <= today]
     guides_live = [(g, ps) for g, ps in guides_live if ps]
     tools_live = [t for t in TOOLS if t['live'] <= today]
-    make_images(all_prods + [p for p in prods if p['sku'].startswith('e-')], guides_live, tools_live)
+    make_images(all_prods + [p for p in prods if p['sku'].startswith('e-')], guides_live, tools_live, today)
     import contenido  # posts que no son de venta e historias para redes (cozypaws/contenido.py)
     contenido.render(OUT, prods)
     import carruseles  # carruseles de Instagram y Facebook (cozypaws/carruseles.py)
@@ -1118,7 +1123,7 @@ def build(today):
         items.append((HUB['live'], f'{HUB["h1"]} {today.year}', f'/gifts/{HUB["id"]}/', f'/img/pin/g-{HUB["id"]}.jpg', HUB['intro'][:300], 'g-' + HUB['id']))
     for t in tools_live:
         items.append((t['live'], t['h1'], f'/tools/{t["id"]}/', f'/img/pin/t-{t["id"]}.jpg', t['desc'], 't-' + t['id']))
-    items += [x for x in items_apps if x[0] <= today] + seo_items + blog_items
+    items += [x for x in items_apps if x[0] <= today] + seo_items + blog_items + PINES_DIARIOS
     items.sort(key=lambda x: x[0], reverse=True)
     xi = ''
     for d, title, path, img, desc, gid in items[:60]:
