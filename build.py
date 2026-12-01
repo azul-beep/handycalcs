@@ -362,7 +362,7 @@ def footer(lang):
 <div class="fcols">{cats}</div>
 <p class="small">{u['disclaimer']}</p>
 <p class="links">{cal_foot}<a href="{p}/about/">{u['about']}</a> · <a href="{p}/privacy/">{u['privacy']}</a> · <a href="{p}/cookies/">{u['cookies']}</a> · <a href="{p}/terms/">{u['terms']}</a> · <a href="{p}/advertise/">{u['advertise']}</a> · <a href="#" data-reset-cookies>{u['cookieset']}</a></p>
-<p class="small">© {datetime.date.today().year} {E(CONFIG['name'])} · {E(CONFIG['owner'])}. {u['rights']}</p>
+<p class="small">© {datetime.date.today().year} {E(CONFIG['name'])} · {E(CONFIG['owner'])}. {u['rights']}<br>{'Website by' if lang == 'en' else 'Diseño web:'} <a href="https://skyesolutionsai.com" target="_blank" rel="noopener">Skye Solutions AI</a></p>
 </div></footer>
 <script src="/site.js?v={CSS_VER}" defer></script>
 """
