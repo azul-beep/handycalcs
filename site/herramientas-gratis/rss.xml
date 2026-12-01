@@ -6,7 +6,7 @@
   <ns0:link href="https://gethandycalcs.pages.dev/herramientas-gratis/rss.xml" rel="self" type="application/rss+xml" />
   <description>Guías en español de herramientas gratis para vender productos digitales y emprender online.</description>
   <language>es</language>
-  <lastBuildDate>Mon, 30 Nov 2026 15:00:37 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 05:22:59 +0000</lastBuildDate>
   <item>
     <title>Herramientas gratis para emprender online (guía en español)</title>
     <link>https://gethandycalcs.pages.dev/herramientas-gratis/</link>
@@ -87,5 +87,13 @@
     <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/hosting-gratis-cloudflare-netlify-github.png" type="image/png" length="0" />
     <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/hosting-gratis-cloudflare-netlify-github.png" type="image/png" medium="image" width="1000" height="1500" />
   <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate></item>
-  </channel>
+  <item>
+    <title>Cómo uso Google Analytics 4 gratis para saber qué funciona</title>
+    <link>https://gethandycalcs.pages.dev/herramientas-gratis/google-analytics-4-gratis.html</link>
+    <guid isPermaLink="true">https://gethandycalcs.pages.dev/herramientas-gratis/google-analytics-4-gratis.html</guid>
+    <description>Google Analytics 4 en español: instalarlo en tu web, cambiar la retención a 14 meses, ver de dónde vienen tus visitas y qué páginas venden.</description>
+    <enclosure url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/google-analytics-4-gratis.png" type="image/png" length="0" />
+    <ns1:content url="https://gethandycalcs.pages.dev/herramientas-gratis/img/pins/google-analytics-4-gratis.png" type="image/png" medium="image" width="1000" height="1500" />
+  <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate></item>
+</channel>
 </rss>

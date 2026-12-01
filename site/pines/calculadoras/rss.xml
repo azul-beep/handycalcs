@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Calculadora de precio de menú según el costo del plato</title>
+    <link>https://gethandycalcs.pages.dev/es/calculadora-precio-de-menu/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Calcula el precio de venta de un plato a partir del costo de ingredientes y el porcentaje de costo que quieres. Precio, ganancia y margen.</description>
+    <guid isPermaLink="false">handycalcs-calc-menuprice-es-a</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Código QR para wifi: comparte tu wifi sin dar la contraseña</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/codigo-qr-wifi/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Crea un código QR que conecta a tus invitados a tu wifi con solo escanearlo. Ideal para casas, Airbnb, cafeterías y oficinas. Gratis, privado e imprimible.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwifi-es</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Menu Price Calculator: Price a Dish from Food Cost</title>
     <link>https://gethandycalcs.pages.dev/menu-price-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Price any dish from its plate cost and your target food cost percentage. Shows menu price, .99 price, gross profit and markup.</description>
@@ -40,24 +58,6 @@
     <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Tip Pool Calculator: Split Tips by Hours Worked</title>
-    <link>https://gethandycalcs.pages.dev/tip-pool-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Split pooled tips between restaurant staff by hours worked. Enter the total tips and each person's hours to get every share.</description>
-    <guid isPermaLink="false">handycalcs-calc-tipout-en-a</guid>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-tipout-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-tipout-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Resize Image for Instagram, Facebook, YouTube and More (Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/resize-image/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Resize photos to exact pixels or by percentage, with one-tap sizes for Instagram, Stories, Facebook, YouTube and Pinterest. Free, no upload.</description>
-    <guid isPermaLink="false">handycalcs-tool-resize-en</guid>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

@@ -575,6 +575,29 @@
    "alt": "Paisaje de montañas con pinos y sol para colorear, número 10",
    "n": 50,
    "fecha": "2026-11-30"
+  },
+  {
+   "cat": "animales",
+   "k": 16,
+   "seed": 411801,
+   "tipo": "animal",
+   "clave": "cerdo",
+   "titulo": "Dibujo de cerdo para colorear",
+   "slug": "cerdo-para-colorear",
+   "alt": "Dibujo de el cerdo para colorear para niños, con el nombre en letras grandes",
+   "n": 52,
+   "fecha": "2026-12-01"
+  },
+  {
+   "cat": "geometricos",
+   "k": 11,
+   "seed": 419720,
+   "tipo": "geo_escamas",
+   "titulo": "Patrón geométrico para colorear: Escamas (11)",
+   "slug": "patron-geometrico-011",
+   "alt": "Patrón geométrico de escamas para colorear, lámina antiestrés en blanco y negro",
+   "n": 53,
+   "fecha": "2026-12-01"
   }
  ]
 }

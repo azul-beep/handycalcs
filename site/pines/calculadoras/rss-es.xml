@@ -6,6 +6,24 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Calculadora de precio de menú según el costo del plato</title>
+    <link>https://gethandycalcs.pages.dev/es/calculadora-precio-de-menu/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Calcula el precio de venta de un plato a partir del costo de ingredientes y el porcentaje de costo que quieres. Precio, ganancia y margen.</description>
+    <guid isPermaLink="false">handycalcs-calc-menuprice-es-a</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Código QR para wifi: comparte tu wifi sin dar la contraseña</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/codigo-qr-wifi/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Crea un código QR que conecta a tus invitados a tu wifi con solo escanearlo. Ideal para casas, Airbnb, cafeterías y oficinas. Gratis, privado e imprimible.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwifi-es</guid>
+    <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Calculadora de pozo de propinas: repartir por horas trabajadas</title>
     <link>https://gethandycalcs.pages.dev/es/calculadora-pozo-de-propinas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Reparte el pozo de propinas entre el personal del restaurante según las horas trabajadas. Pon el total y las horas de cada uno.</description>
@@ -40,24 +58,6 @@
     <pubDate>Fri, 27 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-giveaway-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Generador de contraseñas seguras (al azar, gratis y privado)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-contrasenas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Crea contraseñas seguras al azar con letras, números y símbolos. Elige el largo, evita caracteres parecidos y mira qué tan segura es. No se envía ni se guarda nada.</description>
-    <guid isPermaLink="false">handycalcs-tool-password-es</guid>
-    <pubDate>Wed, 25 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-password-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-password-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Ruleta de nombres: gira y elige al azar (gratis)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/ruleta-de-nombres/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Escribe nombres, gira la ruleta y obtén un ganador al azar y justo. Ideal para clases, rifas, sorteos y decidir quién empieza. Gratis.</description>
-    <guid isPermaLink="false">handycalcs-tool-wheel-es</guid>
-    <pubDate>Mon, 23 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-wheel-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-wheel-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
