@@ -1,0 +1,7 @@
+{
+  "_nota": "IDs de ad unit de A-ADS (aads.com), solo numeros. Vacio = sin banner en esa web. Lo aplica tools/aads.py al final de cada build.",
+  "handycalcs": "",
+  "cozypaws": "",
+  "linenandsage": "",
+  "blue": ""
+}

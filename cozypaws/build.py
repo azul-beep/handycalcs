@@ -1152,3 +1152,4 @@ if __name__ == '__main__':
     # fecha de Utah (America/Denver ~ UTC-7) para que el día cambie a la mañana de Azu
     hoy = dt.date.fromisoformat(a.hoy) if a.hoy else (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=7)).date()
     build(hoy)
+    import importlib.util as _iu; _s = _iu.spec_from_file_location('aads', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'aads.py')); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); _m.aplicar('cozypaws', OUT)

@@ -15,7 +15,6 @@ CONFIG = dict(
     ga4="G-794S7HWQJS",
     pixel="",          # Meta Pixel ID, digits only
     adsense="ca-pub-1174178180336933",
-    aads_unit="",      # A-ADS (aads.com) ad unit ID, digits only. Empty = no A-ADS banner. Paid in Bitcoin.
     gsc_verify="snG6WI_Ay90gukuDRtPKQLCo42mUWLXTbusn-InyaTk",
     pinterest_verify="0d47d56066e050ff1586ee7b32e60bf2",   # Pinterest "Claim website" meta tag content (p:domain_verify), only the code
     mailerlite_action="",  # MailerLite embedded form action, e.g. https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORMID/subscribe
@@ -744,35 +743,6 @@ def write(path, content):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     with open(fp, "w", encoding="utf-8") as f: f.write(content)
 
-AADS_SKIP = ("embed", "about", "privacy", "cookies", "terms", "advertise")
-
-def aads_block(unit):
-    return ('<div class="aads" style="width:100%%;margin:24px auto 0;text-align:center">'
-            '<iframe data-aa="%s" src="//acceptable.a-ads.com/%s/?size=Adaptive" title="Advertisement" loading="lazy" '
-            'style="border:0;padding:0;width:70%%;height:auto;overflow:hidden;display:block;margin:auto"></iframe></div>' % (unit, unit))
-
-def add_aads():
-    """Puts one A-ADS banner above the footer of every HTML page in site/ (all generators), except embeds and legal pages."""
-    unit = CONFIG.get("aads_unit", "").strip()
-    if not unit: return 0
-    n = 0
-    for root, _, files in os.walk(OUT):
-        rel = os.path.relpath(root, OUT).replace(os.sep, "/").split("/")
-        if rel[0] == "es": rel = rel[1:]
-        if rel and rel[0] in AADS_SKIP: continue
-        for fn in files:
-            if not fn.endswith(".html"): continue
-            fp = os.path.join(root, fn)
-            with open(fp, encoding="utf-8") as f: h = f.read()
-            if 'class="aads"' in h: continue
-            tag = "<footer" if "<footer" in h else ("</body>" if "</body>" in h else None)
-            if not tag: continue
-            i = h.find(tag)
-            h = h[:i] + aads_block(unit) + h[i:]
-            with open(fp, "w", encoding="utf-8") as f: f.write(h)
-            n += 1
-    return n
-
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -833,8 +803,7 @@ document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('
     write("/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s\n" % abs_url("/sitemap.xml"))
     if CONFIG["adsense"]:
         write("/ads.txt", "google.com, %s, DIRECT, f08c47fec0942fa0\n" % CONFIG["adsense"].replace("ca-", ""))
-    aads_n = add_aads()
-    if aads_n: print("A-ADS banner on %d pages" % aads_n)
+    import importlib.util as _iu; _s = _iu.spec_from_file_location('aads', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools', 'aads.py')); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); _m.aplicar('handycalcs', OUT)
     write("/_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
     print("Built %d pages into %s (guides %d/%d, tools %d/%d)" % (len(pages) + 1, OUT, len(ARTICLES), len(ALL_ARTICLES), len(TOOLS_LIVE), len(TL.TOOLS)))
 
