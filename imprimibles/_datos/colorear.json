@@ -598,6 +598,40 @@
    "alt": "Patrón geométrico de escamas para colorear, lámina antiestrés en blanco y negro",
    "n": 53,
    "fecha": "2026-12-01"
+  },
+  {
+   "cat": "mandalas",
+   "k": 17,
+   "seed": 427639,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 17",
+   "slug": "mandala-para-colorear-017",
+   "alt": "Mandala para colorear número 17, dibujo de líneas en blanco y negro para imprimir",
+   "n": 54,
+   "fecha": "2026-12-02"
+  },
+  {
+   "cat": "paisajes",
+   "k": 11,
+   "seed": 435558,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 11",
+   "slug": "paisaje-montana-011",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 11",
+   "n": 55,
+   "fecha": "2026-12-02"
+  },
+  {
+   "cat": "animales",
+   "k": 17,
+   "seed": 443477,
+   "tipo": "animal",
+   "clave": "pajaro",
+   "titulo": "Dibujo de pájaro para colorear",
+   "slug": "pajaro-para-colorear",
+   "alt": "Dibujo de el pájaro para colorear para niños, con el nombre en letras grandes",
+   "n": 56,
+   "fecha": "2026-12-02"
   }
  ]
 }
