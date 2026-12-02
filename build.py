@@ -803,6 +803,7 @@ document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('
     write("/robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s\n" % abs_url("/sitemap.xml"))
     if CONFIG["adsense"]:
         write("/ads.txt", "google.com, %s, DIRECT, f08c47fec0942fa0\n" % CONFIG["adsense"].replace("ca-", ""))
+    import importlib.util as _iu; _s = _iu.spec_from_file_location('aads', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools', 'aads.py')); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); _m.aplicar('handycalcs', OUT)
     write("/_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
     print("Built %d pages into %s (guides %d/%d, tools %d/%d)" % (len(pages) + 1, OUT, len(ARTICLES), len(ALL_ARTICLES), len(TOOLS_LIVE), len(TL.TOOLS)))
 

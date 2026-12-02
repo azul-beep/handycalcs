@@ -209,6 +209,7 @@ def main():
           ''.join(f'<url><loc>{CONFIG["url"]}{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls) + '</urlset>\n')
     write('/robots.txt', f'User-agent: *\nAllow: /\nSitemap: {CONFIG["url"]}/sitemap.xml\n')
     write('/404.html', page('Not found', 'Page not found', '/404', '<h1>Page not found</h1><p><a href="/">Back to Linen &amp; Sage</a></p>'))
+    import importlib.util as _iu; _s = _iu.spec_from_file_location('aads', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'aads.py')); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); _m.aplicar('linenandsage', OUT)
     if not os.environ.get('MAKE_ZIP'):
         print(f'{len(prods)} products, {len(favs)} favorites, {len(urls)} URLs ->', OUT)
         return
