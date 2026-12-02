@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa Generator | Handy Calcs</title><meta name="robots" content="noindex">
+<link rel="canonical" href="https://gethandycalcs.pages.dev/secret-santa-generator/"><link rel="stylesheet" href="/style.css?v=7">
+<style>body{background:transparent}.wrap{padding:8px}.embed-credit{text-align:center;font-size:13px;margin:8px 0}</style></head>
+<body><main class="wrap"><section class="card calc"><form data-calc="secretsanta" novalidate><div class="f"><label for="secretsanta-names">Names (one per line)</label><textarea id="secretsanta-names" data-in="names" rows="7" spellcheck="false">Emma
+Liam
+Olivia
+Noah
+Ava
+Lucas</textarea></div><div class="f"><label for="secretsanta-rules">Who should not draw each other? (optional, one pair per line)</label><textarea id="secretsanta-rules" data-in="rules" rows="3" spellcheck="false">Emma, Liam</textarea></div><div class="f"><label for="secretsanta-budget">Gift budget</label><div class="inp hp"><span class="pre">$</span><input id="secretsanta-budget" data-in="budget" type="number" inputmode="decimal" step="1" min="0" value="30"></div></div><div class="f"><label for="secretsanta-show">Show me all the pairs too?</label><div class="inp"><select id="secretsanta-show" data-in="show"><option value="no" selected>No, keep it a secret</option><option value="yes">Yes, I&#x27;m only organizing</option></select></div></div>
+<button class="btn wide" type="submit">Draw names</button></form>
+<div class="results"><h2 class="sr">Results</h2><div class="out big"><span>Draw</span><strong data-out="status" aria-live="polite">—</strong></div><div class="out"><span>Private links: send each person only theirs</span><pre data-out="links" aria-live="polite">—</pre><button type="button" class="chip" data-copy="links">Copy all links</button></div><div class="out"><span>All pairs</span><pre data-out="pairs" aria-live="polite">—</pre></div><p class="small priv">🔒 Private: everything is calculated on your device.</p></div></section>
+<p class="embed-credit"><a href="https://gethandycalcs.pages.dev/secret-santa-generator/" target="_blank" rel="noopener">Secret Santa Generator</a> · Free calculators at <a href="https://gethandycalcs.pages.dev/" target="_blank" rel="noopener">Handy Calcs</a></p>
+</main><script src="/calc.js?v=7" defer></script></body></html>

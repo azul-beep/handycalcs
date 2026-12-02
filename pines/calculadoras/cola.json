@@ -152,7 +152,7 @@
    "fecha": "2026-12-03"
   },
   {
-   "id": "calc-foodcost-es-a",
+   "id": "calc-xmas-en-a",
    "fecha": "2026-12-03"
   },
   {
@@ -160,7 +160,7 @@
    "fecha": "2026-12-04"
   },
   {
-   "id": "calc-scaler-en-a",
+   "id": "calc-xmas-es-a",
    "fecha": "2026-12-04"
   },
   {
@@ -168,7 +168,7 @@
    "fecha": "2026-12-05"
   },
   {
-   "id": "calc-scaler-es-a",
+   "id": "calc-secretsanta-en-a",
    "fecha": "2026-12-05"
   },
   {
@@ -176,7 +176,7 @@
    "fecha": "2026-12-06"
   },
   {
-   "id": "calc-cooking-en-a",
+   "id": "calc-secretsanta-es-a",
    "fecha": "2026-12-06"
   },
   {
@@ -184,7 +184,7 @@
    "fecha": "2026-12-07"
   },
   {
-   "id": "calc-cooking-es-a",
+   "id": "calc-xmasbudget-en-a",
    "fecha": "2026-12-07"
   },
   {
@@ -192,7 +192,7 @@
    "fecha": "2026-12-08"
   },
   {
-   "id": "calc-oven-en-a",
+   "id": "calc-xmasbudget-es-a",
    "fecha": "2026-12-08"
   },
   {
@@ -200,7 +200,7 @@
    "fecha": "2026-12-09"
   },
   {
-   "id": "calc-oven-es-a",
+   "id": "calc-xmas-en-b",
    "fecha": "2026-12-09"
   },
   {
@@ -208,7 +208,7 @@
    "fecha": "2026-12-10"
   },
   {
-   "id": "calc-hourly-en-a",
+   "id": "calc-xmas-es-b",
    "fecha": "2026-12-10"
   },
   {
@@ -216,7 +216,7 @@
    "fecha": "2026-12-11"
   },
   {
-   "id": "calc-hourly-es-a",
+   "id": "calc-secretsanta-en-b",
    "fecha": "2026-12-11"
   },
   {
@@ -224,7 +224,7 @@
    "fecha": "2026-12-12"
   },
   {
-   "id": "calc-salary-en-a",
+   "id": "calc-secretsanta-es-b",
    "fecha": "2026-12-12"
   },
   {
@@ -232,7 +232,7 @@
    "fecha": "2026-12-13"
   },
   {
-   "id": "calc-salary-es-a",
+   "id": "calc-xmasbudget-en-b",
    "fecha": "2026-12-13"
   },
   {
@@ -240,7 +240,7 @@
    "fecha": "2026-12-14"
   },
   {
-   "id": "calc-overtime-en-a",
+   "id": "calc-xmasbudget-es-b",
    "fecha": "2026-12-14"
   },
   {
@@ -248,7 +248,7 @@
    "fecha": "2026-12-15"
   },
   {
-   "id": "calc-overtime-es-a",
+   "id": "calc-foodcost-es-a",
    "fecha": "2026-12-15"
   },
   {
@@ -256,7 +256,7 @@
    "fecha": "2026-12-16"
   },
   {
-   "id": "calc-rule503020-en-a",
+   "id": "calc-scaler-en-a",
    "fecha": "2026-12-16"
   },
   {
@@ -264,7 +264,7 @@
    "fecha": "2026-12-17"
   },
   {
-   "id": "calc-rule503020-es-a",
+   "id": "calc-scaler-es-a",
    "fecha": "2026-12-17"
   },
   {
@@ -272,7 +272,7 @@
    "fecha": "2026-12-18"
   },
   {
-   "id": "calc-budget-en-a",
+   "id": "calc-cooking-en-a",
    "fecha": "2026-12-18"
   },
   {
@@ -280,7 +280,7 @@
    "fecha": "2026-12-19"
   },
   {
-   "id": "calc-budget-es-a",
+   "id": "calc-cooking-es-a",
    "fecha": "2026-12-19"
   },
   {
@@ -288,7 +288,7 @@
    "fecha": "2026-12-20"
   },
   {
-   "id": "calc-savings-en-a",
+   "id": "calc-oven-en-a",
    "fecha": "2026-12-20"
   },
   {
@@ -296,7 +296,7 @@
    "fecha": "2026-12-21"
   },
   {
-   "id": "calc-savings-es-a",
+   "id": "calc-oven-es-a",
    "fecha": "2026-12-21"
   },
   {
@@ -304,7 +304,7 @@
    "fecha": "2026-12-22"
   },
   {
-   "id": "calc-loan-en-a",
+   "id": "calc-hourly-en-a",
    "fecha": "2026-12-22"
   },
   {
@@ -312,7 +312,7 @@
    "fecha": "2026-12-23"
   },
   {
-   "id": "calc-loan-es-a",
+   "id": "calc-hourly-es-a",
    "fecha": "2026-12-23"
   },
   {
@@ -320,7 +320,7 @@
    "fecha": "2026-12-24"
   },
   {
-   "id": "calc-percent-en-a",
+   "id": "calc-salary-en-a",
    "fecha": "2026-12-24"
   },
   {
@@ -328,7 +328,7 @@
    "fecha": "2026-12-25"
   },
   {
-   "id": "calc-percent-es-a",
+   "id": "calc-salary-es-a",
    "fecha": "2026-12-25"
   },
   {
@@ -336,7 +336,7 @@
    "fecha": "2026-12-26"
   },
   {
-   "id": "calc-discount-en-a",
+   "id": "calc-overtime-en-a",
    "fecha": "2026-12-26"
   },
   {
@@ -344,7 +344,7 @@
    "fecha": "2026-12-27"
   },
   {
-   "id": "calc-discount-es-a",
+   "id": "calc-overtime-es-a",
    "fecha": "2026-12-27"
   },
   {
@@ -352,7 +352,7 @@
    "fecha": "2026-12-28"
   },
   {
-   "id": "calc-salestax-en-a",
+   "id": "calc-rule503020-en-a",
    "fecha": "2026-12-28"
   },
   {
@@ -360,7 +360,7 @@
    "fecha": "2026-12-29"
   },
   {
-   "id": "calc-salestax-es-a",
+   "id": "calc-rule503020-es-a",
    "fecha": "2026-12-29"
   },
   {
@@ -368,7 +368,7 @@
    "fecha": "2026-12-30"
   },
   {
-   "id": "calc-gas-en-a",
+   "id": "calc-budget-en-a",
    "fecha": "2026-12-30"
   },
   {
@@ -376,7 +376,7 @@
    "fecha": "2026-12-31"
   },
   {
-   "id": "calc-gas-es-a",
+   "id": "calc-budget-es-a",
    "fecha": "2026-12-31"
   },
   {
@@ -384,7 +384,7 @@
    "fecha": "2027-01-01"
   },
   {
-   "id": "calc-mortgage-en-a",
+   "id": "calc-savings-en-a",
    "fecha": "2027-01-01"
   },
   {
@@ -392,7 +392,7 @@
    "fecha": "2027-01-02"
   },
   {
-   "id": "calc-mortgage-es-a",
+   "id": "calc-savings-es-a",
    "fecha": "2027-01-02"
   },
   {
@@ -400,7 +400,7 @@
    "fecha": "2027-01-03"
   },
   {
-   "id": "calc-compound-en-a",
+   "id": "calc-loan-en-a",
    "fecha": "2027-01-03"
   },
   {
@@ -408,336 +408,384 @@
    "fecha": "2027-01-04"
   },
   {
-   "id": "calc-compound-es-a",
+   "id": "calc-loan-es-a",
    "fecha": "2027-01-04"
   },
   {
-   "id": "calc-autoloan-en-a",
+   "id": "calc-percent-en-a",
    "fecha": "2027-01-05"
+  },
+  {
+   "id": "calc-percent-es-a",
+   "fecha": "2027-01-05"
+  },
+  {
+   "id": "calc-discount-en-a",
+   "fecha": "2027-01-06"
+  },
+  {
+   "id": "calc-discount-es-a",
+   "fecha": "2027-01-06"
+  },
+  {
+   "id": "calc-salestax-en-a",
+   "fecha": "2027-01-07"
+  },
+  {
+   "id": "calc-salestax-es-a",
+   "fecha": "2027-01-07"
+  },
+  {
+   "id": "calc-gas-en-a",
+   "fecha": "2027-01-08"
+  },
+  {
+   "id": "calc-gas-es-a",
+   "fecha": "2027-01-08"
+  },
+  {
+   "id": "calc-mortgage-en-a",
+   "fecha": "2027-01-09"
+  },
+  {
+   "id": "calc-mortgage-es-a",
+   "fecha": "2027-01-09"
+  },
+  {
+   "id": "calc-compound-en-a",
+   "fecha": "2027-01-10"
+  },
+  {
+   "id": "calc-compound-es-a",
+   "fecha": "2027-01-10"
+  },
+  {
+   "id": "calc-autoloan-en-a",
+   "fecha": "2027-01-11"
   },
   {
    "id": "calc-autoloan-es-a",
-   "fecha": "2027-01-05"
+   "fecha": "2027-01-11"
   },
   {
    "id": "calc-ccpayoff-en-a",
-   "fecha": "2027-01-06"
+   "fecha": "2027-01-12"
   },
   {
    "id": "calc-ccpayoff-es-a",
-   "fecha": "2027-01-06"
+   "fecha": "2027-01-12"
   },
   {
    "id": "calc-timecard-en-a",
-   "fecha": "2027-01-07"
+   "fecha": "2027-01-13"
   },
   {
    "id": "calc-timecard-es-a",
-   "fecha": "2027-01-07"
+   "fecha": "2027-01-13"
   },
   {
    "id": "calc-age-en-a",
-   "fecha": "2027-01-08"
+   "fecha": "2027-01-14"
   },
   {
    "id": "calc-age-es-a",
-   "fecha": "2027-01-08"
+   "fecha": "2027-01-14"
   },
   {
    "id": "calc-datediff-en-a",
-   "fecha": "2027-01-09"
+   "fecha": "2027-01-15"
   },
   {
    "id": "calc-datediff-es-a",
-   "fecha": "2027-01-09"
+   "fecha": "2027-01-15"
   },
   {
    "id": "calc-sqft-en-a",
-   "fecha": "2027-01-10"
+   "fecha": "2027-01-16"
   },
   {
    "id": "calc-sqft-es-a",
-   "fecha": "2027-01-10"
+   "fecha": "2027-01-16"
   },
   {
    "id": "calc-bmi-en-a",
-   "fecha": "2027-01-11"
+   "fecha": "2027-01-17"
   },
   {
    "id": "calc-bmi-es-a",
-   "fecha": "2027-01-11"
+   "fecha": "2027-01-17"
   },
   {
    "id": "calc-calorie-en-a",
-   "fecha": "2027-01-12"
+   "fecha": "2027-01-18"
   },
   {
    "id": "calc-calorie-es-a",
-   "fecha": "2027-01-12"
+   "fecha": "2027-01-18"
   },
   {
    "id": "calc-gpa-en-a",
-   "fecha": "2027-01-13"
+   "fecha": "2027-01-19"
   },
   {
    "id": "calc-gpa-es-a",
-   "fecha": "2027-01-13"
+   "fecha": "2027-01-19"
   },
   {
    "id": "calc-finalgrade-en-a",
-   "fecha": "2027-01-14"
+   "fecha": "2027-01-20"
   },
   {
    "id": "calc-finalgrade-es-a",
-   "fecha": "2027-01-14"
+   "fecha": "2027-01-20"
   },
   {
    "id": "calc-tip-en-b",
-   "fecha": "2027-01-15"
+   "fecha": "2027-01-21"
   },
   {
    "id": "calc-tip-es-b",
-   "fecha": "2027-01-15"
+   "fecha": "2027-01-21"
   },
   {
    "id": "calc-split-en-b",
-   "fecha": "2027-01-16"
+   "fecha": "2027-01-22"
   },
   {
    "id": "calc-split-es-b",
-   "fecha": "2027-01-16"
+   "fecha": "2027-01-22"
   },
   {
    "id": "calc-tipout-en-b",
-   "fecha": "2027-01-17"
+   "fecha": "2027-01-23"
   },
   {
    "id": "calc-tipout-es-b",
-   "fecha": "2027-01-17"
+   "fecha": "2027-01-23"
   },
   {
    "id": "calc-menuprice-en-b",
-   "fecha": "2027-01-18"
+   "fecha": "2027-01-24"
   },
   {
    "id": "calc-menuprice-es-b",
-   "fecha": "2027-01-18"
+   "fecha": "2027-01-24"
   },
   {
    "id": "calc-foodcost-en-b",
-   "fecha": "2027-01-19"
+   "fecha": "2027-01-25"
   },
   {
    "id": "calc-foodcost-es-b",
-   "fecha": "2027-01-19"
+   "fecha": "2027-01-25"
   },
   {
    "id": "calc-scaler-en-b",
-   "fecha": "2027-01-20"
+   "fecha": "2027-01-26"
   },
   {
    "id": "calc-scaler-es-b",
-   "fecha": "2027-01-20"
+   "fecha": "2027-01-26"
   },
   {
    "id": "calc-cooking-en-b",
-   "fecha": "2027-01-21"
+   "fecha": "2027-01-27"
   },
   {
    "id": "calc-cooking-es-b",
-   "fecha": "2027-01-21"
+   "fecha": "2027-01-27"
   },
   {
    "id": "calc-oven-en-b",
-   "fecha": "2027-01-22"
+   "fecha": "2027-01-28"
   },
   {
    "id": "calc-oven-es-b",
-   "fecha": "2027-01-22"
+   "fecha": "2027-01-28"
   },
   {
    "id": "calc-hourly-en-b",
-   "fecha": "2027-01-23"
+   "fecha": "2027-01-29"
   },
   {
    "id": "calc-hourly-es-b",
-   "fecha": "2027-01-23"
+   "fecha": "2027-01-29"
   },
   {
    "id": "calc-salary-en-b",
-   "fecha": "2027-01-24"
+   "fecha": "2027-01-30"
   },
   {
    "id": "calc-salary-es-b",
-   "fecha": "2027-01-24"
+   "fecha": "2027-01-30"
   },
   {
    "id": "calc-overtime-en-b",
-   "fecha": "2027-01-25"
+   "fecha": "2027-01-31"
   },
   {
    "id": "calc-overtime-es-b",
-   "fecha": "2027-01-25"
+   "fecha": "2027-01-31"
   },
   {
    "id": "calc-rule503020-en-b",
-   "fecha": "2027-01-26"
+   "fecha": "2027-02-01"
   },
   {
    "id": "calc-rule503020-es-b",
-   "fecha": "2027-01-26"
+   "fecha": "2027-02-01"
   },
   {
    "id": "calc-budget-en-b",
-   "fecha": "2027-01-27"
+   "fecha": "2027-02-02"
   },
   {
    "id": "calc-budget-es-b",
-   "fecha": "2027-01-27"
+   "fecha": "2027-02-02"
   },
   {
    "id": "calc-savings-en-b",
-   "fecha": "2027-01-28"
+   "fecha": "2027-02-03"
   },
   {
    "id": "calc-savings-es-b",
-   "fecha": "2027-01-28"
+   "fecha": "2027-02-03"
   },
   {
    "id": "calc-loan-en-b",
-   "fecha": "2027-01-29"
+   "fecha": "2027-02-04"
   },
   {
    "id": "calc-loan-es-b",
-   "fecha": "2027-01-29"
+   "fecha": "2027-02-04"
   },
   {
    "id": "calc-percent-en-b",
-   "fecha": "2027-01-30"
+   "fecha": "2027-02-05"
   },
   {
    "id": "calc-percent-es-b",
-   "fecha": "2027-01-30"
+   "fecha": "2027-02-05"
   },
   {
    "id": "calc-discount-en-b",
-   "fecha": "2027-01-31"
+   "fecha": "2027-02-06"
   },
   {
    "id": "calc-discount-es-b",
-   "fecha": "2027-01-31"
+   "fecha": "2027-02-06"
   },
   {
    "id": "calc-salestax-en-b",
-   "fecha": "2027-02-01"
+   "fecha": "2027-02-07"
   },
   {
    "id": "calc-salestax-es-b",
-   "fecha": "2027-02-01"
+   "fecha": "2027-02-07"
   },
   {
    "id": "calc-gas-en-b",
-   "fecha": "2027-02-02"
+   "fecha": "2027-02-08"
   },
   {
    "id": "calc-gas-es-b",
-   "fecha": "2027-02-02"
+   "fecha": "2027-02-08"
   },
   {
    "id": "calc-mortgage-en-b",
-   "fecha": "2027-02-03"
+   "fecha": "2027-02-09"
   },
   {
    "id": "calc-mortgage-es-b",
-   "fecha": "2027-02-03"
+   "fecha": "2027-02-09"
   },
   {
    "id": "calc-compound-en-b",
-   "fecha": "2027-02-04"
+   "fecha": "2027-02-10"
   },
   {
    "id": "calc-compound-es-b",
-   "fecha": "2027-02-04"
+   "fecha": "2027-02-10"
   },
   {
    "id": "calc-autoloan-en-b",
-   "fecha": "2027-02-05"
+   "fecha": "2027-02-11"
   },
   {
    "id": "calc-autoloan-es-b",
-   "fecha": "2027-02-05"
+   "fecha": "2027-02-11"
   },
   {
    "id": "calc-ccpayoff-en-b",
-   "fecha": "2027-02-06"
+   "fecha": "2027-02-12"
   },
   {
    "id": "calc-ccpayoff-es-b",
-   "fecha": "2027-02-06"
+   "fecha": "2027-02-12"
   },
   {
    "id": "calc-timecard-en-b",
-   "fecha": "2027-02-07"
+   "fecha": "2027-02-13"
   },
   {
    "id": "calc-timecard-es-b",
-   "fecha": "2027-02-07"
+   "fecha": "2027-02-13"
   },
   {
    "id": "calc-age-en-b",
-   "fecha": "2027-02-08"
+   "fecha": "2027-02-14"
   },
   {
    "id": "calc-age-es-b",
-   "fecha": "2027-02-08"
+   "fecha": "2027-02-14"
   },
   {
    "id": "calc-datediff-en-b",
-   "fecha": "2027-02-09"
+   "fecha": "2027-02-15"
   },
   {
    "id": "calc-datediff-es-b",
-   "fecha": "2027-02-09"
+   "fecha": "2027-02-15"
   },
   {
    "id": "calc-sqft-en-b",
-   "fecha": "2027-02-10"
+   "fecha": "2027-02-16"
   },
   {
    "id": "calc-sqft-es-b",
-   "fecha": "2027-02-10"
+   "fecha": "2027-02-16"
   },
   {
    "id": "calc-bmi-en-b",
-   "fecha": "2027-02-11"
+   "fecha": "2027-02-17"
   },
   {
    "id": "calc-bmi-es-b",
-   "fecha": "2027-02-11"
+   "fecha": "2027-02-17"
   },
   {
    "id": "calc-calorie-en-b",
-   "fecha": "2027-02-12"
+   "fecha": "2027-02-18"
   },
   {
    "id": "calc-calorie-es-b",
-   "fecha": "2027-02-12"
+   "fecha": "2027-02-18"
   },
   {
    "id": "calc-gpa-en-b",
-   "fecha": "2027-02-13"
+   "fecha": "2027-02-19"
   },
   {
    "id": "calc-gpa-es-b",
-   "fecha": "2027-02-13"
+   "fecha": "2027-02-19"
   },
   {
    "id": "calc-finalgrade-en-b",
-   "fecha": "2027-02-14"
+   "fecha": "2027-02-20"
   },
   {
    "id": "calc-finalgrade-es-b",
-   "fecha": "2027-02-14"
+   "fecha": "2027-02-20"
   }
  ]
 }

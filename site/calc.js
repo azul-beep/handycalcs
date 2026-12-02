@@ -49,6 +49,97 @@
     var t = document.querySelectorAll('input[data-today]'); for (var i = 0; i < t.length; i++) if (!t[i].value) t[i].value = iso; })();
 
   var CALCS = {
+
+    // ---- Christmas countdown (live, see data-live)
+    xmas: function (v) {
+      var now = new Date(), y = now.getFullYear(), ev = v.event || 'dec25';
+      var md = { dec25: [11, 25], dec24: [11, 24], dec31: [11, 31], jan1: [0, 1] }[ev] || [11, 25];
+      var target = new Date(y, md[0], md[1]);
+      var endOfDay = new Date(y, md[0], md[1] + 1);
+      if (now >= endOfDay) target = new Date(y + 1, md[0], md[1]);
+      var name = { dec25: T('Christmas', 'Navidad'), dec24: T('Christmas Eve', 'Nochebuena'), dec31: T("New Year's Eve", 'Fin de año'), jan1: T("New Year's Day", 'Año Nuevo') }[ev];
+      var dateTxt = target.toLocaleDateString(LOC, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      if (now >= target) {
+        return { days: T('It\'s today! 🎄', '¡Es hoy! 🎄'), clock: (ev === 'dec25' || ev === 'dec24' ? T('Merry ', '¡Feliz ') : T('Happy ', '¡Feliz ')) + name + '!', sleeps: '0', weeks: '0', weekends: '0', weekday: dateTxt };
+      }
+      var today = new Date(y, now.getMonth(), now.getDate());
+      var d = dayDiff(today, target), ms = target - now;
+      var dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+      var sat = 0, x = new Date(today); x.setDate(x.getDate() + 1);
+      for (; x < target; x.setDate(x.getDate() + 1)) if (x.getDay() === 6) sat++;
+      if (today.getDay() === 6 || today.getDay() === 0) sat++;   // this weekend still counts
+      function p2(n) { return (n < 10 ? '0' : '') + n; }
+      return {
+        days: d === 1 ? T('1 day', '1 día') : num(d, 0) + T(' days', ' días'),
+        clock: dd + T(' d ', ' d ') + p2(hh) + ' h ' + p2(mm) + ' min ' + p2(ss) + ' s',
+        sleeps: num(d, 0),
+        weeks: Math.floor(d / 7) + T(' weeks and ', ' semanas y ') + (d % 7) + T(d % 7 === 1 ? ' day' : ' days', d % 7 === 1 ? ' día' : ' días'),
+        weekends: num(sat, 0),
+        weekday: dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)
+      };
+    },
+    // ---- Secret Santa: random draw in the browser, one private link per person (match packed in the #hash)
+    secretsanta: function (v, form) {
+      var names = [], seen = {}, dup = '';
+      String(v.names || '').split(/\n/).forEach(function (l) {
+        var n = l.replace(/\s+/g, ' ').trim(); if (!n) return;
+        var k = n.toLowerCase(); if (seen[k]) dup = n; seen[k] = 1; names.push(n);
+      });
+      var none = { links: '—', pairs: '—' };
+      if (names.length < 3) { none.status = T('Add at least 3 names.', 'Agrega al menos 3 nombres.'); return none; }
+      if (dup) { none.status = T('"' + dup + '" is in the list twice. Add a last initial to tell them apart.', '"' + dup + '" está dos veces. Agrega una inicial del apellido para diferenciarlos.'); return none; }
+      var block = {};
+      String(v.rules || '').split(/\n/).forEach(function (l) {
+        var pr = l.split(/[,;&\/+]|\s-\s|\s+y\s+|\s+and\s+/i).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+        for (var a = 0; a < pr.length; a++) for (var b = 0; b < pr.length; b++) if (a !== b) block[pr[a] + '>' + pr[b]] = 1;
+      });
+      if (!form._seed || form._fresh) { form._seed = (Math.random() * 4294967296) >>> 0; form._fresh = 0; }
+      var st = form._seed + names.length;
+      function rnd() { st |= 0; st = st + 0x6D2B79F5 | 0; var t = Math.imul(st ^ st >>> 15, 1 | st); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+      var to = null;
+      for (var tries = 0; tries < 5000 && !to; tries++) {
+        var r = names.slice();
+        for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = r[i]; r[i] = r[j]; r[j] = tmp; }
+        var ok = true;
+        for (i = 0; i < names.length && ok; i++) if (r[i] === names[i] || block[names[i].toLowerCase() + '>' + r[i].toLowerCase()]) ok = false;
+        if (ok) to = r;
+      }
+      if (!to) { none.status = T('No valid draw with those pairs. Remove a pair or add more people.', 'No hay sorteo posible con esas parejas. Quita una pareja o agrega más personas.'); return none; }
+      var base = location.origin + location.pathname, links = [], pairs = [], rows = [];
+      for (i = 0; i < names.length; i++) {
+        var data = JSON.stringify({ g: names[i], r: to[i], b: v.budget || 0, l: LANG });
+        var code = btoa(unescape(encodeURIComponent(data))).replace(/=+$/, '').split('').reverse().join('').replace(/\+/g, '-').replace(/\//g, '_');
+        links.push(names[i] + ': ' + base + '#ss=' + code);
+        rows.push([names[i], base + '#ss=' + code]);
+        pairs.push(names[i] + ' → ' + to[i]);
+      }
+      return {
+        status: T(names.length + ' people drawn. Nobody got themselves.', names.length + ' personas sorteadas. Nadie se sacó a sí mismo.'),
+        links: links.join('\n'),
+        pairs: v.show === 'yes' ? pairs.join('\n') : T('Hidden, so you can play too.', 'Ocultas, así tú también puedes jugar.'),
+        _rows: rows
+      };
+    },
+    // ---- Christmas budget
+    xmasbudget: function (v) {
+      var gifts = 0, n = 0;
+      String(v.gifts || '').split(/\n/).forEach(function (l) {
+        var m = l.replace(/,(?=\d{3}\b)/g, '').match(/(\d+(?:[.,]\d+)?)\s*\$?\s*$/);
+        if (m) { gifts += parseFloat(m[1].replace(',', '.')); n++; }
+      });
+      var parts = [[T('Gifts', 'Regalos'), gifts], [T('Dinner and parties', 'Cena y fiestas'), v.food], [T('Decorations', 'Adornos'), v.decor], [T('Wrapping, cards, shipping', 'Papel, tarjetas, envíos'), v.extras], [T('Travel', 'Viajes'), v.travel]];
+      var total = 0, i; for (i = 0; i < parts.length; i++) total += parts[i][1] || 0;
+      var left = Math.max(0, total - (v.saved || 0)), checks = Math.round(v.checks || 0);
+      var lines = [];
+      for (i = 0; i < parts.length; i++) if (parts[i][1] > 0) lines.push(parts[i][0] + ': ' + money(parts[i][1]) + ' (' + pct(parts[i][1] / total * 100, 0) + ')');
+      return {
+        total: money(total),
+        gifts: money(gifts) + (n ? T(' for ' + n + (n === 1 ? ' gift' : ' gifts') + ', average ', ' en ' + n + (n === 1 ? ' regalo' : ' regalos') + ', promedio ') + money(gifts / n) : ''),
+        left: left > 0 ? money(left) : T('Nothing: your savings cover it 🎉', 'Nada: lo ahorrado alcanza 🎉'),
+        perCheck: left <= 0 ? money(0) : (checks > 0 ? money(left / checks) : T('No paychecks left: ', 'No quedan cobros: ') + money(left) + T(' now', ' ahora')),
+        split: lines.length ? lines.join('\n') : '—'
+      };
+    },
     tip: function (v) {
       var tip = v.bill * v.tip / 100, total = v.bill + tip, p = Math.max(1, Math.round(v.people || 1));
       return { tipAmt: money(tip), total: money(total), perPerson: money(total / p), tipPerPerson: money(tip / p) };
@@ -287,10 +378,28 @@
     }
     return v;
   }
+  // Secret Santa: one row per person with "Send by WhatsApp" and "Copy link"
+  function ssRows(form, rows) {
+    var pre = form.parentNode.querySelector('[data-out="links"]'), box = form.parentNode.querySelector('.ss-list');
+    if (!pre) return;
+    if (!box) { box = document.createElement('div'); box.className = 'ss-list'; pre.parentNode.insertBefore(box, pre); pre.style.display = 'none'; }
+    box.innerHTML = '';
+    rows.forEach(function (r) {
+      var row = document.createElement('div'), nm = document.createElement('strong'), wa = document.createElement('a'), cp = document.createElement('button');
+      row.className = 'ss-row'; nm.textContent = r[0];
+      var msg = T('Hi ' + r[0] + '! This is your Secret Santa link. Open it when nobody is looking: ', '¡Hola, ' + r[0] + '! Este es tu link del amigo secreto. Ábrelo cuando nadie te esté mirando: ') + r[1];
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg); wa.target = '_blank'; wa.rel = 'noopener'; wa.className = 'chip'; wa.textContent = 'WhatsApp';
+      cp.type = 'button'; cp.className = 'chip'; cp.textContent = T('Copy link', 'Copiar link');
+      cp.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(msg); cp.textContent = T('Copied', 'Copiado'); });
+      row.appendChild(nm); row.appendChild(wa); row.appendChild(cp); box.appendChild(row);
+    });
+  }
   function run(form) {
     var fn = CALCS[form.getAttribute('data-calc')];
     if (!fn) return;
-    var out = fn(readForm(form));
+    var out = fn(readForm(form), form);
+    if (form.getAttribute('data-calc') === 'secretsanta') ssRows(form, out._rows || []);
+    delete out._rows;
     for (var k in out) {
       var el = form.parentNode.querySelector('[data-out="' + k + '"]');
       if (el) el.textContent = out[k];
@@ -301,10 +410,34 @@
     (function (f) {
       f.addEventListener('input', function () { run(f); });
       f.addEventListener('change', function () { run(f); });
-      f.addEventListener('submit', function (e) { e.preventDefault(); run(f); if (window.hcTrack) window.hcTrack(f.getAttribute('data-calc')); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); f._fresh = 1; run(f); if (window.hcTrack) window.hcTrack(f.getAttribute('data-calc')); });
       run(f);
+      if (f.getAttribute('data-live')) setInterval(function () { if (!document.hidden) run(f); }, 1000);
     })(forms[i]);
   }
+  // Secret Santa reveal: a link with #ss=... shows only that person's match
+  (function () {
+    var m = location.hash.match(/^#ss=([\w-]+)$/), calc = document.querySelector('form[data-calc="secretsanta"]');
+    if (!m || !calc) return;
+    var d;
+    try { var b = m[1].split('').reverse().join('').replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+      d = JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return; }
+    if (!d || !d.g || !d.r) return;
+    var card = document.createElement('section'); card.className = 'card ss-reveal';
+    var h = document.createElement('h2'), p = document.createElement('p'), btn = document.createElement('button'), res = document.createElement('div');
+    h.textContent = T('Hi ', '¡Hola, ') + d.g + T('! Your Secret Santa draw is ready.', '! Ya tienes tu amigo secreto.');
+    p.textContent = T('Make sure nobody is looking at your screen, then tap the button.', 'Fíjate que nadie esté mirando tu pantalla y toca el botón.');
+    btn.type = 'button'; btn.className = 'btn wide'; btn.textContent = T('Show who I got', 'Ver a quién me tocó');
+    res.className = 'out big'; res.style.display = 'none';
+    var lab = document.createElement('span'), who = document.createElement('strong');
+    lab.textContent = T('You are buying a gift for', 'Le regalas a'); who.textContent = d.r;
+    res.appendChild(lab); res.appendChild(who);
+    if (d.b > 0) { var bud = document.createElement('p'); bud.className = 'small'; bud.textContent = T('Budget: ', 'Presupuesto: ') + money(+d.b); res.appendChild(bud); }
+    btn.addEventListener('click', function () { res.style.display = ''; btn.style.display = 'none'; p.style.display = 'none'; });
+    card.appendChild(h); card.appendChild(p); card.appendChild(btn); card.appendChild(res);
+    var sec = calc.closest('section'); sec.parentNode.insertBefore(card, sec);
+    var lead = document.querySelector('p.lead'); if (lead) lead.textContent = T('Want to organize your own gift exchange? Use the generator below.', '¿Quieres organizar tu propio intercambio? Usa el sorteo de abajo.');
+  })();
   // Copy buttons
   var cps = document.querySelectorAll('[data-copy]');
   for (i = 0; i < cps.length; i++) cps[i].addEventListener('click', function () {
