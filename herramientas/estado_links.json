@@ -1,0 +1,152 @@
+{
+ "https://affiliate-program.amazon.com/help/operating/policies": {
+  "estado": 200,
+  "hash": "2fb748aa649c57d194b1f09f1a2e8079f3584386fa9f0a60cbe9b49677d855d5",
+  "revisado": "2026-12-02"
+ },
+ "https://analytics.google.com/": {
+  "estado": 200,
+  "hash": "cd23991b4e02a17e5a224a1f8265c5a187ab366b40b8f8a14608371feb8f6e25",
+  "revisado": "2026-12-02"
+ },
+ "https://blog.groupmail.io/mailerlite-free-plan-limits/": {
+  "estado": 200,
+  "hash": "1634fcda8156579d64b392f95a57b4a11307681a1e5aaa78075185d5ca64d8f4",
+  "revisado": "2026-12-02"
+ },
+ "https://business.pinterest.com/": {
+  "estado": 200,
+  "hash": "2e07dba047d78f1d29e737b587881b5ce6bdabaf003f945b4b2b61a9498d19bf",
+  "revisado": "2026-12-02"
+ },
+ "https://developers.cloudflare.com/pages/platform/limits/": {
+  "estado": 200,
+  "hash": "93ad0e1ab713a4d4e16186145a03939b9bd511bc72000c3176de9436cd99b970",
+  "revisado": "2026-12-02"
+ },
+ "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits": {
+  "estado": 200,
+  "hash": "2192f9963c2d87d3c146c8e7a7f4ae36e2361b218ab61d4f7e4a343b3fd07047",
+  "revisado": "2026-12-02"
+ },
+ "https://github.com/": {
+  "estado": 200,
+  "hash": "4bbc6404b9939579dcf2328151179ab139bf4d6289932c96acdfc13b7015a3b4",
+  "revisado": "2026-12-02"
+ },
+ "https://help.etsy.com/hc/en-us/articles/360000335987": {
+  "estado": 503,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://help.pinterest.com/en/business/article/auto-publish-pins-from-your-rss-feed": {
+  "estado": 200,
+  "hash": "fb281f264160f1ecf3dc36c2175fe7c886ea3e4ab7c8fd306ed8c75f4bb8accc",
+  "revisado": "2026-12-02"
+ },
+ "https://help.pinterest.com/en/business/article/get-a-business-account": {
+  "estado": 200,
+  "hash": "9879cd742d146b4f67f922ca888c8e7112f23e9000bb295ec87323c4c33b350a",
+  "revisado": "2026-12-02"
+ },
+ "https://kdp.amazon.com/": {
+  "estado": 200,
+  "hash": "e0d7a2d76c715fca8e27689c37f04fd9869a1a7d3fe8d409a199faa4e1437722",
+  "revisado": "2026-12-02"
+ },
+ "https://kdp.amazon.com/en_US/help/topic/G200644210": {
+  "estado": 200,
+  "hash": "8ac18e3f99ea89f51e81bbccd76e26b0fd130b87dcb9b92802425278b3185096",
+  "revisado": "2026-12-02"
+ },
+ "https://pages.cloudflare.com/": {
+  "estado": 200,
+  "hash": "779a4a57e4c25edd90d8280d43fc892fee52ecb615e9a90e408ecd3c43f249ab",
+  "revisado": "2026-12-02"
+ },
+ "https://payhip.com/": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://payhip.com/partner-program": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://payhip.com/pricing": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://printify.com/": {
+  "estado": 200,
+  "hash": "78a56b2f01c51f4ebf019859b70a3931ece590ac3a2b631cf1baf25eba34501b",
+  "revisado": "2026-12-02"
+ },
+ "https://printify.com/affiliate/": {
+  "estado": 200,
+  "hash": "0b9ce8e5a21c8cd0766eeb5b361915bddd7ca84bf6fe55a5ec39e652a3b274a5",
+  "revisado": "2026-12-02"
+ },
+ "https://printify.com/pricing/": {
+  "estado": 200,
+  "hash": "6325965281f0203070cea4edcbb0ef18a694d2261b08bd5fbd822e234e3158ea",
+  "revisado": "2026-12-02"
+ },
+ "https://support.google.com/analytics/answer/7667196?hl=en": {
+  "estado": 200,
+  "hash": "4329cff9089584a0cd63adfe0d74a5fe946dd3fc935762ead45b5b43c27668b8",
+  "revisado": "2026-12-02"
+ },
+ "https://www.canva.com/": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://www.canva.com/affiliates/": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://www.etsy.com/legal/fees/": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://www.etsy.com/sell": {
+  "estado": 403,
+  "hash": "",
+  "revisado": "2026-12-02"
+ },
+ "https://www.hostinger.com/": {
+  "estado": 200,
+  "hash": "8f64b9327138347d9e20aac6d0d4416392f80230952cfe0600e560d9dcdbf31b",
+  "revisado": "2026-12-02"
+ },
+ "https://www.mailerlite.com/": {
+  "estado": 200,
+  "hash": "4e6ea08b1bb99831eeebd3900ff402030a38f730f8a30c7236a02d0ba63584a5",
+  "revisado": "2026-12-02"
+ },
+ "https://www.mailerlite.com/affiliate": {
+  "estado": 200,
+  "hash": "efc89b5abf3510589a63c2750cfafd616e4d60ae56cf844e2e79ade2e64d3f3e",
+  "revisado": "2026-12-02"
+ },
+ "https://www.netlify.com/": {
+  "estado": 200,
+  "hash": "8e8752020451b6b44ab39d15934d283dd41e2f0c61369c4e140987844668f5f2",
+  "revisado": "2026-12-02"
+ },
+ "https://www.netlify.com/pricing/": {
+  "estado": 200,
+  "hash": "302de0c5bdd735f9a98f2861e0fc6cd2c44f7bd1cbd1fab01bcc063417e970f7",
+  "revisado": "2026-12-02"
+ },
+ "https://www.stylefactoryproductions.com/blog/canva-pro-vs-free": {
+  "estado": 200,
+  "hash": "2ee223220480102dc00fe50dc3cca6e2594783feb0b8558b687799b89b0efacd",
+  "revisado": "2026-12-02"
+ }
+}
