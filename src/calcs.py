@@ -27,6 +27,7 @@ def O(key, en, es, big=False, pre=False):
 YESNO = [("yes", "Yes", "Sí"), ("no", "No", "No")]
 
 CATS = {
+    "holiday": ("Christmas & holidays", "Navidad y fiestas"),
     "restaurant": ("Restaurant & tips", "Restaurante y propinas"),
     "kitchen": ("Kitchen & recipes", "Cocina y recetas"),
     "work": ("Work & pay", "Trabajo y sueldo"),
@@ -37,6 +38,128 @@ CATS = {
 }
 
 CALCS = [
+# ---------------------------------------------------------------- CHRISTMAS COUNTDOWN
+dict(id="xmas", cat="holiday", aff="money", season=True, live=True,
+ inputs=[S("event","Count down to","Cuenta regresiva para",[("dec25","Christmas Day (Dec 25)","Navidad (25 de dic.)"),("dec24","Christmas Eve (Dec 24)","Nochebuena (24 de dic.)"),("jan1","New Year's Day (Jan 1)","Año Nuevo (1 de ene.)"),("dec31","New Year's Eve (Dec 31)","Fin de año (31 de dic.)")],"dec25")],
+ outputs=[O("days","Days left","Días que faltan",True),O("clock","Exact time left","Tiempo exacto que falta"),O("sleeps","Sleeps left","Noches que faltan"),O("weeks","In weeks","En semanas"),O("weekends","Weekends left to shop","Fines de semana para comprar"),O("weekday","The date","La fecha")],
+ related=["xmasbudget","secretsanta","datediff"],
+ en=dict(slug="how-many-days-until-christmas", title="How Many Days Until Christmas? Live Christmas Countdown",
+  h1="How Many Days Until Christmas?", desc="Live Christmas countdown: days, hours, minutes and sleeps until December 25, plus how many weekends are left to shop. Also counts down to Christmas Eve and New Year.",
+  intro="A live countdown to December 25 that ticks every second, with the sleeps and shopping weekends left.",
+  body="""<h2>How the countdown works</h2>
+<p>It counts from this second on your device to midnight at the start of December 25 in your own time zone. If you open it on Christmas Day it says so, and from December 26 it starts counting to next year's Christmas.</p>
+<p>"Sleeps" is the number of nights left, the way kids count it. On December 24 there is one sleep left.</p>
+<h2>Weekends left to shop</h2>
+<p>This line counts the Saturdays between today and the big day. Shipping cutoffs for Christmas usually land in the third week of December, so if you are ordering online, the last weekend before Christmas is often too late for standard shipping. Check each store's cutoff date.</p>
+<h2>Christmas Eve or New Year</h2>
+<p>Change the first option to count down to Christmas Eve, New Year's Eve or New Year's Day instead. Keep the page open on a TV or a classroom projector and it updates by itself.</p>""",
+  faq=[("How many sleeps until Christmas?","Sleeps are the nights left before Christmas morning. On Christmas Eve there is one sleep left."),
+       ("How many days until Christmas?","The number at the top is today's answer, counted on your device in your time zone. It changes at midnight."),
+       ("What day of the week is Christmas this year?","The last line of the result shows the full date with the day of the week.")]),
+ es=dict(slug="cuantos-dias-faltan-para-navidad", title="¿Cuántos días faltan para Navidad? Cuenta regresiva en vivo",
+  h1="¿Cuántos días faltan para Navidad?", desc="Cuenta regresiva para Navidad en vivo: días, horas, minutos y noches que faltan para el 25 de diciembre, y cuántos fines de semana quedan para comprar regalos.",
+  intro="Una cuenta regresiva en vivo para el 25 de diciembre, segundo a segundo, con las noches y los fines de semana que quedan.",
+  body="""<h2>Cómo funciona la cuenta regresiva</h2>
+<p>Cuenta desde este segundo, en tu dispositivo, hasta la medianoche en que empieza el 25 de diciembre en tu zona horaria. Si la abres el día de Navidad te lo dice, y desde el 26 de diciembre empieza a contar para la Navidad del año siguiente.</p>
+<p>Las "noches que faltan" son las que quedan antes de la mañana de Navidad, como las cuentan los chicos. El 24 de diciembre falta una sola.</p>
+<h2>Fines de semana para comprar</h2>
+<p>Esta línea cuenta los sábados que hay entre hoy y el día elegido. Las tiendas en línea suelen cerrar los envíos para Navidad en la tercera semana de diciembre, así que el último fin de semana muchas veces ya es tarde para el envío común. Revisa la fecha límite de cada tienda.</p>
+<h2>Nochebuena o Año Nuevo</h2>
+<p>Cambia la primera opción para contar los días hasta Nochebuena, fin de año o Año Nuevo. Si la dejas abierta en un televisor o en el proyector del aula, se actualiza sola.</p>""",
+  faq=[("¿Cuántas noches faltan para Navidad?","Son las noches que quedan antes de la mañana de Navidad. En Nochebuena falta una."),
+       ("¿Cuántos días faltan para Navidad?","El número de arriba es la respuesta de hoy, contada en tu dispositivo y en tu zona horaria. Cambia a la medianoche."),
+       ("¿Qué día de la semana cae Navidad este año?","La última línea del resultado muestra la fecha completa con el día de la semana.")])),
+
+# ---------------------------------------------------------------- SECRET SANTA
+dict(id="secretsanta", cat="holiday", aff="money", season=True, copy="links",
+ btn=("Draw names","Sortear"), copy_lbl=("Copy all links","Copiar todos los links"),
+ inputs=[TA("names","Names (one per line)","Nombres (uno por línea)","Emma\nLiam\nOlivia\nNoah\nAva\nLucas","Sofía\nMateo\nValentina\nSantiago\nCamila\nDiego",7),
+         TA("rules","Who should not draw each other? (optional, one pair per line)","¿Quiénes no se pueden tocar entre sí? (opcional, una pareja por línea)","Emma, Liam","Sofía, Mateo",3),
+         N("budget","Gift budget","Presupuesto del regalo",30,"1","$"),
+         S("show","Show me all the pairs too?","¿Ver también todas las parejas?",[("no","No, keep it a secret","No, que sea secreto"),("yes","Yes, I'm only organizing","Sí, solo organizo")],"no")],
+ outputs=[O("status","Draw","Sorteo",True),O("links","Private links: send each person only theirs","Links privados: manda a cada uno solo el suyo",pre=True),O("pairs","All pairs","Todas las parejas",pre=True)],
+ related=["xmas","xmasbudget","split"],
+ en=dict(slug="secret-santa-generator", title="Secret Santa Generator: Draw Names Free, No Email or Sign-Up",
+  h1="Secret Santa Generator", desc="Free Secret Santa name drawing. Add names, block couples from drawing each other, set a budget and get a private link for each person. No email, no account.",
+  intro="Draw names for your gift exchange and get one private link per person, to send by text or WhatsApp. No emails, no account.",
+  body="""<h2>How to run your Secret Santa</h2>
+<ol><li>Write everyone's name, one per line.</li>
+<li>If a couple or two roommates should not get each other, add them as a pair in the second box.</li>
+<li>Set the budget and tap <strong>Draw names</strong>.</li>
+<li>Send each person only their own link. When they open it, they see who they are buying for, and nobody else's match.</li></ol>
+<h2>Why links instead of emails</h2>
+<p>Most Secret Santa sites ask for everyone's email address and send the results from their servers. Here the draw happens in your browser and nothing is stored anywhere. The match is packed inside each link, so the organizer can play too as long as they don't open other people's links.</p>
+<h2>Rules that keep it fair</h2>
+<ul><li>Nobody draws their own name.</li>
+<li>Pairs in the second box never get each other, in either direction.</li>
+<li>Tap Draw names again for a new draw. Old links still show the old draw, so only send links from one draw.</li></ul>
+<h2>Gift budget ideas</h2>
+<p>$20 to $30 is the most common range for office and friend groups, $50 for family. Saying the budget out loud avoids the awkward moment when one person brings a candle and another brings headphones.</p>""",
+  faq=[("Is this Secret Santa generator free?","Yes. No sign-up, no email and no limit on names."),
+       ("Can the organizer take part?","Yes. Put your own name in the list and only open your own link. You never see the other matches unless you choose to show all pairs."),
+       ("Can I stop couples from getting each other?","Yes. Add each couple as a pair in the second box, like 'Emma, Liam'. They will never draw each other.")]),
+ es=dict(slug="amigo-secreto-sorteo", title="Sorteo de amigo secreto gratis: sin email ni registro",
+  h1="Sorteo de amigo secreto", desc="Sorteo de amigo secreto (amigo invisible) gratis. Agrega los nombres, evita que las parejas se toquen, pon un presupuesto y recibe un link privado para cada persona.",
+  intro="Sortea el amigo secreto de tu intercambio de regalos y recibe un link privado para cada persona, para mandar por WhatsApp. Sin emails ni cuentas.",
+  body="""<h2>Cómo hacer el sorteo</h2>
+<ol><li>Escribe los nombres de todos, uno por línea.</li>
+<li>Si una pareja o dos hermanos no se deben tocar entre sí, agrégalos en el segundo cuadro.</li>
+<li>Pon el presupuesto y toca <strong>Sortear</strong>.</li>
+<li>Manda a cada persona solo su link. Al abrirlo ve a quién le regala, y nada más.</li></ol>
+<h2>Por qué links y no emails</h2>
+<p>La mayoría de los sitios de amigo secreto piden el email de todos y mandan los resultados desde sus servidores. Acá el sorteo se hace en tu navegador y no se guarda nada en ningún lado. El resultado va dentro de cada link, así que el que organiza también puede jugar, siempre que no abra los links de los demás.</p>
+<h2>Reglas para que sea justo</h2>
+<ul><li>Nadie se saca a sí mismo.</li>
+<li>Las parejas del segundo cuadro nunca se tocan, para ningún lado.</li>
+<li>Si tocas Sortear otra vez, sale un sorteo nuevo. Los links viejos siguen mostrando el sorteo anterior: manda solo los de un sorteo.</li></ul>
+<h2>¿Cuánto poner de presupuesto?</h2>
+<p>Entre $20 y $30 es lo más común en la oficina o con amigos, y unos $50 en familia. Decir el monto desde el principio evita que uno lleve una vela y otro unos audífonos.</p>""",
+  faq=[("¿El sorteo de amigo secreto es gratis?","Sí. Sin registro, sin email y sin límite de nombres."),
+       ("¿El que organiza puede participar?","Sí. Pon tu nombre en la lista y abre solo tu link. No ves los demás resultados salvo que elijas ver todas las parejas."),
+       ("¿Puedo evitar que una pareja se toque?","Sí. Escribe cada pareja en el segundo cuadro, por ejemplo 'Sofía, Mateo'. Nunca se van a tocar entre sí.")])),
+
+# ---------------------------------------------------------------- CHRISTMAS BUDGET
+dict(id="xmasbudget", cat="holiday", aff="money", season=True,
+ inputs=[TA("gifts","Gifts: one person per line with the amount","Regalos: una persona por línea con el monto","Mom 60\nDad 50\nSister 40\nKids 120\nOffice gift exchange 25","Mamá 60\nPapá 50\nHermana 40\nNiños 120\nAmigo secreto de la oficina 25",6),
+         N("food","Christmas dinner and parties","Cena de Navidad y fiestas",150,"1","$"),
+         N("decor","Tree, lights and decorations","Árbol, luces y adornos",60,"1","$"),
+         N("extras","Wrapping, cards and shipping","Papel de regalo, tarjetas y envíos",40,"1","$"),
+         N("travel","Travel","Viajes",0,"1","$"),
+         N("saved","Already saved for Christmas","Lo que ya tienes ahorrado",200,"1","$"),
+         N("checks","Paychecks left before Christmas","Cobros que te quedan antes de Navidad",2,"1","","0")],
+ outputs=[O("total","Total Christmas budget","Presupuesto total de Navidad",True),O("gifts","Gifts","Regalos"),O("left","Still to cover","Lo que te falta"),O("perCheck","Set aside from each paycheck","Separa de cada cobro"),O("split","Where the money goes","En qué se va la plata",pre=True)],
+ related=["xmas","secretsanta","budget"],
+ en=dict(slug="christmas-budget-calculator", title="Christmas Budget Calculator: Plan Gifts, Food and Decor",
+  h1="Christmas Budget Calculator", desc="Free Christmas budget calculator. List your gifts, add dinner, decorations and travel, and see the total, what is left to cover and how much to save from each paycheck.",
+  intro="Add up gifts, dinner, decorations and travel, and see how much to set aside from each paycheck before December 25.",
+  body="""<h2>How to use it</h2>
+<p>Write each person on a line with the amount you want to spend, for example "Mom 60". A line can be a group too, like "Kids 120". Then fill in the rest: dinner, decorations, wrapping, travel. The calculator adds it all up, takes off what you have already saved and splits the rest across your remaining paychecks.</p>
+<h2>How much do people spend on Christmas?</h2>
+<p>In the National Retail Federation's 2025 holiday survey, shoppers planned to spend about $890 per person on gifts, food, decorations and other holiday items. Gifts are usually the biggest part, around two thirds of the total.</p>
+<h2>Tips to stay on budget</h2>
+<ul><li>Set the total first and split it by person. It is much harder to cut back once the gifts are bought.</li>
+<li>Count wrapping, cards and shipping. They are small one by one and add up fast.</li>
+<li>For big families or offices, a Secret Santa with a fixed budget means one gift each instead of ten.</li>
+<li>If you use a credit card, plan to pay it in full in January. Holiday debt at 20% or more makes every gift more expensive.</li></ul>""",
+  faq=[("How much should I budget for Christmas?","Start from what you can pay in cash by December 25: what you have saved plus what you can set aside from your next paychecks. The calculator shows that number per paycheck."),
+       ("How much should I spend per person on gifts?","There is no rule. Many families pick a range like $25 to $50 per adult and more for kids. Write it per person and the calculator shows your average."),
+       ("Is my information saved?","No. Everything is calculated on your device and nothing is sent.")]),
+ es=dict(slug="presupuesto-de-navidad", title="Calculadora de presupuesto de Navidad: regalos, cena y adornos",
+  h1="Presupuesto de Navidad", desc="Calculadora de presupuesto de Navidad gratis. Anota los regalos, suma la cena, los adornos y los viajes, y mira el total, lo que te falta y cuánto ahorrar de cada cobro.",
+  intro="Suma regalos, cena, adornos y viajes, y mira cuánto separar de cada cobro antes del 25 de diciembre.",
+  body="""<h2>Cómo usarla</h2>
+<p>Escribe cada persona en una línea con lo que quieres gastar, por ejemplo "Mamá 60". También puede ser un grupo, como "Niños 120". Después completa el resto: cena, adornos, papel de regalo y viajes. La calculadora suma todo, resta lo que ya tienes ahorrado y reparte lo que falta entre los cobros que te quedan.</p>
+<h2>¿Cuánto se gasta en Navidad?</h2>
+<p>En la encuesta de fiestas 2025 de la National Retail Federation, los compradores en Estados Unidos pensaban gastar unos $890 por persona entre regalos, comida, adornos y otras cosas de las fiestas. Los regalos suelen ser la parte más grande, cerca de dos tercios del total.</p>
+<h2>Consejos para no pasarte</h2>
+<ul><li>Fija primero el total y repártelo por persona. Es mucho más difícil recortar cuando los regalos ya están comprados.</li>
+<li>Cuenta el papel de regalo, las tarjetas y los envíos. De a uno son poco, pero juntos suman.</li>
+<li>En familias grandes o en la oficina, un amigo secreto con monto fijo es un regalo por persona en vez de diez.</li>
+<li>Si usas tarjeta de crédito, planea pagarla completa en enero. Una deuda al 20% o más hace que cada regalo te salga más caro.</li></ul>""",
+  faq=[("¿Cuánto debería gastar en Navidad?","Empieza por lo que puedes pagar en efectivo hasta el 25 de diciembre: lo ahorrado más lo que puedes separar de tus próximos cobros. La calculadora te muestra ese monto por cobro."),
+       ("¿Cuánto gastar por persona en regalos?","No hay una regla. Muchas familias eligen un rango, como $25 a $50 por adulto y algo más para los niños. Anótalo por persona y verás tu promedio."),
+       ("¿Se guardan mis datos?","No. Todo se calcula en tu dispositivo y no se envía nada.")])),
+
 # ---------------------------------------------------------------- TIP
 dict(id="tip", cat="restaurant", aff="restaurant",
  inputs=[N("bill","Bill amount","Total de la cuenta",60,"0.01","$"),
