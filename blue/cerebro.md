@@ -16,7 +16,7 @@ Sin contraseñas, tokens ni datos personales.
 4. Gratis primero (Gemini). Flow o ElevenLabs solo con su sí escrito al gasto.
 5. Etiqueta "Info de IA" en cada reel. Ningún reel solo de afiliados; nombrar las plataformas usadas sin decir "afiliada".
 6. Nada de material de Cozy en Blue. Videos dinámicos, sin planos quietos, con ejemplo real y escenas nuevas (no repetir El duelo).
-7. 2 reels por día (Azu 27 nov): 1 de la serie REMIX de virales (le gustan más) + 1 de las otras series. Cada remix que Azu aprueba se programa sin volver a preguntar, en el siguiente día libre a las 12:00 (IG+FB). Investigación con Gemini Deep Research (skill `investigacion-con-gemini`: Gemini verifica sus fuentes, Claude solo critica).
+7. UN SOLO reel por día (Azu 2 dic 2026, reemplaza la regla de 2 por día del 27 nov): a las 12:00, IG+FB. Cada reel que Azu aprueba (remix u otra serie) se programa sin volver a preguntar en el siguiente día LIBRE a las 12:00. Nunca dos el mismo día. Investigación con Gemini Deep Research (skill `investigacion-con-gemini`: Gemini verifica sus fuentes, Claude solo critica).
 8. Una vez por semana: ver qué reels anduvieron mejor y hacer más de eso.
 9. Cierres sin "¿Me sigues?" (Azu 26 nov): adelanto concreto de lo que viene.
 10. Todo reel sale YA con música puesta en CapCut, sin preguntar (Azu 27 nov). Sirven temas de uso personal o comercial. Música baja bajo la voz, con fundidos.
@@ -27,7 +27,7 @@ Sin contraseñas, tokens ni datos personales.
 15. Caption con el PROMPT exacto (Azu 28 nov): "El prompt exacto está abajo 👇 guárdalo" + bloque 📋 + máx. 5 hashtags; cartel final "📌 el prompt está en la descripción".
 16. Fondo ilustrado completo y animación constante por capas con código, sin Flow ni video de Gemini (Azu 28 nov: "mucho espacio vacío").
 17. Arranque suave: los primeros 3 s nunca más fuertes que el resto, sin alarma (Azu 28 nov: "me asustó").
-18. 1 remix por día a las 12:00; si las 12:00 están ocupadas, ese mismo día a las 18:00.
+18. Si las 12:00 de un día están ocupadas, va al día siguiente libre (nunca un segundo reel el mismo día).
 19. ANTES DE TOCAR NADA (Azu 28 nov, "solo me lo digas no sirve porque sigue pasando"):
    1. Escribir en una línea qué pidió, con sus palabras.
    2. Listar qué se va a cambiar; cada punto tiene que salir de sus palabras.
