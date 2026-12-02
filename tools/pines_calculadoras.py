@@ -27,6 +27,7 @@ VENTANA = 6          # pins shown in each feed (the newest ones)
 W, H = 1000, 1500
 
 COLORS = {           # (dark, light, accent) per category, Handy Calcs teal family
+    "holiday":    ("#14532d", "#fdf8f1", "#ef4444"),
     "restaurant": ("#9a3412", "#fff7ed", "#fb923c"),
     "kitchen":    ("#854d0e", "#fefce8", "#facc15"),
     "work":       ("#1e3a8a", "#eff6ff", "#60a5fa"),
@@ -78,8 +79,13 @@ def candidates(calcs, all_articles, tools=()):
     for x in sorted(tools, key=lambda x: x["n"]):          # EN and ES of each tool, alternating boards
         for lang in ("en", "es"):
             out.append(("tool-%s-%s" % (x["id"], lang), x["live"], "tool"))
+    seasonal = [c for c in calcs if c.get("season")]      # Christmas tools: all their pins go first, before the season ends
     for v in ("a", "b"):
-        for c in calcs:
+        for c in seasonal:
+            for lang in ("en", "es"):
+                out.append(("calc-%s-%s-%s" % (c["id"], lang, v), None, "calc"))
+    for v in ("a", "b"):
+        for c in [c for c in calcs if not c.get("season")]:
             for lang in ("en", "es"):
                 out.append(("calc-%s-%s-%s" % (c["id"], lang, v), None, "calc"))
     return out
@@ -219,7 +225,7 @@ def draw_calc_a(c, lang, cats, site_host):
         d.text((140, yy + 75), wrap(d, val, fv, W - 290, 1)[0], font=fv, fill="#1c2321", anchor="lm")
         yy += 128
     d.rounded_rectangle([115, yy + 6, W - 115, yy + 86], radius=16, fill=dark)
-    d.text((W // 2, yy + 46), TXT[lang]["calc"] + "  →", font=font("black", 40), fill=light, anchor="mm")
+    d.text((W // 2, yy + 46), (c["btn"][0 if lang == "en" else 1] if c.get("btn") else TXT[lang]["calc"]) + "  →", font=font("black", 40), fill=light, anchor="mm")
     footer(d, dark, light, accent, lang, site_host)
     return im
 
