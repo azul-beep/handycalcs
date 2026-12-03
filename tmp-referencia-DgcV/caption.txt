@@ -1,0 +1,11 @@
+Cuenta: @marcos.avt (Marcos Gil | AI Clone)
+Link: https://www.instagram.com/reel/Dgc_VOZK9aN/
+Fecha: 20261202
+Likes: 864
+Comentarios: 807
+
+👉 VÍDEO para imitar cualquier animación
+
+Esta skill de Claude hace ingeniería inversa de un vídeo de motion graphics y lo reconstruye en código con hyperframes.
+
+Comenta VÍDEO para recibir el acceso a la skill
