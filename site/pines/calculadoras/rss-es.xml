@@ -6,6 +6,15 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>¿Cuántos días faltan para Navidad? Cuenta regresiva en vivo</title>
+    <link>https://gethandycalcs.pages.dev/es/cuantos-dias-faltan-para-navidad/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Cuenta regresiva para Navidad en vivo: días, horas, minutos y noches que faltan para el 25 de diciembre, y cuántos fines de semana quedan para comprar regalos.</description>
+    <guid isPermaLink="false">handycalcs-calc-xmas-es-a</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Convertir mayúsculas a minúsculas y viceversa (gratis)</title>
     <link>https://gethandycalcs.pages.dev/es/herramientas/convertir-mayusculas-minusculas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
     <description>Pasa un texto a MAYÚSCULAS, minúsculas, Tipo Título, tipo oración o aLtErNaDo con un clic. Arregla textos escritos con Bloq Mayús. Gratis.</description>
@@ -49,15 +58,6 @@
     <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-resize-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Calculadora para dividir la cuenta con impuesto y propina</title>
-    <link>https://gethandycalcs.pages.dev/es/calculadora-dividir-la-cuenta/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Divide la cuenta del restaurante en partes iguales con impuesto y propina. Muestra cuánto paga cada uno, redondeado para pagar en efectivo.</description>
-    <guid isPermaLink="false">handycalcs-calc-split-es-a</guid>
-    <pubDate>Fri, 27 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-split-es-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-split-es-a.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

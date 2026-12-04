@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Random Team Generator: Split a List Into Groups (Free)</title>
+    <link>https://gethandycalcs.pages.dev/tools/random-team-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Split a list of names into random, balanced teams or groups. Choose the number of teams or people per team. Great for classes, sports and work.</description>
+    <guid isPermaLink="false">handycalcs-tool-teams-en</guid>
+    <pubDate>Fri, 04 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>How Many Days Until Christmas? Live Christmas Countdown</title>
     <link>https://gethandycalcs.pages.dev/how-many-days-until-christmas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Live Christmas countdown: days, hours, minutes and sleeps until December 25, plus how many weekends are left to shop. Also counts down to Christmas Eve and New Year.</description>
@@ -49,15 +58,6 @@
     <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Tip Pool Calculator: Split Tips by Hours Worked</title>
-    <link>https://gethandycalcs.pages.dev/tip-pool-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Split pooled tips between restaurant staff by hours worked. Enter the total tips and each person's hours to get every share.</description>
-    <guid isPermaLink="false">handycalcs-calc-tipout-en-a</guid>
-    <pubDate>Sat, 28 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-tipout-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-tipout-en-a.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
