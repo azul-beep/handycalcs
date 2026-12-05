@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Secret Santa Generator: Draw Names Free, No Email or Sign-Up</title>
+    <link>https://gethandycalcs.pages.dev/secret-santa-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Free Secret Santa name drawing. Add names, block couples from drawing each other, set a budget and get a private link for each person. No email, no account.</description>
+    <guid isPermaLink="false">handycalcs-calc-secretsanta-en-a</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de equipos al azar: divide una lista en grupos (gratis)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-equipos/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Divide una lista de nombres en equipos o grupos al azar y parejos. Elige la cantidad de equipos o de personas por equipo. Ideal para clases, deportes y trabajo.</description>
+    <guid isPermaLink="false">handycalcs-tool-teams-es</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>¿Cuántos días faltan para Navidad? Cuenta regresiva en vivo</title>
     <link>https://gethandycalcs.pages.dev/es/cuantos-dias-faltan-para-navidad/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Cuenta regresiva para Navidad en vivo: días, horas, minutos y noches que faltan para el 25 de diciembre, y cuántos fines de semana quedan para comprar regalos.</description>
@@ -40,24 +58,6 @@
     <pubDate>Thu, 03 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Food Cost Percentage Calculator for Restaurants</title>
-    <link>https://gethandycalcs.pages.dev/food-cost-percentage-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Calculate your restaurant's food cost percentage from inventory, purchases and sales. See your cost of goods sold and if it is healthy.</description>
-    <guid isPermaLink="false">handycalcs-calc-foodcost-en-a</guid>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Case Converter: UPPERCASE, lowercase, Title Case (Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/case-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Change text to UPPERCASE, lowercase, Title Case, Sentence case or aLtErNaTiNg in one click. Fix text typed with Caps Lock on. Free.</description>
-    <guid isPermaLink="false">handycalcs-tool-case-en</guid>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

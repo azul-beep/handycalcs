@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Secret Santa Generator: Draw Names Free, No Email or Sign-Up</title>
+    <link>https://gethandycalcs.pages.dev/secret-santa-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Free Secret Santa name drawing. Add names, block couples from drawing each other, set a budget and get a private link for each person. No email, no account.</description>
+    <guid isPermaLink="false">handycalcs-calc-secretsanta-en-a</guid>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Random Team Generator: Split a List Into Groups (Free)</title>
     <link>https://gethandycalcs.pages.dev/tools/random-team-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
     <description>Split a list of names into random, balanced teams or groups. Choose the number of teams or people per team. Great for classes, sports and work.</description>
@@ -49,15 +58,6 @@
     <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>WiFi QR Code Generator: Share Your WiFi Without the Password</title>
-    <link>https://gethandycalcs.pages.dev/tools/wifi-qr-code-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Make a QR code that connects guests to your WiFi with one scan. Perfect for homes, Airbnbs, cafés and offices. Free, private, printable.</description>
-    <guid isPermaLink="false">handycalcs-tool-qrwifi-en</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

@@ -487,6 +487,22 @@
    "slug": "numero-17-diecisiete-seventeen",
    "alt": "Ficha para repasar el número 17, contar estrellas y escribir diecisiete y seventeen",
    "fecha": "2026-12-04"
+  },
+  {
+   "n": 63,
+   "tipo": "animal",
+   "titulo": "Caracol en inglés: snail – ficha para colorear y repasar",
+   "slug": "animal-caracol-snail",
+   "alt": "Ficha bilingüe: dibujo de el caracol (snail) para colorear y palabras para repasar",
+   "fecha": "2026-12-05"
+  },
+  {
+   "n": 62,
+   "tipo": "numero",
+   "titulo": "Número 18 para repasar: dieciocho / eighteen (ficha bilingüe)",
+   "slug": "numero-18-dieciocho-eighteen",
+   "alt": "Ficha para repasar el número 18, contar estrellas y escribir dieciocho y eighteen",
+   "fecha": "2026-12-05"
   }
  ]
 }

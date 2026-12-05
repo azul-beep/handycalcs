@@ -688,6 +688,29 @@
    "alt": "Paisaje de montañas con pinos y sol para colorear, número 12",
    "n": 60,
    "fecha": "2026-12-04"
+  },
+  {
+   "cat": "geometricos",
+   "k": 13,
+   "seed": 498910,
+   "tipo": "geo_hexagonos",
+   "titulo": "Patrón geométrico para colorear: Hexágonos (13)",
+   "slug": "patron-geometrico-013",
+   "alt": "Patrón geométrico de hexágonos para colorear, lámina antiestrés en blanco y negro",
+   "n": 63,
+   "fecha": "2026-12-05"
+  },
+  {
+   "cat": "animales",
+   "k": 19,
+   "seed": 490991,
+   "tipo": "animal",
+   "clave": "raton",
+   "titulo": "Dibujo de ratón para colorear",
+   "slug": "raton-para-colorear",
+   "alt": "Dibujo de el ratón para colorear para niños, con el nombre en letras grandes",
+   "n": 62,
+   "fecha": "2026-12-05"
   }
  ]
 }
