@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Image Converter: PNG to JPG, JPG to PNG, WebP to JPG (Free)</title>
+    <link>https://gethandycalcs.pages.dev/tools/image-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Convert images between JPG, PNG and WebP in your browser: PNG to JPG, WebP to PNG, JPG to WebP and more. Free, private, many files at once.</description>
+    <guid isPermaLink="false">handycalcs-tool-convert-en</guid>
+    <pubDate>Sun, 06 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Secret Santa Generator: Draw Names Free, No Email or Sign-Up</title>
     <link>https://gethandycalcs.pages.dev/secret-santa-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Free Secret Santa name drawing. Add names, block couples from drawing each other, set a budget and get a private link for each person. No email, no account.</description>
@@ -49,15 +58,6 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Menu Price Calculator: Price a Dish from Food Cost</title>
-    <link>https://gethandycalcs.pages.dev/menu-price-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Price any dish from its plate cost and your target food cost percentage. Shows menu price, .99 price, gross profit and markup.</description>
-    <guid isPermaLink="false">handycalcs-calc-menuprice-en-a</guid>
-    <pubDate>Mon, 30 Nov 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-en-a.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

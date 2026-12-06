@@ -503,6 +503,30 @@
    "slug": "numero-18-dieciocho-eighteen",
    "alt": "Ficha para repasar el número 18, contar estrellas y escribir dieciocho y eighteen",
    "fecha": "2026-12-05"
+  },
+  {
+   "n": 66,
+   "tipo": "animal",
+   "titulo": "Mariquita en inglés: ladybug – ficha para colorear y repasar",
+   "slug": "animal-mariquita-ladybug",
+   "alt": "Ficha bilingüe: dibujo de la mariquita (ladybug) para colorear y palabras para repasar",
+   "fecha": "2026-12-06"
+  },
+  {
+   "n": 64,
+   "tipo": "letra",
+   "titulo": "Letra Q para repasar: Q de queso / Q is for queen",
+   "slug": "letra-q",
+   "alt": "Ficha de caligrafía de la letra Q mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-06"
+  },
+  {
+   "n": 65,
+   "tipo": "numero",
+   "titulo": "Número 19 para repasar: diecinueve / nineteen (ficha bilingüe)",
+   "slug": "numero-19-diecinueve-nineteen",
+   "alt": "Ficha para repasar el número 19, contar estrellas y escribir diecinueve y nineteen",
+   "fecha": "2026-12-06"
   }
  ]
 }
