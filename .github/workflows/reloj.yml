@@ -1,5 +1,5 @@
 # Reloj de las rutinas: dispara a la hora justa las publicaciones de Handy Calcs, Cozy Paws y Blue
-# (GitHub atrasa los cron 4 a 6 horas). Gratis (repo público), sin Claude y sin claves: usa la clave automática de GitHub.
+# (GitHub atrasa los cron 4 a 6 horas), y la secretaria de mails de crux-report. Gratis (repo público), sin Claude y sin claves: usa la clave automática de GitHub.
 # Cada corrida dura ~5 h 50 min y al terminar arranca la siguiente. El cron de cada hora es solo respaldo:
 # si ya hay un reloj andando, termina enseguida. Horarios y explicación: tools/reloj.py
 name: Reloj de las rutinas
@@ -19,4 +19,6 @@ jobs:
       - name: Mirar la hora y disparar las rutinas
         env:
           GH_TOKEN: ${{ github.token }}
+          # para la secretaria de crux-report (repo privado): clave con "Actions: Read and write" en crux-report
+          CRUX_TOKEN: ${{ secrets.CRUX_ACTIONS_PAT || secrets.GH_SECRETS_PAT }}
         run: python3 tools/reloj.py

@@ -32,6 +32,15 @@ TURNOS = [
     ("01:00", "cozypaws-redes.yml",     "0 1 * * *", None),    # 6 PM: producto
     ("02:00", "blue-instagram.yml",     "0 2 * * *", None),    # 7 PM: reel de Blue
 ]
+# Rutinas de OTROS repos (privados). La clave automática de GitHub solo sirve en este repo, así que para estas
+# se usa CRUX_TOKEN (secreto GH_SECRETS_PAT o CRUX_ACTIONS_PAT, con permiso "Actions: Read and write" en crux-report).
+# Se disparan sin "turno": la rutina misma se fija si ya corrió hace poco y no repite.
+EXTERNOS = [
+    # (hora UTC, repo, workflow, días o None)  ->  7:20, 12:20 y 17:20 de Utah en invierno
+    ("14:20", "azul-beep/crux-report", "secretaria.yml", None),   # secretaria de mails (antes la despertaba Claude)
+    ("19:20", "azul-beep/crux-report", "secretaria.yml", None),
+    ("00:20", "azul-beep/crux-report", "secretaria.yml", None),
+]
 VENTANA = dt.timedelta(minutes=20)      # si el reloj arranca un poco tarde, igual dispara lo de los últimos 20 min
 DURACION = dt.timedelta(hours=5, minutes=50)
 PRUEBA = '--prueba' in sys.argv
@@ -51,25 +60,34 @@ def otro_reloj_andando():
 
 
 def toca(ahora):
-    for hora, wf, turno, dias in TURNOS:
+    lista = [(hora, wf, turno, dias, REPO) for hora, wf, turno, dias in TURNOS]
+    lista += [(hora, wf, None, dias, repo) for hora, repo, wf, dias in EXTERNOS]
+    for hora, wf, turno, dias, repo in lista:
         h, m = map(int, hora.split(':'))
         for delta in (0, -1):  # hoy, o ayer si el turno fue justo antes de medianoche UTC
             base = (ahora + dt.timedelta(days=delta)).replace(hour=h, minute=m, second=0, microsecond=0)
             if base <= ahora < base + VENTANA and (dias is None or base.weekday() in dias):
-                yield base, wf, turno
+                yield base, wf, turno, repo
 
 
-def disparar(wf, turno):
+def disparar(wf, turno, repo=REPO):
     if PRUEBA:
-        print(f'(prueba) dispararía {wf} turno "{turno}"')
+        print(f'(prueba) dispararía {repo} {wf} turno "{turno}"')
         return
+    args = ['workflow', 'run', wf, '--repo', repo, '--ref', 'main'] + (['-f', f'turno={turno}'] if turno else [])
+    env = None
+    if repo != REPO:
+        if not os.environ.get('CRUX_TOKEN'):
+            print(f'::warning::No disparé {repo} {wf}: falta el secreto GH_SECRETS_PAT (o CRUX_ACTIONS_PAT) con permiso Actions en ese repo.', flush=True)
+            return
+        env = {**os.environ, 'GH_TOKEN': os.environ['CRUX_TOKEN']}
     for intento in range(3):
-        r = gh('workflow', 'run', wf, '--repo', REPO, '--ref', 'main', '-f', f'turno={turno}')
+        r = subprocess.run(['gh', *args], capture_output=True, text=True, env=env)
         if r.returncode == 0:
-            print(f'{dt.datetime.now(dt.timezone.utc):%H:%M} UTC  disparé {wf} ({turno})', flush=True)
+            print(f'{dt.datetime.now(dt.timezone.utc):%H:%M} UTC  disparé {repo} {wf} ({turno or "sin turno"})', flush=True)
             return
         time.sleep(20)
-    print(f'::warning::No pude disparar {wf} ({turno}): {r.stderr.strip()[:200]}', flush=True)
+    print(f'::warning::No pude disparar {repo} {wf} ({turno}): {r.stderr.strip()[:200]}', flush=True)
 
 
 def main():
@@ -77,6 +95,8 @@ def main():
         ahora = dt.datetime.now(dt.timezone.utc)
         for hora, wf, turno, dias in TURNOS:
             print(f'{hora} UTC  {wf}  turno "{turno}"' + (' (solo lunes)' if dias else ''))
+        for hora, repo, wf, dias in EXTERNOS:
+            print(f'{hora} UTC  {repo} {wf}' + ('' if os.environ.get('CRUX_TOKEN') else '  (falta CRUX_TOKEN)'))
         print('Toca ahora:', list(toca(ahora)) or 'nada')
         return
     for _ in range(4):  # en el relevo el reloj anterior tarda unos segundos en irse: esperarlo
@@ -91,10 +111,10 @@ def main():
     print(f'Reloj andando desde {inicio:%H:%M} UTC hasta {(inicio + DURACION):%H:%M} UTC', flush=True)
     while dt.datetime.now(dt.timezone.utc) - inicio < DURACION:
         ahora = dt.datetime.now(dt.timezone.utc)
-        for base, wf, turno in toca(ahora):
-            if (base, turno) not in hechos:
-                hechos.add((base, turno))
-                disparar(wf, turno)
+        for base, wf, turno, repo in toca(ahora):
+            if (base, repo, wf, turno) not in hechos:
+                hechos.add((base, repo, wf, turno))
+                disparar(wf, turno, repo)
         time.sleep(30)
     # relevo: arranca el turno siguiente del reloj antes de irse
     r = gh('workflow', 'run', 'reloj.yml', '--repo', REPO, '--ref', 'main')
