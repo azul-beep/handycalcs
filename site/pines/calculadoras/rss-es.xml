@@ -6,6 +6,15 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Convertir imagen: PNG a JPG, JPG a PNG, WebP a JPG (gratis)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/convertir-imagen/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Convierte imágenes entre JPG, PNG y WebP en tu navegador: PNG a JPG, WebP a PNG, JPG a WebP y más. Gratis, privado y con muchos archivos a la vez.</description>
+    <guid isPermaLink="false">handycalcs-tool-convert-es</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Sorteo de amigo secreto gratis: sin email ni registro</title>
     <link>https://gethandycalcs.pages.dev/es/amigo-secreto-sorteo/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Sorteo de amigo secreto (amigo invisible) gratis. Agrega los nombres, evita que las parejas se toquen, pon un presupuesto y recibe un link privado para cada persona.</description>
@@ -49,15 +58,6 @@
     <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-menuprice-es-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Código QR para wifi: comparte tu wifi sin dar la contraseña</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/codigo-qr-wifi/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Crea un código QR que conecta a tus invitados a tu wifi con solo escanearlo. Ideal para casas, Airbnb, cafeterías y oficinas. Gratis, privado e imprimible.</description>
-    <guid isPermaLink="false">handycalcs-tool-qrwifi-es</guid>
-    <pubDate>Tue, 01 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwifi-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

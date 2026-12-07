@@ -527,6 +527,22 @@
    "slug": "numero-19-diecinueve-nineteen",
    "alt": "Ficha para repasar el número 19, contar estrellas y escribir diecinueve y nineteen",
    "fecha": "2026-12-06"
+  },
+  {
+   "n": 67,
+   "tipo": "letra",
+   "titulo": "Letra R para repasar: R de rana / R is for rabbit",
+   "slug": "letra-r",
+   "alt": "Ficha de caligrafía de la letra R mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-07"
+  },
+  {
+   "n": 68,
+   "tipo": "numero",
+   "titulo": "Número 20 para repasar: veinte / twenty (ficha bilingüe)",
+   "slug": "numero-20-veinte-twenty",
+   "alt": "Ficha para repasar el número 20, contar estrellas y escribir veinte y twenty",
+   "fecha": "2026-12-07"
   }
  ]
 }

@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Christmas Budget Calculator: Plan Gifts, Food and Decor</title>
+    <link>https://gethandycalcs.pages.dev/christmas-budget-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Free Christmas budget calculator. List your gifts, add dinner, decorations and travel, and see the total, what is left to cover and how much to save from each paycheck.</description>
+    <guid isPermaLink="false">handycalcs-calc-xmasbudget-en-a</guid>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Image Converter: PNG to JPG, JPG to PNG, WebP to JPG (Free)</title>
     <link>https://gethandycalcs.pages.dev/tools/image-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
     <description>Convert images between JPG, PNG and WebP in your browser: PNG to JPG, WebP to PNG, JPG to WebP and more. Free, private, many files at once.</description>
@@ -49,15 +58,6 @@
     <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-en-a.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Case Converter: UPPERCASE, lowercase, Title Case (Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/case-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Change text to UPPERCASE, lowercase, Title Case, Sentence case or aLtErNaTiNg in one click. Fix text typed with Caps Lock on. Free.</description>
-    <guid isPermaLink="false">handycalcs-tool-case-en</guid>
-    <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-case-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
