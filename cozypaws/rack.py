@@ -152,6 +152,9 @@ CSS = """
 .dw-r form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dw-r input[type=email]{flex:1;min-width:180px;padding:12px;border:2px solid var(--gold);border-radius:10px;font:inherit;font-size:16px}
 .dw .go{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:10px;background:#1f1a17;color:#fff;font:600 13px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .dw .go.ok{background:var(--blue)}
+.dw-code{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 0!important;padding:14px;border:2px dashed var(--gold);border-radius:12px;background:#fff}
+.dw-code span{font:600 11px/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a7a6c}.dw-code b{font-family:Lora,Georgia,serif;font-size:28px;letter-spacing:.08em;color:#1f1a17}
+.dw-code .cp{min-height:44px;padding:0 16px;border:1px solid var(--plum);border-radius:999px;background:none;font:600 13px/1 system-ui,sans-serif;color:var(--plum);cursor:pointer}
 @media (prefers-reduced-motion:reduce){#draw,.dw,.cd,.cd .in{transition:none}}
 """
 
@@ -179,12 +182,13 @@ requestAnimationFrame(function(){d.classList.add('in')});d.querySelector('.dw').
 function close(){d.classList.remove('in');setTimeout(function(){d.hidden=true;if(prev&&prev.focus)prev.focus()},350)}
 setTimeout(open,7000);addEventListener('scroll',function s(){if(scrollY>innerHeight*1.2){open();removeEventListener('scroll',s)}},{passive:true});
 d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.x').addEventListener('click',close);
-d.querySelector('.go').addEventListener('click',function(e){if(!d.querySelector('.cards.done'))close()});
+d.querySelector('#dw-go').addEventListener('click',function(e){if(!d.querySelector('.cards.done'))close()});
 addEventListener('keydown',function(e){if(d.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=[].slice.call(d.querySelectorAll('button,a,input')).filter(function(n){return n.offsetParent&&!n.disabled});
 var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-var cs=d.querySelector('.cards'),r=d.querySelector('.dw-r'),go=d.querySelector('.go');
+var cp=d.querySelector('.cp');if(cp)cp.addEventListener('click',function(){try{navigator.clipboard.writeText(cp.dataset.c);cp.textContent='Copied'}catch(e){}});
+var cs=d.querySelector('.cards'),r=d.querySelector('.dw-r'),go=d.querySelector('#dw-go');
 [].forEach.call(cs.children,function(c){c.addEventListener('click',function(){if(cs.classList.contains('done'))return;c.classList.add('flip');cs.classList.add('done');
-[].forEach.call(cs.children,function(o){o.disabled=o!==c});setTimeout(function(){r.hidden=false;go.textContent=go.dataset.after;go.classList.add('ok');if(go.dataset.href){go.outerHTML='<a class="go ok" href="'+go.dataset.href+'" data-etsy="lucky-draw">'+go.dataset.after+'</a>'}
+[].forEach.call(cs.children,function(o){o.disabled=o!==c});setTimeout(function(){r.hidden=false;go.textContent=go.dataset.after;go.classList.add('ok');if(go.dataset.href){go.outerHTML='<a class="go ok" id="dw-go" href="'+go.dataset.href+'" data-etsy="lucky-draw">'+go.dataset.after+'</a>'}
 r.focus()},650);if(window.gtag)gtag('event','lucky_draw_pick')})})})();
 """
 
@@ -195,11 +199,17 @@ def draw(premio, mailerlite_action):
         return ''
     form = ''
     if premio.get('form') and mailerlite_action:
-        form = (f'<form action="{E(mailerlite_action)}" method="post" target="cp_dw" onsubmit="setTimeout(function(){{document.getElementById(\'dw-ok\').hidden=false}},600);if(window.gtag)gtag(\'event\',\'sign_up\',{{method:\'lucky_draw\'}})">'
+        form = (f'<form action="{E(mailerlite_action)}" method="post" target="cp_dw" onsubmit="var f=this;setTimeout(function(){{f.style.display=\'none\';var o=document.getElementById(\'dw-ok\');o.hidden=false;var g=document.getElementById(\'dw-go\');if(g)g.style.display=\'none\'}},600);if(window.gtag)gtag(\'event\',\'sign_up\',{{method:\'lucky_draw\'}})">'
                 '<input type="email" name="fields[email]" required placeholder="Your email" aria-label="Your email"><input type="hidden" name="fields[language]" value="en">'
                 '<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">'
                 '<button class="btn" type="submit" style="border:0;cursor:pointer">Send it</button></form>'
-                '<p id="dw-ok" hidden><b>Done!</b> Check your inbox in a minute.</p><iframe name="cp_dw" title="newsletter" hidden></iframe>')
+                '<iframe name="cp_dw" title="newsletter" hidden></iframe>')
+        if premio.get('code'):
+            form += (f'<div id="dw-ok" hidden><p class="dw-code"><span>Your code</span><b>{E(premio["code"])}</b>'
+                     f'<button type="button" class="cp" data-c="{E(premio["code"])}">Copy</button></p><p>{E(premio["done"])}</p>'
+                     f'<a class="go ok" href="{E(premio["shop"])}" data-etsy="lucky-draw">Shop on Etsy \u2192</a></div>')
+        else:
+            form += '<p id="dw-ok" hidden><b>Done!</b> Check your inbox in a minute.</p>'
     card = ('<button class="cd" type="button" aria-label="Pick card {n}"><span class="in"><span class="f"><b>CP</b></span>'
             f'<span class="b"><strong>{E(premio["front"])}</strong><small>{E(premio["small"])}</small></span></span></button>')
     href = f' data-href="{E(premio["href"])}"' if premio.get('href') else ''
@@ -209,5 +219,5 @@ def draw(premio, mailerlite_action):
             '<p class="dw-s">Three cards, one little surprise. Pick one.</p>'
             '<div class="cards">' + ''.join(card.replace('{n}', str(i)) for i in (1, 2, 3)) + '</div>'
             f'<div class="dw-r" hidden tabindex="-1" aria-live="polite"><p>{premio["text"]}</p>{form}</div>'
-            f'<button class="go" type="button" data-after="{E(premio["after"])}"{href}>Just browsing</button>'
+            f'<button class="go" id="dw-go" type="button" data-after="{E(premio["after"])}"{href}>Just browsing</button>'
             '</div></div>')

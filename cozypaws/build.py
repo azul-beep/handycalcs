@@ -67,13 +67,18 @@ CONFIG = dict(
 E = html.escape
 
 
+NL_COUPON = 'CLUB10'  # cupón de Etsy del club (mismo que cozypaws/newsletter.py)
+
+
 def DRAW_PRIZE(today):
     """Qué revela la carta del Lucky Draw de la portada. None = no se muestra la ventana."""
     if not CONFIG['mailerlite_action']:
         return None
-    return dict(front='Free gift', small='Pet care checklist',
-                text='You drew our free printable <b>Pet Care Checklist</b>: daily, weekly, monthly and yearly, plus a pet info card for the fridge. Where should we send it?',
-                after='Back to the rack \u2192', href=None, form=True)
+    # Azu 8 dic: la carta da el código del club (CLUB10, cupón de Etsy activo desde 15 nov) y se lo muestra al anotarse al newsletter.
+    return dict(front='10% off', small='Club code',
+                text='You drew <b>10% off</b> your Etsy order. Join the Cozy Paws Club with your email and your code shows up right here.',
+                code=NL_COUPON, done='Use it at checkout on Etsy. We also emailed you our free Pet Care Checklist.',
+                after='Back to the rack \u2192', href=None, form=True, shop=CONFIG['shop'])
 INDEXNOW_KEY = "92ad20c14927840aeb27fd01e77c8677"  # clave pública de IndexNow (Bing y otros); cozypaws/indexnow.py avisa las páginas nuevas
 
 # ---------------------------------------------------------------- productos
