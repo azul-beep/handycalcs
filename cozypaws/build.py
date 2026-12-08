@@ -65,6 +65,15 @@ CONFIG = dict(
                   storageBucket='cozy-paws-apps.firebasestorage.app', messagingSenderId='446269425804', appId='1:446269425804:web:610e8167392f671bc093a9'),                    # True SOLO cuando AdSense apruebe cozypawsgifts.pages.dev: carga anuncios en las apps y publica ads.txt
 )
 E = html.escape
+
+
+def DRAW_PRIZE(today):
+    """Qué revela la carta del Lucky Draw de la portada. None = no se muestra la ventana."""
+    if not CONFIG['mailerlite_action']:
+        return None
+    return dict(front='Free gift', small='Pet care checklist',
+                text='You drew our free printable <b>Pet Care Checklist</b>: daily, weekly, monthly and yearly, plus a pet info card for the fridge. Where should we send it?',
+                after='Back to the rack \u2192', href=None, form=True)
 INDEXNOW_KEY = "92ad20c14927840aeb27fd01e77c8677"  # clave pública de IndexNow (Bing y otros); cozypaws/indexnow.py avisa las páginas nuevas
 
 # ---------------------------------------------------------------- productos
@@ -968,6 +977,13 @@ def build(today):
     stamps = ''.join(f'<a class="stamp" href="/gifts/{g["id"]}/"><img src="/img/p/{ps[0]["sku"]}.jpg" alt="" loading="lazy" width="78" height="78"><span><b>{E(g["h1"])}</b><small>{len(ps)} gift ideas</small></span></a>' for g, ps in guides_live)
     tl = FUN_TILE + ''.join(f'<a class="tool" href="/tools/{t["id"]}/"><b>{E(t["h1"].split(":")[0])}</b><span>{E(t["desc"])}</span></a>' for t in tools_live)
     upcoming = [] if reales else [p for p in sorted(all_prods, key=lambda p: (p['live'], p['sku'])) if p['live'] > today][:8]
+    import rack  # perchero animado + Lucky Draw de la portada (cozypaws/rack.py, diseño del reel que mandó Azu el 8 dic)
+    rack_html = rack.block(prods, DATA, OUT, CONFIG['shop'])
+    if rack_html:
+        rack_html = f'<style>{rack.CSS}</style>{rack_html}<script>{rack.JS}</script>'
+    premio = DRAW_PRIZE(today)
+    if premio:
+        rack_html += ('' if rack_html else f'<style>{rack.CSS}</style>') + rack.draw(premio, CONFIG['mailerlite_action']) + f'<script>{rack.DRAW_JS}</script>'
     if prods:
         shop = f'<h2>New in the shop</h2>{grid(prods[:12])}'
     else:
@@ -981,6 +997,7 @@ def build(today):
             '<p>Mugs, ornaments, cozy sweatshirts, blankets and goodies for the pets themselves. Original designs from Salt Lake City, printed on demand in the USA by our production partners.</p>'
             f'<a class="btn" href="{CONFIG["shop"]}" data-etsy="hero">Shop on Etsy</a><a class="btn ghost" href="/gifts/">Gift guides</a></div>'
             '<img src="/img/logo-ilustrado.png" alt="Cozy Paws Social Club logo: a sleeping dog and cat" width="340" height="340"></section>'
+            + rack_html
             + shop
             + (f'<h2>Gift guides</h2><div class="stamps">{stamps}</div>' if guides_live else '')
             + (f'<h2>Free pet tools</h2><div class="tools">{tl}</div>' if tl else '')
