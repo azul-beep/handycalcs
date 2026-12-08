@@ -5,104 +5,185 @@ con la ropa real de la tienda colgada en perchas, que corre despacio; la prenda 
 Y una ventana con 3 cartas: tocás una, se da vuelta y muestra el premio.
 Las fotos salen de data/etsy-img/ (las que tienen fondo blanco liso se recortan solas, sin fondo).
 """
-import hashlib
 import html
-import json
 import os
+import re
 
 E = html.escape
-ROPA = ('sweatshirt', 'hoodie', 'shirt', 'tee', 'crewneck', 'sweater', 'tote')
-MAX = 10
+MAX_RACK, MAX_SHELF = 18, 22
+# dónde va cada producto según su título: perchero (ropa y tote) o estante (de pie, colgado abajo o apoyado)
+# (palabra, lugar, alto en px a escala 1)
+LUGAR = [
+    ('printable', None, 0), ('coloring', None, 0), ('gift tags', None, 0), ('planner', None, 0),
+    ('ornament', 'dangle', 120), ('bandana', 'dangle', 96), ('stocking', 'dangle', 165),
+    ('tumbler', 'stand', 170), ('water bottle', 'stand', 175), ('mug', 'stand', 128), ('bowl', 'stand', 78),
+    ('beanie', 'stand', 128), ('dad hat', 'stand', 104), ('cap', 'stand', 104),
+    ('doormat', 'lean', 150), ('bed cover', 'lean', 180), ('feeding mat', 'lean', 140), ('tea towel', 'lean', 185),
+    ('blanket', 'lean', 190),
+    ('tote', 'rack', 0), ('pajama', 'rack', 0), ('hoodie', 'rack', 0), ('sweatshirt', 'rack', 0), ('sweater', 'rack', 0),
+    ('crewneck', 'rack', 0), ('shirt', 'rack', 0), ('tee', 'rack', 0),
+]
 
 
-def _fondo_blanco(im):
+def lugar(p):
+    for t in (p['short'].lower(), p['titulo'].lower()):
+        for k, donde, alto in LUGAR:
+            if k in t:
+                return donde, alto, k
+    return None, 0, None
+
+
+def _liso(im):
+    """Fondo liso y claro (blanco o gris muy suave) en las 4 esquinas: se puede recortar sin dejar bordes."""
     w, h = im.size
-    return all(min(im.getpixel(p)) > 242 for p in [(3, 3), (w - 4, 3), (3, h - 4), (w - 4, h - 4)])
+    cs = [im.getpixel(p) for p in [(3, 3), (w - 4, 3), (3, h - 4), (w - 4, h - 4)]]
+    return all(min(c) > 200 for c in cs) and all(max(c[i] for c in cs) - min(c[i] for c in cs) < 10 for i in range(3))
 
 
-def _recorte(src, dst):
-    """Saca el fondo blanco que toca los bordes y recorta justo a la prenda. Devuelve (ancho, alto) o None."""
-    from PIL import Image, ImageDraw, ImageFilter
+def _recorte(src, dst, size, tol=14):
+    """Saca el fondo liso que toca los bordes y recorta justo al producto. Devuelve (ancho, alto) o None."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
     im = Image.open(src).convert('RGB')
-    if not _fondo_blanco(im):
+    if not _liso(im):
         return None
     w, h = im.size
     mark = im.copy()
     for xy in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1), (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)]:
-        if min(mark.getpixel(xy)) > 238:
-            ImageDraw.floodfill(mark, xy, (255, 0, 255), thresh=14)
+        if min(mark.getpixel(xy)) > 200:
+            ImageDraw.floodfill(mark, xy, (255, 0, 255), thresh=tol)
     r, g, b = mark.split()
-    from PIL import ImageChops
     fucsia = ImageChops.multiply(ImageChops.multiply(r.point(lambda v: 255 if v == 255 else 0), g.point(lambda v: 255 if v == 0 else 0)),
                                  b.point(lambda v: 255 if v == 255 else 0))
     alpha = fucsia.point(lambda v: 0 if v else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
     bb = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()
-    if not bb:
+    if not bb or (bb[2] - bb[0]) * (bb[3] - bb[1]) > 0.97 * w * h:  # no quedó fondo para sacar
         return None
     im.putalpha(alpha)
     im = im.crop(bb)
-    im.thumbnail((520, 520), Image.LANCZOS)
+    im.thumbnail((size, size), Image.LANCZOS)
     im.save(dst, 'WEBP', quality=86)
     return im.size
 
 
 def _huella(src):
-    """Huella chica del dibujo del centro, para no colgar dos veces el mismo diseño."""
+    """Huella chica del dibujo del centro y su color, para no mostrar dos veces el mismo diseño."""
     from PIL import Image
-    im = Image.open(src).convert('L')
+    im = Image.open(src).convert('RGB')
     w, h = im.size
-    c = Image.open(src).convert('RGB').crop((int(w * .3), int(h * .25), int(w * .7), int(h * .65)))
+    c = im.crop((int(w * .3), int(h * .25), int(w * .7), int(h * .65)))
     color = c.resize((1, 1), Image.BOX).getpixel((0, 0))
-    im = im.crop((int(w * .3), int(h * .25), int(w * .7), int(h * .65))).resize((8, 8))
-    px = list(im.getdata())
+    px = list(c.convert('L').resize((8, 8)).getdata())
     m = sum(px) / len(px)
     return sum(1 << i for i, v in enumerate(px) if v > m), color
 
 
-def prendas(prods, data, out):
+def _fuentes(p, data):
+    """Fotos posibles de fondo liso: la de Etsy y el mockup de Printify (data/mockups/<id de Etsy>.jpg)."""
+    out = [os.path.join(data, 'img', p['imagen'])]
+    out.append(os.path.join(data, 'mockups', p['sku'][2:] + '.jpg'))
+    return [f for f in out if os.path.exists(f)]
+
+
+PALABRAS_TIPO = re.compile(r'\b(hoodie|sweatshirt|crewneck|sweater|t-shirt|shirt|tee|mug|tumbler|ornament|blanket|beanie|bandana|tote bag|tote)\b')
+
+
+def _diseno(p):
+    """Nombre del diseño sin el tipo de producto ni la variante: 'My Dog Says ... Hoodie' y '... Sweatshirt' son el mismo."""
+    t = p['short'].lower().split(' - ')[0]
+    return re.sub(r'\s+', ' ', PALABRAS_TIPO.sub('', t)).strip()
+
+
+def productos(prods, data, out):
+    """Reparte los productos de Etsy entre el perchero y el estante, con la foto ya recortada.
+    Un solo producto por diseño en cada lugar, y en el estante como mucho 4 de cada tipo, mezclados."""
     os.makedirs(os.path.join(out, 'img', 'rack'), exist_ok=True)
-    elegidas, huellas = [], []
+    rack, porTipo, disenos, huellas = [], {}, {'rack': set(), 'shelf': set()}, {'rack': [], 'shelf': []}
     for p in prods:
-        if not p['sku'].startswith('e-') or not any(k in p['short'].lower() for k in ROPA):
+        if not p['sku'].startswith('e-'):
             continue
-        src = os.path.join(data, 'img', p['imagen'])
-        if not os.path.exists(src):
+        donde, alto, tipo = lugar(p)
+        if not donde:
             continue
-        hu = _huella(src)
-        if any(bin(hu[0] ^ o[0]).count('1') < 14 and sum(abs(a - b) for a, b in zip(hu[1], o[1])) < 24 for o in huellas):
+        grupo = 'rack' if donde == 'rack' else 'shelf'
+        clave = (_diseno(p) if grupo == 'rack' else _diseno(p) + '|' + donde + str(alto))
+        if clave in disenos[grupo]:
             continue
-        dst = os.path.join(out, 'img', 'rack', p['sku'] + '.webp')
-        size = _recorte(src, dst)
-        if not size:
+        if grupo == 'rack' and len(rack) >= MAX_RACK:
             continue
-        huellas.append(hu)
-        elegidas.append((p, size))
-        if len(elegidas) >= MAX:
-            break
-    return elegidas
+        if grupo == 'shelf' and len(porTipo.get(tipo, [])) >= 4:
+            continue
+        for src in _fuentes(p, data):
+            hu = _huella(src)
+            if any(bin(hu[0] ^ o[0]).count('1') < 6 and sum(abs(a - b) for a, b in zip(hu[1], o[1])) < 12 for o in huellas[grupo]):
+                break  # misma foto que uno que ya está
+            size = _recorte(src, os.path.join(out, 'img', 'rack', p['sku'] + '.webp'), 520 if grupo == 'rack' else 440, 14 if grupo == 'rack' else 28)
+            if size:
+                huellas[grupo].append(hu)
+                disenos[grupo].add(clave)
+                (rack if grupo == 'rack' else porTipo.setdefault(tipo, [])).append((p, size, donde, alto))
+                break
+    shelf, colas = [], list(porTipo.values())
+    while colas and len(shelf) < MAX_SHELF:  # mezclar: una taza, un adorno, una manta...
+        for c in colas:
+            if c:
+                shelf.append(c.pop(0))
+        colas = [c for c in colas if c]
+    return rack, shelf[:MAX_SHELF]
+
+
+def prendas(prods, data, out):
+    return productos(prods, data, out)[0]
 
 
 HANGER = ('<svg class="hg" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30V18a8 8 0 1 1 8-8" fill="none" stroke="#9a8f86" stroke-width="3" stroke-linecap="round"/>'
           '<path d="M60 30L8 54h104z" fill="none" stroke="#9a8f86" stroke-width="3" stroke-linejoin="round"/></svg>')
 
 
+def _dup(li):
+    copia = li.replace('<a class="', '<a aria-hidden="true" tabindex="-1" class="')
+    return li + copia * 2
+
+
 def block(prods, data, out, shop):
-    items = prendas(prods, data, out)
-    if len(items) < 4:
-        return ''
-    li = ''
-    for p, (w, h) in items:
-        tote = 'tote' in p['short'].lower()  # la bolsa cuelga de sus manijas, sin percha
-        li += (f'<a class="hang{" tote" if tote else ""}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">{"" if tote else HANGER}'
-               f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false">'
-               f'<span class="tag">${E(p["precio"])}</span></a>')
-    copia = li.replace('<a class="hang', '<a aria-hidden="true" tabindex="-1" class="hang')
-    return f'''<section class="rack" aria-label="The rack: our pet-lover apparel">
+    rack, shelf = productos(prods, data, out)
+    html_ = ''
+    if len(rack) >= 4:
+        li = ''
+        for p, (w, h), _, _ in rack:
+            tote = 'tote' in p['short'].lower()  # la bolsa cuelga de sus manijas, sin percha
+            li += (f'<a class="hang{" tote" if tote else ""}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">{"" if tote else HANGER}'
+                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false">'
+                   f'<span class="tag">${E(p["precio"])}</span></a>')
+        html_ += f'''<section class="rack" aria-label="The rack: our pet-lover apparel">
 <p class="rk-k">The rack</p><h2 class="rk-h">Fresh off the hanger</h2>
-<div class="rk-v"><div class="rk-rod"></div><div class="rk-t">{li}{copia * 2}</div></div>
+<div class="rk-v" data-dir="-1"><div class="rk-rod"></div><div class="rk-t">{_dup(li)}</div></div>
 <p class="rk-now" aria-live="polite"><b></b> <span></span></p>
 <p class="rk-cta"><a href="{E(shop)}" data-etsy="rack">Browse the whole rack on Etsy →</a></p>
 </section>'''
+    if SHELF_ON and len(shelf) >= 4:
+        # arriba y abajo de la tabla, alternados, para que no se amontonen
+        arriba = [x for x in shelf if x[2] != 'dangle']
+        abajo = [x for x in shelf if x[2] == 'dangle']
+        orden = []
+        while arriba or abajo:
+            if arriba:
+                orden.append(arriba.pop(0))
+            if abajo:
+                orden.append(abajo.pop(0))
+        li = ''
+        for p, (w, h), donde, alto in orden:
+            li += (f'<a class="it {donde}" style="--h:{alto}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">'
+                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false"></a>')
+        html_ += f'''<section class="rack shelf" aria-label="The shelf: mugs, ornaments and home gifts">
+<p class="rk-k">The shelf</p><h2 class="rk-h">Mugs, ornaments &amp; cozy things</h2>
+<div class="rk-v sh" data-dir="1"><div class="sh-board"></div><div class="rk-t">{_dup(li)}</div></div>
+<p class="rk-now" aria-live="polite"><b></b> <span></span></p>
+<p class="rk-cta"><a href="{E(shop)}" data-etsy="shelf">See everything on Etsy →</a></p>
+</section>'''
+    return html_
+
+
+SHELF_ON = True
 
 
 CSS = """
@@ -123,6 +204,18 @@ CSS = """
 .hang:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .rk-now{min-height:1.6em;margin:4px 20px 0;font-size:17px;color:var(--ink)}.rk-now b{font-weight:600}.rk-now span{color:var(--blue)}
 .rk-cta{margin:6px 0 0}.rk-cta a{font:600 12px/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--gold);padding:12px 0 6px;display:inline-block}
+.shelf{margin-top:-11px;border-top:0;padding-top:30px;background:#FFFDF8}
+.sh{--k:1;height:calc(400px*var(--k))}
+.sh-board{position:absolute;left:0;right:0;top:calc(230px*var(--k));height:14px;background:linear-gradient(#c9a77c,#a9845a 70%,#8d6b45);box-shadow:0 8px 14px rgba(59,36,51,.18);border-radius:2px}
+.sh .rk-t{height:100%;align-items:stretch;gap:clamp(14px,2.6vw,34px);padding-left:20px}
+.sh .it{position:relative;flex:0 0 auto;height:100%;display:block;text-decoration:none}
+.sh .it img{height:calc(var(--h)*1px*var(--k));width:auto;max-width:none;position:relative;filter:drop-shadow(0 8px 8px rgba(59,36,51,.16));pointer-events:none;-webkit-user-select:none;user-select:none}
+.sh .stand,.sh .lean{padding-top:calc(230px*var(--k) - var(--h)*1px*var(--k));transform-origin:50% calc(230px*var(--k))}
+.sh .lean img{transform:rotate(-4deg);transform-origin:50% 100%}
+.sh .dangle{width:auto;padding-top:calc(230px*var(--k) + 14px + 26px);transform-origin:50% calc(230px*var(--k) + 14px)}
+.sh .dangle::before{content:"";position:absolute;left:50%;top:calc(230px*var(--k) + 12px);height:30px;border-left:1.5px solid #b49a7c}
+.sh .it:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+@media (max-width:640px){.sh{--k:.78}}
 @media (prefers-reduced-motion:reduce){.rk-t{position:static;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px}.hang{scroll-snap-align:center}.rk-v{height:auto;cursor:auto}}
 #draw{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(40,30,36,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
 #draw[hidden]{display:none}#draw.in{opacity:1}
@@ -159,20 +252,20 @@ CSS = """
 """
 
 JS = r"""
-(function(){var v=document.querySelector('.rk-v');if(!v)return;var t=v.querySelector('.rk-t'),its=[].slice.call(t.children),now=document.querySelector('.rk-now');
-var half=0,x=0,sp=.35,run=true,drag=null,last=performance.now(),cur=null,red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red)return;
-function size(){var n=its.length/3;half=its[n].offsetLeft-its[0].offsetLeft}size();addEventListener('resize',size);
-function paint(){var c=v.getBoundingClientRect().width/2,best=1e9,bi=null;its.forEach(function(el){var r=el.offsetLeft+el.offsetWidth/2+x,d=Math.abs(r-c),k=Math.max(0,1-d/(el.offsetWidth*1.3));
+document.querySelectorAll('.rk-v').forEach(function(v){var t=v.querySelector('.rk-t'),its=[].slice.call(t.children),now=v.parentNode.querySelector('.rk-now');
+var half=0,x=0,dir=+v.dataset.dir||-1,sp=.35,run=true,drag=null,last=performance.now(),cur=null,red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red)return;
+function size(){var n=its.length/3;half=its[n].offsetLeft-its[0].offsetLeft}size();addEventListener('resize',size);if(dir>0)x=-half;
+function paint(){var c=v.getBoundingClientRect().width/2,best=1e9,bi=null;its.forEach(function(el){var r=el.offsetLeft+el.offsetWidth/2+x,d=Math.abs(r-c),k=Math.max(0,1-d/(Math.max(el.offsetWidth,120)*1.3));
 el.style.transform='scale('+(1+.38*k).toFixed(3)+')';el.style.zIndex=Math.round(k*10);el.style.filter=k<.05?'saturate(.85)':'';if(d<best){best=d;bi=el}});
 if(bi!==cur){if(cur)cur.classList.remove('on');cur=bi;bi.classList.add('on');now.querySelector('b').textContent=bi.dataset.n;now.querySelector('span').textContent=bi.dataset.p}}
-function step(ts){var dt=Math.min(50,ts-last);last=ts;if(run&&!drag)x-=sp*dt/16;if(x<=-half)x+=half;if(x>0)x-=half;t.style.transform='translateX('+x+'px)';paint();requestAnimationFrame(step)}
+function step(ts){var dt=Math.min(50,ts-last);last=ts;if(run&&!drag)x+=dir*sp*dt/16;if(x<=-half)x+=half;if(x>0)x-=half;t.style.transform='translateX('+x+'px)';paint();requestAnimationFrame(step)}
 v.addEventListener('mouseenter',function(){run=false});v.addEventListener('mouseleave',function(){run=true});
 v.addEventListener('focusin',function(){run=false});v.addEventListener('focusout',function(){run=true});
 v.addEventListener('pointerdown',function(e){drag={x:e.clientX,x0:x,m:0}});
 addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(d));x=drag.x0+d});
 addEventListener('pointerup',function(){if(drag){var m=drag.m;setTimeout(function(){drag=null},0);if(m>6)v.dataset.dragged=1;else delete v.dataset.dragged}});
 v.addEventListener('click',function(e){if(v.dataset.dragged){e.preventDefault();delete v.dataset.dragged}},true);
-requestAnimationFrame(step)})();
+requestAnimationFrame(step)});
 """
 
 DRAW_JS = r"""
