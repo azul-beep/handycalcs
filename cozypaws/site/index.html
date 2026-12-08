@@ -154,7 +154,7 @@ requestAnimationFrame(function(){d.classList.add('in')});d.querySelector('.dw').
 function close(){d.classList.remove('in');setTimeout(function(){d.hidden=true;if(prev&&prev.focus)prev.focus()},350)}
 setTimeout(open,7000);addEventListener('scroll',function s(){if(scrollY>innerHeight*1.2){open();removeEventListener('scroll',s)}},{passive:true});
 d.addEventListener('click',function(e){if(e.target===d)close()});d.querySelector('.x').addEventListener('click',close);
-d.querySelector('#dw-go').addEventListener('click',function(e){if(!d.querySelector('.cards.done'))close()});
+d.querySelector('#dw-go').addEventListener('click',function(){close()});
 addEventListener('keydown',function(e){if(d.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){var f=[].slice.call(d.querySelectorAll('button,a,input')).filter(function(n){return n.offsetParent&&!n.disabled});
 var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 var cp=d.querySelector('.cp');if(cp)cp.addEventListener('click',function(){try{navigator.clipboard.writeText(cp.dataset.c);cp.textContent='Copied'}catch(e){}});
