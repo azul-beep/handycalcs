@@ -984,8 +984,14 @@ def build(today):
     upcoming = [] if reales else [p for p in sorted(all_prods, key=lambda p: (p['live'], p['sku'])) if p['live'] > today][:8]
     import rack  # perchero animado + Lucky Draw de la portada (cozypaws/rack.py, diseño del reel que mandó Azu el 8 dic)
     rack_html = rack.block(prods, DATA, OUT, CONFIG['shop'])
+    # Azu 9 dic: el perchero arriba de todo (que se vea sin bajar); el estante queda debajo del cuadro principal
+    corte = rack_html.find('<section class="rack shelf"')
+    shelf_html = rack_html[corte:] if corte >= 0 else ''
+    rack_top = rack_html[:corte] if corte >= 0 else rack_html
     if rack_html:
-        rack_html = f'<style>{rack.CSS}</style>{rack_html}<script>{rack.JS}</script>'
+        rack_top = f'<style>{rack.CSS}</style>{rack_top}'
+        shelf_html = shelf_html + f'<script>{rack.JS}</script>'
+    rack_html = ''
     premio = DRAW_PRIZE(today)
     if premio:
         rack_html += ('' if rack_html else f'<style>{rack.CSS}</style>') + rack.draw(premio, CONFIG['mailerlite_action']) + f'<script>{rack.DRAW_JS}</script>'
@@ -997,12 +1003,12 @@ def build(today):
         first = upcoming[0]['live']
         shop += (f'<h2>Sneak peek: dropping soon</h2><p>Five new gifts a day, starting {first.strftime("%B")} {first.day}.</p>'
                  '<div class="grid">' + ''.join(card(p, soon=f'{p["live"].strftime("%b")} {p["live"].day}') for p in upcoming) + '</div>')
-    body = ('<section class="hero"><div><span class="script">Cozy Paws</span>'
+    body = (rack_top + '<section class="hero"><div><span class="script">Cozy Paws</span>'
             '<h1 class="tag">Vintage club gifts for dogs, cats &amp; the people who love them</h1>'
             '<p>Mugs, ornaments, cozy sweatshirts, blankets and goodies for the pets themselves. Original designs from Salt Lake City, printed on demand in the USA by our production partners.</p>'
             f'<a class="btn" href="{CONFIG["shop"]}" data-etsy="hero">Shop on Etsy</a><a class="btn ghost" href="/gifts/">Gift guides</a></div>'
             '<img src="/img/logo-ilustrado.png" alt="Cozy Paws Social Club logo: a sleeping dog and cat" width="340" height="340"></section>'
-            + rack_html
+            + shelf_html + rack_html
             + shop
             + (f'<h2>Gift guides</h2><div class="stamps">{stamps}</div>' if guides_live else '')
             + (f'<h2>Free pet tools</h2><div class="tools">{tl}</div>' if tl else '')

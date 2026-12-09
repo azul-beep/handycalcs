@@ -79,8 +79,8 @@ def _huella(src):
 
 def _fuentes(p, data):
     """Fotos posibles de fondo liso: la de Etsy y el mockup de Printify (data/mockups/<id de Etsy>.jpg)."""
-    out = [os.path.join(data, 'img', p['imagen'])]
-    out.append(os.path.join(data, 'mockups', p['sku'][2:] + '.jpg'))
+    # primero el mockup de Printify: viene en un color distinto en cada prenda (Azu 9 dic: que no sea todo blanco)
+    out = [os.path.join(data, 'mockups', p['sku'][2:] + '.jpg'), os.path.join(data, 'img', p['imagen'])]
     return [f for f in out if os.path.exists(f)]
 
 
@@ -139,6 +139,27 @@ HANGER = ('<svg class="hg" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 
           '<path d="M60 30L8 54h104z" fill="none" stroke="#9a8f86" stroke-width="3" stroke-linejoin="round"/></svg>')
 
 
+def _color_medio(path):
+    from PIL import Image
+    im = Image.open(path).convert('RGBA').resize((40, 40))
+    px = [p[:3] for p in im.getdata() if p[3] > 200]
+    return tuple(sum(c[i] for c in px) / max(1, len(px)) for i in range(3))
+
+
+def _alternar(items, out):
+    """Ordena para que no queden juntas dos prendas del mismo color: empieza por la más colorida y
+    después siempre elige la más distinta a la anterior."""
+    cols = {id(x): _color_medio(os.path.join(out, 'img', 'rack', x[0]['sku'] + '.webp')) for x in items}
+    sat = lambda c: max(c) - min(c)
+    resto = sorted(items, key=lambda x: -sat(cols[id(x)]))
+    orden = [resto.pop(0)]
+    while resto:
+        prev = cols[id(orden[-1])]
+        resto.sort(key=lambda x: -sum((a - b) ** 2 for a, b in zip(cols[id(x)], prev)))
+        orden.append(resto.pop(0))
+    return orden
+
+
 def _dup(li):
     copia = li.replace('<a class="', '<a aria-hidden="true" tabindex="-1" class="')
     return li + copia * 2
@@ -148,11 +169,12 @@ def block(prods, data, out, shop):
     rack, shelf = productos(prods, data, out)
     html_ = ''
     if len(rack) >= 4:
+        rack = _alternar(rack, out)
         li = ''
         for p, (w, h), _, _ in rack:
             tote = 'tote' in p['short'].lower()  # la bolsa cuelga de sus manijas, sin percha
             li += (f'<a class="hang{" tote" if tote else ""}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">{"" if tote else HANGER}'
-                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false">'
+                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" draggable="false">'
                    f'<span class="tag">${E(p["precio"])}</span></a>')
         html_ += f'''<section class="rack" aria-label="The rack: our pet-lover apparel">
 <p class="rk-k">The rack</p><h2 class="rk-h">Fresh off the hanger</h2>
@@ -187,7 +209,7 @@ SHELF_ON = True
 
 
 CSS = """
-.rack{width:100vw;margin:34px 0 10px calc(50% - 50vw);background:#FFFDF8;border-block:1px solid var(--line);padding:34px 0 26px;text-align:center;overflow:hidden}
+.rack{width:100vw;margin:-1px 0 26px calc(50% - 50vw);background:#FFFDF8;border-block:1px solid var(--line);padding:20px 0 18px;text-align:center;overflow:hidden}
 .rk-k{margin:0;font:600 12px/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8a7a6c}
 .rk-h{margin:10px auto 0;font-family:Lora,Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);color:var(--plum);border:0;padding:0;display:block}
 .rk-h::after{display:none}
@@ -204,7 +226,7 @@ CSS = """
 .hang:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
 .rk-now{min-height:1.6em;margin:4px 20px 0;font-size:17px;color:var(--ink)}.rk-now b{font-weight:600}.rk-now span{color:var(--blue)}
 .rk-cta{margin:6px 0 0}.rk-cta a{font:600 12px/1 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--gold);padding:12px 0 6px;display:inline-block}
-.shelf{margin-top:-11px;border-top:0;padding-top:30px;background:#FFFDF8}
+.shelf{margin-top:26px;padding-top:30px;background:#FFFDF8}
 .sh{--k:1;height:calc(400px*var(--k))}
 .sh-board{position:absolute;left:0;right:0;top:calc(230px*var(--k));height:14px;background:linear-gradient(#c9a77c,#a9845a 70%,#8d6b45);box-shadow:0 8px 14px rgba(59,36,51,.18);border-radius:2px}
 .sh .rk-t{height:100%;align-items:stretch;gap:clamp(14px,2.6vw,34px);padding-left:20px}
