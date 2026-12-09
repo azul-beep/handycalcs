@@ -117,6 +117,9 @@ def productos(prods, data, out):
             if any(bin(hu[0] ^ o[0]).count('1') < 6 and sum(abs(a - b) for a, b in zip(hu[1], o[1])) < 12 for o in huellas[grupo]):
                 break  # misma foto que uno que ya está
             size = _recorte(src, os.path.join(out, 'img', 'rack', p['sku'] + '.webp'), 520 if grupo == 'rack' else 440, 14 if grupo == 'rack' else 28)
+            if size:  # versión según el contenido: el navegador guarda /img/* 7 días y si no, sigue mostrando la foto vieja
+                import hashlib
+                p['_v'] = hashlib.md5(open(os.path.join(out, 'img', 'rack', p['sku'] + '.webp'), 'rb').read()).hexdigest()[:8]
             if size:
                 huellas[grupo].append(hu)
                 disenos[grupo].add(clave)
@@ -174,7 +177,7 @@ def block(prods, data, out, shop):
         for p, (w, h), _, _ in rack:
             tote = 'tote' in p['short'].lower()  # la bolsa cuelga de sus manijas, sin percha
             li += (f'<a class="hang{" tote" if tote else ""}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">{"" if tote else HANGER}'
-                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" draggable="false">'
+                   f'<img src="/img/rack/{p["sku"]}.webp?v={p.get('_v', '1')}" alt="{E(p["short"])}" width="{w}" height="{h}" draggable="false">'
                    f'<span class="tag">${E(p["precio"])}</span></a>')
         html_ += f'''<section class="rack" aria-label="The rack: our pet-lover apparel">
 <p class="rk-k">The rack</p><h2 class="rk-h">Fresh off the hanger</h2>
@@ -195,7 +198,7 @@ def block(prods, data, out, shop):
         li = ''
         for p, (w, h), donde, alto in orden:
             li += (f'<a class="it {donde}" style="--h:{alto}" href="/p/{p["slug"]}/" data-n="{E(p["short"])}" data-p="${E(p["precio"])}">'
-                   f'<img src="/img/rack/{p["sku"]}.webp" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false"></a>')
+                   f'<img src="/img/rack/{p["sku"]}.webp?v={p.get('_v', '1')}" alt="{E(p["short"])}" width="{w}" height="{h}" loading="lazy" draggable="false"></a>')
         html_ += f'''<section class="rack shelf" aria-label="The shelf: mugs, ornaments and home gifts">
 <p class="rk-k">The shelf</p><h2 class="rk-h">Mugs, ornaments &amp; cozy things</h2>
 <div class="rk-v sh" data-dir="1"><div class="sh-board"></div><div class="rk-t">{_dup(li)}</div></div>
