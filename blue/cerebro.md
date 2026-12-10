@@ -34,7 +34,7 @@ Sin contraseñas, tokens ni datos personales.
    3. Nunca borrar ni reemplazar nada salvo que ella lo diga. Ante duda, agregar y conservar lo viejo.
    4. Si el mensaje se puede leer de dos formas, preguntarle antes de tocar nada.
    5. Al mostrar el resultado, decir qué NO se tocó.
-20. CONTROL DE PERSONAJES ANTES DE MOSTRAR UNA TIRA (Azu 10 dic: "en ninguna soy yo", "es un desastre lo que me presentás"). En los reels de Cozy la mamá es Azu (su personaje animado, hoja azu-hoja-a) y el papá es Lauti (su hoja). India sigue la hoja mov01-sentada y la gatita es la real (j0-gatita-sola). Cada imagen se pone al lado de la hoja de cada personaje que aparece y se anota OK o FALLA por personaje, junto con la física (nada atraviesa nada). Con una sola FALLA, la tira no se muestra: se rehace. Está en las skills jurado-videos, arte-continuidad-videos y copiar-video-cuadro-por-cuadro.
+20. CONTROL DE PERSONAJES ANTES DE MOSTRAR UNA TIRA (Azu 10 dic: "en ninguna soy yo", "es un desastre lo que me presentás"). En los reels de Cozy la mamá es Azu (su personaje animado, hoja azu-hoja-a) y el papá es Lauti (su hoja). India sigue la hoja mov01-sentada y la gatita es la real (j0-gatita-sola). Cada imagen se pone al lado de la hoja de cada personaje que aparece y se anota OK o FALLA por personaje, junto con la física (nada atraviesa nada). Con una sola FALLA, la tira no se muestra: se rehace. Herramienta: herramientas/control-personajes/control.py (la tira no se arma sin control que dé PASA). Nada se genera sin la hoja de cada personaje adjunta y nada se anima con un personaje en FALLA (Azu: "que no se gaste crédito ni nada con los personajes incorrectos"). Está en las skills de video.
 
 ## Hecho
 | Fecha | Qué | Estado |
