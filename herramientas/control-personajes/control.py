@@ -49,6 +49,13 @@ def cargar(p, h=H):
     return im.resize((max(1, int(im.width * r)), h))
 
 
+ELENCO = '/mnt/project-files/cozypaws/elenco'
+# Por defecto las hojas salen de la carpeta elenco (azu.png, lauti.png, india.png, gatita.png).
+if 'hojas' not in spec:
+    spec['hojas'] = {}
+    for it in spec['imagenes']:
+        for p in it['personajes']:
+            spec['hojas'].setdefault(p, os.path.join(ELENCO, p.lower() + '.png'))
 hojas = {}
 for nombre, ruta in spec['hojas'].items():
     if os.path.exists(ruta):
