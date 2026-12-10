@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
+<rect width="850" height="1100" fill="#fff"/>
+<defs><clipPath id="m546424"><rect x="60" y="70" width="730" height="960" rx="28"/></clipPath></defs>
+<g clip-path="url(#m546424)">
+<circle cx="700.0" cy="330.0" r="40.0" fill="#fff" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="752.0" y1="330.0" x2="770.0" y2="330.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="745.0" y1="356.0" x2="760.6" y2="365.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="726.0" y1="375.0" x2="735.0" y2="390.6" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="700.0" y1="382.0" x2="700.0" y2="400.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="674.0" y1="375.0" x2="665.0" y2="390.6" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="655.0" y1="356.0" x2="639.4" y2="365.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="648.0" y1="330.0" x2="630.0" y2="330.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="655.0" y1="304.0" x2="639.4" y2="295.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="674.0" y1="285.0" x2="665.0" y2="269.4" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="700.0" y1="278.0" x2="700.0" y2="260.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="726.0" y1="285.0" x2="735.0" y2="269.4" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="745.0" y1="304.0" x2="760.6" y2="295.0" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96.0,320.0 A19.8,19.8 0 0 1 123.0,298.4 A27.0,27.0 0 0 1 166.2,289.4 A23.4,23.4 0 0 1 202.2,312.8 A12.6,12.6 0 0 1 204.0,320.0 Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60,920 Q240,890 425,915 T800,905 L800,1040 L60,1040 Z" fill="#fff" stroke="#000" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114.0,845.6 Q122.3,886.7 114.0,915.5" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M118.1,890.8 q24.7,-16.4 32.9,4.1 q-16.4,16.4 -32.9,-4.1Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="133.6" cy="845.6" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="123.8" cy="862.5" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104.3" cy="862.5" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="94.5" cy="845.6" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104.3" cy="828.7" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="123.8" cy="828.7" r="12.7" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="114.0" cy="845.6" r="11.3" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M209.3,852.9 Q216.1,887.0 209.3,910.9" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M212.7,890.4 q20.5,-13.6 27.3,3.4 q-13.6,13.6 -27.3,-3.4Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="225.5" cy="852.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="217.4" cy="866.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="201.2" cy="866.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="193.1" cy="852.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="201.2" cy="838.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="217.4" cy="838.9" r="10.6" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="209.3" cy="852.9" r="9.4" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M648.1,857.9 Q655.7,896.1 648.1,922.8" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M651.9,899.9 q22.9,-15.3 30.5,3.8 q-15.3,15.3 -30.5,-3.8Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="666.2" cy="857.9" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="657.1" cy="873.6" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="639.0" cy="873.6" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="630.0" cy="857.9" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="639.0" cy="842.2" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="657.1" cy="842.2" r="11.8" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="648.1" cy="857.9" r="10.5" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M738.9,834.3 Q746.1,870.2 738.9,895.4" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M742.5,873.8 q21.6,-14.4 28.7,3.6 q-14.4,14.4 -28.7,-3.6Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="756.0" cy="834.3" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="747.5" cy="849.1" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730.4" cy="849.1" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="721.9" cy="834.3" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730.4" cy="819.5" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="747.5" cy="819.5" r="11.1" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="738.9" cy="834.3" r="9.9" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122.2,1004.9 Q124.2,986.9 114.2,974.9 M136.2,1004.9 L136.2,970.9 M150.2,1004.9 Q148.2,986.9 158.2,974.9" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.1,998.5 Q294.1,980.5 284.1,968.5 M306.1,998.5 L306.1,964.5 M320.1,998.5 Q318.1,980.5 328.1,968.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M423.4,996.4 Q425.4,978.4 415.4,966.4 M437.4,996.4 L437.4,962.4 M451.4,996.4 Q449.4,978.4 459.4,966.4" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M514.7,987.2 Q516.7,969.2 506.7,957.2 M528.7,987.2 L528.7,953.2 M542.7,987.2 Q540.7,969.2 550.7,957.2" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M666.5,989.4 Q668.5,971.4 658.5,959.4 M680.5,989.4 L680.5,955.4 M694.5,989.4 Q692.5,971.4 702.5,959.4" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(155.0,370.0) scale(2.7000)"><path d="M30,178 L170,178" fill="none" stroke="#000" stroke-width="2.3703703703703702" stroke-linejoin="round" stroke-linecap="round"/><path d="M56,40 L44,8 L80,30 Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M144,40 L156,8 L120,30 Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M100,24 C150,24 162,70 160,110 C158,160 132,178 100,178 C68,178 42,160 40,110 C38,70 50,24 100,24Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M100,104 C128,104 140,130 136,160 C120,174 80,174 64,160 C60,130 72,104 100,104Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M73,126 Q80,135 87,126" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M93,126 Q100,135 107,126" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M113,126 Q120,135 127,126" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M73,144 Q80,153 87,144" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M93,144 Q100,153 107,144" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M113,144 Q120,153 127,144" fill="none" stroke="#000" stroke-width="1.1851851851851851" stroke-linejoin="round" stroke-linecap="round"/><path d="M44,96 Q22,130 52,164 Q60,128 44,96Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M156,96 Q178,130 148,164 Q140,128 156,96Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="76.0" cy="70.0" r="24.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="124.0" cy="70.0" r="24.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="76.0" cy="70.0" r="12.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="76.0" cy="71.2" r="6.6" fill="#000"/><circle cx="78.4" cy="68.2" r="2.2" fill="#fff"/><circle cx="124.0" cy="70.0" r="12.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="124.0" cy="71.2" r="6.6" fill="#000"/><circle cx="126.4" cy="68.2" r="2.2" fill="#fff"/><path d="M92,88 L108,88 L100,104 Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M76,176 l4,8 M84,176 l0,9 M92,176 l-4,8" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/><path d="M108,176 l4,8 M116,176 l0,9 M124,176 l-4,8" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="425" y="224.4" text-anchor="middle" font-family="Inter" font-weight="900" font-size="120.0" fill="#fff" stroke="#000" stroke-width="3.5" stroke-linejoin="round" letter-spacing="6">BÚHO</text>
+</g>
+<rect x="60" y="70" width="730" height="960" rx="28" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="425" y="1072" text-anchor="middle" font-family="Inter" font-size="13" fill="#888">SITE_NAME · gratis para uso personal</text>
+</svg>

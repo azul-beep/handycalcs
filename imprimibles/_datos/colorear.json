@@ -767,6 +767,97 @@
    "alt": "Patrón geométrico de flor de la vida para colorear, lámina antiestrés en blanco y negro",
    "n": 67,
    "fecha": "2026-12-07"
+  },
+  {
+   "cat": "animales",
+   "k": 21,
+   "seed": 546424,
+   "tipo": "animal",
+   "clave": "buho",
+   "titulo": "Dibujo de búho para colorear (2)",
+   "slug": "buho-para-colorear-2",
+   "alt": "Dibujo de el búho para colorear para niños, con el nombre en letras grandes",
+   "n": 69,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "animales",
+   "k": 23,
+   "seed": 601857,
+   "tipo": "animal",
+   "clave": "leon",
+   "titulo": "Dibujo de león para colorear (2)",
+   "slug": "leon-para-colorear-2",
+   "alt": "Dibujo de el león para colorear para niños, con el nombre en letras grandes",
+   "n": 76,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "mandalas",
+   "k": 22,
+   "seed": 562262,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 22",
+   "slug": "mandala-para-colorear-022",
+   "alt": "Mandala para colorear número 22, dibujo de líneas en blanco y negro para imprimir",
+   "n": 71,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "mandalas",
+   "k": 23,
+   "seed": 586019,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 23",
+   "slug": "mandala-para-colorear-023",
+   "alt": "Mandala para colorear número 23, dibujo de líneas en blanco y negro para imprimir",
+   "n": 74,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "paisajes",
+   "k": 14,
+   "seed": 554343,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 14",
+   "slug": "paisaje-montana-014",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 14",
+   "n": 70,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "paisajes",
+   "k": 15,
+   "seed": 593938,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 15",
+   "slug": "paisaje-montana-015",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 15",
+   "n": 75,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "geometricos",
+   "k": 15,
+   "seed": 578100,
+   "tipo": "geo_truchet",
+   "titulo": "Patrón geométrico para colorear: Laberinto de curvas (15)",
+   "slug": "patron-geometrico-015",
+   "alt": "Patrón geométrico de laberinto de curvas para colorear, lámina antiestrés en blanco y negro",
+   "n": 73,
+   "fecha": "2026-12-10"
+  },
+  {
+   "cat": "animales",
+   "k": 22,
+   "seed": 570181,
+   "tipo": "animal",
+   "clave": "pez",
+   "titulo": "Dibujo de pez para colorear (2)",
+   "slug": "pez-para-colorear-2",
+   "alt": "Dibujo de el pez para colorear para niños, con el nombre en letras grandes",
+   "n": 72,
+   "fecha": "2026-12-10"
   }
  ]
 }

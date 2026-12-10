@@ -543,6 +543,70 @@
    "slug": "numero-20-veinte-twenty",
    "alt": "Ficha para repasar el número 20, contar estrellas y escribir veinte y twenty",
    "fecha": "2026-12-07"
+  },
+  {
+   "n": 69,
+   "tipo": "letra",
+   "titulo": "Letra S para repasar: S de sol / S is for sun",
+   "slug": "letra-s",
+   "alt": "Ficha de caligrafía de la letra S mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 70,
+   "tipo": "letra",
+   "titulo": "Letra T para repasar: T de tortuga / T is for turtle",
+   "slug": "letra-t",
+   "alt": "Ficha de caligrafía de la letra T mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 71,
+   "tipo": "letra",
+   "titulo": "Letra U para repasar: U de uvas / U is for umbrella",
+   "slug": "letra-u",
+   "alt": "Ficha de caligrafía de la letra U mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 72,
+   "tipo": "letra",
+   "titulo": "Letra V para repasar: V de vaca / V is for van",
+   "slug": "letra-v",
+   "alt": "Ficha de caligrafía de la letra V mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 73,
+   "tipo": "letra",
+   "titulo": "Letra W para repasar: W de wafle / W is for whale",
+   "slug": "letra-w",
+   "alt": "Ficha de caligrafía de la letra W mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 74,
+   "tipo": "letra",
+   "titulo": "Letra X para repasar: X de xilófono / X is for x-ray",
+   "slug": "letra-x",
+   "alt": "Ficha de caligrafía de la letra X mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 75,
+   "tipo": "letra",
+   "titulo": "Letra Y para repasar: Y de yoyó / Y is for yellow",
+   "slug": "letra-y",
+   "alt": "Ficha de caligrafía de la letra Y mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
+  },
+  {
+   "n": 76,
+   "tipo": "letra",
+   "titulo": "Letra Z para repasar: Z de zanahoria / Z is for zebra",
+   "slug": "letra-z",
+   "alt": "Ficha de caligrafía de la letra Z mayúscula y minúscula, con palabras en español e inglés",
+   "fecha": "2026-12-10"
   }
  ]
 }
