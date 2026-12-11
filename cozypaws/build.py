@@ -437,7 +437,7 @@ footer{background:var(--plum);color:var(--cream);margin-top:50px;border-top:5px 
 footer a{color:var(--cream);margin-right:16px}footer .fb{display:flex;align-items:center;gap:14px}footer img{width:64px}footer .script{color:var(--cream);font-size:30px}
 #cc{position:fixed;bottom:12px;left:12px;right:12px;max-width:540px;background:var(--plum);color:var(--cream);padding:14px 16px;border-radius:16px;font-size:14px;display:none;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #cc button{margin:8px 8px 0 0;padding:7px 16px;border-radius:99px;border:0;cursor:pointer;font:inherit}#cc .y{background:var(--gold);color:#fff}#cc a{color:#f3c9a0}
-@media(max-width:760px){#cc{top:8px;bottom:auto;left:8px;right:8px;padding:8px 12px;font-size:12.5px;line-height:1.35;border-radius:12px}#cc br{display:none}#cc button{margin:6px 6px 0 0;padding:5px 14px}}
+@media(max-width:760px){#cc{top:8px;bottom:auto;left:8px;right:8px;padding:8px 12px;font-size:12.5px;line-height:1.35;border-radius:12px}#cc br{display:none}#cc a{margin-right:10px}#cc button{margin:6px 6px 0 0;padding:5px 14px}}
 @media(max-width:760px){body{font-size:16px}h1{font-size:32px}h2{font-size:24px}.hero{grid-template-columns:1fr;padding:24px 20px;text-align:center}.hero img{max-width:190px;order:-1}.hero .script{font-size:56px}.hero .tag{font-size:20px}
 .btn.ghost{margin:10px 0 0}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card .t{font-size:14px;padding:10px 10px 0}.card .m{padding:2px 10px 10px;font-size:12px}.card .price{font-size:16px}
 .prod{grid-template-columns:1fr;gap:16px}.club{grid-template-columns:1fr;text-align:center;padding:24px}.club img{margin:0 auto;width:110px}
