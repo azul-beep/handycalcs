@@ -607,6 +607,22 @@
    "slug": "letra-z",
    "alt": "Ficha de caligrafía de la letra Z mayúscula y minúscula, con palabras en español e inglés",
    "fecha": "2026-12-10"
+  },
+  {
+   "n": 77,
+   "tipo": "unir",
+   "titulo": "Une el animal con su nombre en inglés – repaso n.º 1",
+   "slug": "une-animales-ingles-001",
+   "alt": "Ficha bilingüe para unir con flechas cuatro animales con su nombre en inglés",
+   "fecha": "2026-12-11"
+  },
+  {
+   "n": 78,
+   "tipo": "unir",
+   "titulo": "Une el animal con su nombre en inglés – repaso n.º 2",
+   "slug": "une-animales-ingles-002",
+   "alt": "Ficha bilingüe para unir con flechas cuatro animales con su nombre en inglés",
+   "fecha": "2026-12-11"
   }
  ]
 }

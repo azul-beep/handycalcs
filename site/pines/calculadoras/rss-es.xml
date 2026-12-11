@@ -6,6 +6,15 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Quitar tildes y acentos de un texto (gratis en línea)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/quitar-acentos/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Quita tildes y acentos de cualquier texto: á é í ó ú ü quedan como letras simples, con opción de mantener la ñ. Útil para nombres de archivo, enlaces y sistemas viejos.</description>
+    <guid isPermaLink="false">handycalcs-tool-accents-es</guid>
+    <pubDate>Fri, 11 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>¿Cuántas noches faltan para Navidad? | ¿Cuántos días faltan para Navidad?</title>
     <link>https://gethandycalcs.pages.dev/es/cuantos-dias-faltan-para-navidad/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
     <description>¿Cuántas noches faltan para Navidad? Son las noches que quedan antes de la mañana de Navidad. En Nochebuena falta una. Calculadora gratis, sin registro.</description>
@@ -49,15 +58,6 @@
     <pubDate>Sun, 06 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-a.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Generador de equipos al azar: divide una lista en grupos (gratis)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-equipos/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Divide una lista de nombres en equipos o grupos al azar y parejos. Elige la cantidad de equipos o de personas por equipo. Ideal para clases, deportes y trabajo.</description>
-    <guid isPermaLink="false">handycalcs-tool-teams-es</guid>
-    <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-teams-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

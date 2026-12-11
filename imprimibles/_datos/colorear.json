@@ -858,6 +858,28 @@
    "alt": "Dibujo de el pez para colorear para niños, con el nombre en letras grandes",
    "n": 72,
    "fecha": "2026-12-10"
+  },
+  {
+   "cat": "mandalas",
+   "k": 24,
+   "seed": 617695,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 24",
+   "slug": "mandala-para-colorear-024",
+   "alt": "Mandala para colorear número 24, dibujo de líneas en blanco y negro para imprimir",
+   "n": 78,
+   "fecha": "2026-12-11"
+  },
+  {
+   "cat": "geometricos",
+   "k": 16,
+   "seed": 609776,
+   "tipo": "geo_estrellas8",
+   "titulo": "Patrón geométrico para colorear: Estrellas de mosaico (16)",
+   "slug": "patron-geometrico-016",
+   "alt": "Patrón geométrico de estrellas de mosaico para colorear, lámina antiestrés en blanco y negro",
+   "n": 77,
+   "fecha": "2026-12-11"
   }
  ]
 }
