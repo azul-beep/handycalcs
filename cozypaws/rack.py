@@ -177,7 +177,9 @@ requestAnimationFrame(step)})();
 
 DRAW_JS = r"""
 (function(){var d=document.getElementById('draw');if(!d)return;var K='cp_draw_v1';try{if(localStorage.getItem(K))return}catch(e){}
-var prev=null,shown=false;function open(){if(shown)return;shown=true;try{localStorage.setItem(K,'1')}catch(e){}prev=document.activeElement;d.hidden=false;
+var prev=null,shown=false,pend=false;function busy(){var c=document.getElementById('cc');return c&&c.style.display==='block'}
+addEventListener('cc-done',function(){if(pend)setTimeout(open,3000)});
+function open(){if(shown)return;if(busy()){pend=true;return}shown=true;try{localStorage.setItem(K,'1')}catch(e){}prev=document.activeElement;d.hidden=false;
 requestAnimationFrame(function(){d.classList.add('in')});d.querySelector('.dw').focus();if(window.gtag)gtag('event','lucky_draw_open')}
 function close(){d.classList.remove('in');setTimeout(function(){d.hidden=true;if(prev&&prev.focus)prev.focus()},350)}
 setTimeout(open,7000);addEventListener('scroll',function s(){if(scrollY>innerHeight*1.2){open();removeEventListener('scroll',s)}},{passive:true});
