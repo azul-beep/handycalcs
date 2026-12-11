@@ -437,6 +437,7 @@ footer{background:var(--plum);color:var(--cream);margin-top:50px;border-top:5px 
 footer a{color:var(--cream);margin-right:16px}footer .fb{display:flex;align-items:center;gap:14px}footer img{width:64px}footer .script{color:var(--cream);font-size:30px}
 #cc{position:fixed;bottom:12px;left:12px;right:12px;max-width:540px;background:var(--plum);color:var(--cream);padding:14px 16px;border-radius:16px;font-size:14px;display:none;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #cc button{margin:8px 8px 0 0;padding:7px 16px;border-radius:99px;border:0;cursor:pointer;font:inherit}#cc .y{background:var(--gold);color:#fff}#cc a{color:#f3c9a0}
+@media(max-width:760px){#cc{top:8px;bottom:auto;left:8px;right:8px;padding:8px 12px;font-size:12.5px;line-height:1.35;border-radius:12px}#cc br{display:none}#cc button{margin:6px 6px 0 0;padding:5px 14px}}
 @media(max-width:760px){body{font-size:16px}h1{font-size:32px}h2{font-size:24px}.hero{grid-template-columns:1fr;padding:24px 20px;text-align:center}.hero img{max-width:190px;order:-1}.hero .script{font-size:56px}.hero .tag{font-size:20px}
 .btn.ghost{margin:10px 0 0}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card .t{font-size:14px;padding:10px 10px 0}.card .m{padding:2px 10px 10px;font-size:12px}.card .price{font-size:16px}
 .prod{grid-template-columns:1fr;gap:16px}.club{grid-template-columns:1fr;text-align:center;padding:24px}.club img{margin:0 auto;width:110px}
@@ -458,7 +459,7 @@ def analytics():
         js += "window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=0;"
     js += "}"
     js += """var c=localStorage.getItem('ww_cc');if(c==='y')wwLoad();else if(c!=='n'){document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('cc');b.style.display='block';
-b.querySelector('.y').onclick=function(){localStorage.setItem('ww_cc','y');b.style.display='none';wwLoad()};b.querySelector('.n').onclick=function(){localStorage.setItem('ww_cc','n');b.style.display='none'}})}
+b.querySelector('.y').onclick=function(){localStorage.setItem('ww_cc','y');b.style.display='none';wwLoad();dispatchEvent(new Event('cc-done'))};b.querySelector('.n').onclick=function(){localStorage.setItem('ww_cc','n');b.style.display='none';dispatchEvent(new Event('cc-done'))}})}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-etsy]');if(a&&window.gtag)gtag('event','etsy_click',{item_id:a.getAttribute('data-etsy')});if(a&&window.fbq)fbq('trackCustom','EtsyClick');var f=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(f&&window.gtag)gtag('event','affiliate_click',{program:f.getAttribute('data-aff')||f.textContent.trim().slice(0,60),link_domain:f.hostname});if(f&&window.fbq)fbq('trackCustom','AffiliateClick');});"""
     ads = ''
     if CONFIG['adsense_on']:
@@ -485,9 +486,16 @@ def page(path, title, desc, body, today, image=None, jsonld=None, canonical=True
     url = CONFIG['url'] + path
     img = CONFIG['url'] + (image or '/img/og.jpg')
     days = (CONFIG['christmas_cutoff'] - today).days
-    bar = (f'Order by Dec 10 for Christmas delivery in the US ({days} days left)' if 0 <= days <= 40
-           else 'Original gifts for pet people, printed on demand in the USA')
-    bar = '✦ ' + bar + ' ✦'
+    alt = '✦ Original gifts for pet people, printed on demand in the USA ✦'
+    if 0 <= days <= 40:
+        left = 'today is the last day' if days == 0 else ('1 day left' if days == 1 else f'{days} days left')
+        # La web se arma una vez por día: el script recalcula los días en el navegador y, pasada la fecha, pone el texto normal.
+        end = (CONFIG['christmas_cutoff'] + dt.timedelta(days=1)).isoformat() + 'T07:00:00Z'  # medianoche de Utah
+        bar = (f'<div class="bar" data-end="{end}" data-alt="{E(alt)}">✦ Order by Dec 10 for Christmas delivery in the US ({left}) ✦</div>'
+               "<script>(function(){var b=document.querySelector('.bar[data-end]'),n=Math.floor((new Date(b.dataset.end)-Date.now())/864e5);"
+               "b.textContent=n<0?b.dataset.alt:'\\u2726 Order by Dec 10 for Christmas delivery in the US ('+(n>1?n+' days left':n==1?'1 day left':'today is the last day')+') \\u2726'})()</script>")
+    else:
+        bar = f'<div class="bar">{alt}</div>'
     metas = ''
     if CONFIG['pinterest_verify']:
         metas += f'<meta name="p:domain_verify" content="{E(CONFIG["pinterest_verify"])}">'
@@ -502,7 +510,7 @@ def page(path, title, desc, body, today, image=None, jsonld=None, canonical=True
 <link rel="alternate" type="application/rss+xml" title="{CONFIG['name']}" href="/feed.xml"><link rel="icon" href="/img/icon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Yesteryear-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/AbrilFatface-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#4E7F86"><style>{CSS}</style>{ld}{analytics()}</head><body>
-<div class="bar">{bar}</div>
+{bar}
 <header><div class="in"><a class="brand" href="/"><img src="/img/logo-160.png" alt="" width="58" height="58"><span>Cozy Paws</span></a>
 <nav><a href="/gifts/">Gift guides</a><a href="/tools/">Pet tools</a><a href="/blog/">Pet tips</a><a href="/fun/">Fun app</a><a href="/diary/">Pet diary</a><a href="/about/">About</a><a class="shop" href="{CONFIG['shop']}" data-etsy="shop">Shop on Etsy</a></nav></div></header>
 <main>{body}{signup() if path not in ('/', '/privacy/', '/terms/') else ''}</main>
@@ -560,7 +568,7 @@ def hub_page(prods, guides_live, today):
     toc = ''.join(f'<a href="#{s["id"]}">{E(s["h2"])}</a>' for s, _ in secs)
     days = (CONFIG['christmas_cutoff'] - today).days
     ship = (f'<div class="ship"><b>Shipping:</b> order physical gifts by December 10 for Christmas delivery in the US'
-            + (f' ({days} days left)' if days >= 0 else '') + '. Printables download instantly, even on Christmas Eve.</div>'
+            + ((' (today is the last day)' if days == 0 else ' (1 day left)' if days == 1 else f' ({days} days left)') if days >= 0 else '') + '. Printables download instantly, even on Christmas Eve.</div>'
             if today <= dt.date(today.year, 12, 24) else '')
     body = (f'<p class="note"><a href="/">Home</a> › <a href="/gifts/">Gift guides</a> › Christmas gift guide for dog owners</p>'
             f'<h1>{E(HUB["h1"])} ({y})</h1><p class="lead">{E(HUB["intro"])}</p>{ship}'
