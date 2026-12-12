@@ -394,6 +394,7 @@ h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gol
 .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:30px;align-items:center;background:var(--cream2);border:2px solid var(--line);border-radius:28px;padding:34px 40px;margin-top:22px;box-shadow:0 10px 30px rgba(59,36,51,.07)}
 .hero .script{font-size:72px;line-height:1;display:block;margin-bottom:6px}.hero .tag{font-family:Abril,Georgia,serif;color:var(--blue);font-size:24px;line-height:1.3;margin:0 0 14px}
 .hero p{margin:0 0 20px;color:#5a4a44}.hero img{width:100%;max-width:340px;justify-self:center}
+.hero-pics{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1.2}.hero-pics a{position:relative;display:block;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(59,36,51,.14)}.hero-pics a:first-child{grid-row:1/3}.hero .hero-pics img{width:100%;height:100%;max-width:none;object-fit:cover;display:block;transition:transform .3s}.hero-pics a:hover img{transform:scale(1.04)}.hero-pics .pp{position:absolute;left:10px;bottom:10px;background:rgba(255,250,240,.94);color:var(--plum);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){.hero-pics img{transition:none}}
 .btn{display:inline-block;background:var(--plum);color:var(--cream)!important;padding:13px 24px;border-radius:99px;text-decoration:none;font-family:Abril,Georgia,serif;font-size:17px;letter-spacing:.4px;border:0;cursor:pointer;box-shadow:0 4px 0 #24151f}
 .btn:hover{transform:translateY(1px);box-shadow:0 3px 0 #24151f}.btn.ghost{background:transparent;color:var(--plum)!important;border:2px solid var(--plum);box-shadow:none;margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
@@ -438,7 +439,7 @@ footer a{color:var(--cream);margin-right:16px}footer .fb{display:flex;align-item
 #cc{position:fixed;bottom:12px;left:12px;right:12px;max-width:540px;background:var(--plum);color:var(--cream);padding:14px 16px;border-radius:16px;font-size:14px;display:none;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #cc button{margin:8px 8px 0 0;padding:7px 16px;border-radius:99px;border:0;cursor:pointer;font:inherit}#cc .y{background:var(--gold);color:#fff}#cc a{color:#f3c9a0}
 @media(max-width:760px){#cc{top:8px;bottom:auto;left:8px;right:8px;padding:8px 12px;font-size:12.5px;line-height:1.35;border-radius:12px}#cc br{display:none}#cc a{margin-right:10px}#cc button{margin:6px 6px 0 0;padding:5px 14px}}
-@media(max-width:760px){body{font-size:16px}h1{font-size:32px}h2{font-size:24px}.hero{grid-template-columns:1fr;padding:24px 20px;text-align:center}.hero img{max-width:190px;order:-1}.hero .script{font-size:56px}.hero .tag{font-size:20px}
+@media(max-width:760px){body{font-size:16px}h1{font-size:32px}h2{font-size:24px}.hero{grid-template-columns:1fr;padding:24px 20px;text-align:center}.hero img{max-width:190px;order:-1}.hero .hero-pics{order:-1;aspect-ratio:1.5;margin-bottom:6px}.hero .script{font-size:56px}.hero .tag{font-size:20px}
 .btn.ghost{margin:10px 0 0}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card .t{font-size:14px;padding:10px 10px 0}.card .m{padding:2px 10px 10px;font-size:12px}.card .price{font-size:16px}
 .prod{grid-template-columns:1fr;gap:16px}.club{grid-template-columns:1fr;text-align:center;padding:24px}.club img{margin:0 auto;width:110px}
 header .in{justify-content:center}.brand span{font-size:32px}.brand img{width:46px;height:46px}nav{justify-content:center}nav a{font-size:14px;padding:6px 10px}}
@@ -526,6 +527,21 @@ def page(path, title, desc, body, today, image=None, jsonld=None, canonical=True
         os.makedirs(d, exist_ok=True)
         f = os.path.join(d, 'index.html')
     open(f, 'w', encoding='utf-8').write(doc)
+
+
+HERO_PICKS = ['4627711416', '4626486462', '4627745509']  # portada (Azu 12 dic, idea TikTok: producto real en la primera pantalla)
+
+
+def hero_pics(all_prods):
+    """Tres fotos reales con ambiente arriba de todo, cada una lleva a su producto. Si falta alguna, queda el logo."""
+    by = {p['sku']: p for p in all_prods}
+    ps = [by['e-' + i] for i in HERO_PICKS if 'e-' + i in by and os.path.exists(os.path.join(OUT, 'img', 'p', 'e-' + i + '.jpg'))]
+    if len(ps) < 3:
+        return '<img src="/img/logo-ilustrado.png" alt="Cozy Paws Social Club logo: a sleeping dog and cat" width="340" height="340">'
+    prio = ' fetchpriority="high"'
+    return '<div class="hero-pics">' + ''.join(
+        f'<a href="/p/{p["slug"]}/"><img src="/img/p/{p["sku"]}.jpg" alt="{E(p["short"])}" width="500" height="500"'
+        f'{prio if n == 0 else ""}><span class="pp">${E(p["precio"])}</span></a>' for n, p in enumerate(ps)) + '</div>'
 
 
 def card(p, soon=None):
@@ -921,11 +937,27 @@ def make_images(all_prods, guides_live, tools_live, today=None):
     # imagen para compartir (1200x630)
     og = Image.new('RGB', (1200, 630), CREAM)
     d = ImageDraw.Draw(og)
-    lg = logo.copy(); lg.thumbnail((470, 470)); og.paste(lg, (70, 80), lg)
-    d.text((590, 150), 'Cozy Paws', font=font('script', 150), fill=PLUM)
-    f2 = font('title', 40)
-    d.text((600, 360), 'Vintage club gifts for dogs, cats', font=f2, fill=BLUE)
-    d.text((600, 412), '& the people who love them', font=f2, fill=BLUE)
+    fotos = [os.path.join(OUT, 'img', 'p', 'e-' + i + '.jpg') for i in HERO_PICKS]
+    if all(os.path.exists(f) for f in fotos):  # idea ogimage.gallery (Azu 12 dic): el producto real manda, la marca acompaña
+        def foto(f, w, h, x, y):
+            im = Image.open(f).convert('RGB'); r = max(w / im.width, h / im.height)
+            im = im.resize((round(im.width * r), round(im.height * r)))
+            im = im.crop(((im.width - w) // 2, (im.height - h) // 2, (im.width - w) // 2 + w, (im.height - h) // 2 + h))
+            m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w, h], 22, fill=255)
+            og.paste(im, (x, y), m)
+        foto(fotos[0], 360, 530, 40, 40); foto(fotos[1], 260, 257, 412, 40); foto(fotos[2], 260, 257, 412, 313)
+        lg = logo.copy(); lg.thumbnail((120, 120)); og.paste(lg, (720, 56), lg)
+        d.text((712, 175), 'Cozy Paws', font=font('script', 104), fill=PLUM)
+        f2 = font('title', 36)
+        for n, t in enumerate(['Gifts for dog & cat', 'people (and their pets)']):
+            d.text((720, 330 + n * 46), t, font=f2, fill=BLUE)
+        d.text((720, 452), 'Shop on Etsy', font=font('title', 30), fill=PLUM)
+    else:
+        lg = logo.copy(); lg.thumbnail((470, 470)); og.paste(lg, (70, 80), lg)
+        d.text((590, 150), 'Cozy Paws', font=font('script', 150), fill=PLUM)
+        f2 = font('title', 40)
+        d.text((600, 360), 'Vintage club gifts for dogs, cats', font=f2, fill=BLUE)
+        d.text((600, 412), '& the people who love them', font=f2, fill=BLUE)
     d.rectangle([0, 600, 1200, 608], fill=GOLD); d.rectangle([0, 608, 1200, 630], fill=BLUE)
     og.save(os.path.join(OUT, 'img', 'og.jpg'), 'JPEG', quality=86)
 
@@ -1009,7 +1041,7 @@ def build(today):
             '<h1 class="tag">Vintage club gifts for dogs, cats &amp; the people who love them</h1>'
             '<p>Mugs, ornaments, cozy sweatshirts, blankets and goodies for the pets themselves. Original designs from Salt Lake City, printed on demand in the USA by our production partners.</p>'
             f'<a class="btn" href="{CONFIG["shop"]}" data-etsy="hero">Shop on Etsy</a><a class="btn ghost" href="/gifts/">Gift guides</a></div>'
-            '<img src="/img/logo-ilustrado.png" alt="Cozy Paws Social Club logo: a sleeping dog and cat" width="340" height="340"></section>'
+            + hero_pics(prods) + '</section>'
             + rack_html
             + shop
             + (f'<h2>Gift guides</h2><div class="stamps">{stamps}</div>' if guides_live else '')

@@ -130,6 +130,32 @@ def img_copy(src, dst, width):
     im.save(dst, quality=85, optimize=True)
 
 
+def share_image(prods):
+    """Imagen para compartir 1200x630 (Azu 12 dic, idea ogimage.gallery): productos reales a la derecha, marca y beneficio a la izquierda.
+    Antes se copiaba un pin vertical y se cortaba al compartir el link."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    lora = os.path.join(HERE, '..', 'cozypaws', 'data', 'fonts', 'Lora.ttf')
+    F = lambda n: ImageFont.truetype(lora, n)
+    og = Image.new('RGB', (1200, 630), (246, 243, 238))
+    d = ImageDraw.Draw(og)
+    picks = ([p for p in prods if p.get('lang', 'en') == 'en'] + [p for p in prods if p.get('lang', 'en') != 'en'])[:3]
+    pos = [(640, 60, -6), (870, 50, 5), (760, 255, 0)]
+    for p, (x, y, ang) in zip(picks, pos):
+        im = Image.open(os.path.join(OUT, p['img'].lstrip('/'))).convert('RGB')
+        im = im.crop((0, 0, im.width, im.height)).resize((290, 290))
+        card = Image.new('RGBA', (306, 306), (255, 255, 255, 255)); card.paste(im, (8, 8))
+        card = card.rotate(ang, expand=True, resample=Image.BICUBIC)
+        sh = Image.new('RGBA', card.size, (0, 0, 0, 0)); sh.putalpha(card.split()[3].point(lambda a: 60 if a else 0))
+        sh = sh.filter(ImageFilter.GaussianBlur(10))
+        og.paste((47, 59, 51), (x + 6, y + 14), sh); og.paste(card, (x, y), card)
+    d.text((70, 150), CONFIG['name'], font=F(76), fill=(47, 59, 51))
+    for n, t in enumerate(['Calm printable journals', 'and digital planners']):
+        d.text((72, 270 + n * 50), t, font=F(40), fill=(79, 107, 85))
+    d.rounded_rectangle([72, 410, 392, 468], 29, fill=(79, 107, 85))
+    d.text((100, 420), 'Instant download', font=F(30), fill=(255, 255, 255))
+    og.save(os.path.join(OUT, 'og-image.jpg'), quality=88)
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     prods, favs = parse_products(), parse_favorites()
@@ -191,7 +217,7 @@ def main():
         '<p>Purchases happen on Payhip or Amazon, under their own privacy policies. Some links are affiliate links: as an Amazon Associate we earn from qualifying purchases.</p>'
         '<p>Depending on where you live you may ask to access or delete your data, or opt out of sale or sharing: write to us. We do not sell personal information.</p>'))
     # share image
-    shutil.copy(os.path.join(OUT, 'pins', prods[min(2, len(prods) - 1)]['id'] + '.jpg'), os.path.join(OUT, 'og-image.jpg'))
+    share_image(prods)
     # feed (keeps first-seen dates so Pinterest only pins new items)
     feed = os.path.join(HERE, 'feed-dates.json')
     seen = json.load(open(feed)) if os.path.exists(feed) else {}
