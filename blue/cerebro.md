@@ -75,3 +75,15 @@ Sin contraseñas, tokens ni datos personales.
 - Videos y guiones: `/mnt/project-files/cuenta-ia/` (aprobados en `para-publicar/aprobados/`, portadas en `portadas-reels/`).
 - Voces: Blue = Carito (eleven_v4), Claude = Leo.
 - Publicación automática por API: `blue/LEEME.md` (frenada hasta tener token de Meta).
+
+## Correcciones de Azu: lista fija (12 dic 2026, aprobada por Azu para siempre)
+Azu tuvo que repetir lo mismo en cada video. Ninguna tira ni video le llega sin `correcciones.jpg` con las 8 en OK y un cuadro de prueba por cada una (herramientas/correcciones-azu/correcciones.py):
+1. India expresiva estilo Pixar, la emoción se lee: ojos grandes y brillantes, cejas que se mueven, orejas que acompañan (arriba sorpresa, atrás culpa), boca. Cada imagen y clip de India lleva india.png + elenco/india-expresiones.png adjuntas y la emoción escrita en el prompt; control.py exige "expresion"/"expresion_ok" y la compara grande.
+2. Igual al original plano por plano: acción, tiempos, cámara.
+3. Cada emoción con su causa visible en la toma anterior.
+4. Personajes según su hoja y proporciones (Azu, Lauti, India, gatita).
+5. Nadie mira a cámara (salvo que la historia lo pida).
+6. Física real: nada flota, crece, aparece ni atraviesa.
+7. Velocidad y acciones que se VEN.
+8. Audio VIRAL en tendencia en IG (es cuenta de creador de contenido), nunca música genérica de CapCut/biblioteca. El video sale con sfx fuertes en el cuadro exacto; el audio en tendencia se pone en IG al publicar.
+No inventar reglas que Azu no dijo ("se entiende sin sonido" nunca lo pidió).

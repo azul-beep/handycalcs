@@ -15,6 +15,8 @@ control.json:
 }
 resultado por personaje: "OK" o "FALLA: motivo". fisica: "OK" o "FALLA: motivo".
 OBLIGATORIO desde 12 dic: "caras": {"Azu": [x0,y0,x1,y1], ...} (fracciones de la imagen) para CADA personaje:
+desde 12 dic noche: con India, "expresion": {"India": "sorpresa"} y "expresion_ok": {"India": "OK: ojos grandes, cejas arriba, orejas paradas"}
+(se compara grande contra elenco/india-expresiones.png; si la emocion no se lee, FALLA y se rehace).
 el control pone la cara recortada grande al lado de la cara de la hoja (elenco/caras.json) para compararlas de verdad.
 Personas de cuerpo entero: "cuerpo": {"Lauti": [y_arriba_cabeza, y_menton, y_pies]} (fracciones);
 falla si la proporción cabeza/cuerpo se aleja más de 30% de la hoja (cabeza gigante).
@@ -76,6 +78,10 @@ if os.path.exists(_cj):
     CARAS = json.load(open(_cj))
 
 
+# Hoja de expresiones Pixar de India: elenco/india-expresiones.png + cajas en caras.json["India_expresiones"]
+EXPR_HOJA = os.path.join(ELENCO, 'india-expresiones.png')
+EXPRESIONES = CARAS.get('India_expresiones', {}) if os.path.exists(EXPR_HOJA) else {}
+
 def recorte(ruta, caja, lado=300):
     im = Image.open(ruta).convert('RGB')
     w, h = im.size
@@ -111,6 +117,20 @@ for it in spec['imagenes']:
             prop = (chin - top) / max(1e-6, pies - top)
             if prop > ref * 1.3 or prop < ref * 0.7:
                 problemas.append(f"{it['img']}: {p} cabeza/cuerpo {prop:.2f} vs hoja {ref:.2f} (proporciones mal)")
+    # Expresion (Azu 12 dic, enojada: "India sale sin emocion"): cada imagen con India
+    # dice que emocion pide la toma y el revisor escribe si SE LEE, mirando el recorte grande.
+    if 'India' in it['personajes']:
+        emo = it.get('expresion', {}).get('India')
+        veredicto = it.get('expresion_ok', {}).get('India', '')
+        if not emo:
+            problemas.append(f"{it['img']}: falta la emocion pedida de India (expresion: {{'India': 'sorpresa'}})")
+        elif emo not in EXPRESIONES:
+            problemas.append(f"{it['img']}: no hay hoja de expresiones de India para '{emo}' (elenco/india-expresiones.png)")
+        if not veredicto:
+            problemas.append(f"{it['img']}: expresion de India sin revisar")
+        elif not veredicto.upper().startswith('OK'):
+            problemas.append(f"{it['img']}: expresion India {veredicto}")
+        estados.append(('Emocion ' + (emo or '?'), veredicto or 'SIN REVISAR'))
     fis = it.get('fisica', '')
     if not fis:
         problemas.append(f"{it['img']}: física sin revisar")
@@ -125,7 +145,7 @@ for it, im, est in filas:
     w = im.width + 30 + sum(hojas[p].width + 20 for p in it['personajes'] if p in hojas) + ANCHO_TXT
     ancho = max(ancho, w + 80)
 ancho = max(ancho, 1200)
-alto = 170 + len(filas) * (H + 60 + 340) + 40
+alto = 170 + len(filas) * (H + 60 + 340) + sum(480 for it, _, _ in filas if 'India' in it['personajes']) + 40
 out = Image.new('RGB', (ancho, alto), '#F4EFE8')
 dr = ImageDraw.Draw(out)
 ok_total = not problemas
@@ -168,6 +188,21 @@ for it, im, est in filas:
         else:
             x += 30
     y += 340
+    if 'India' in it['personajes']:
+        x = 40
+        emo = it.get('expresion', {}).get('India', '?')
+        dr.text((x, y), f'EMOCION PEDIDA: {emo}  ->  ' + it.get('expresion_ok', {}).get('India', 'SIN REVISAR')[:60], font=FS, fill='#2b2b2b')
+        caja = it.get('caras', {}).get('India')
+        if caja:
+            try:
+                c = recorte(os.path.join(d, it['img']), caja, lado=420)
+                out.paste(c, (x, y + 40)); x += c.width + 20
+            except Exception:
+                pass
+        if emo in EXPRESIONES:
+            c2 = recorte(EXPR_HOJA, EXPRESIONES[emo], lado=420)
+            out.paste(c2, (x, y + 40)); dr.text((x, y + 40 + 424), 'hoja Pixar: ' + emo, font=F, fill='#555')
+        y += 480
 
 nombre = os.path.splitext(os.path.basename(spec_path))[0]
 salida = os.path.join(d, f'{nombre}.jpg')
