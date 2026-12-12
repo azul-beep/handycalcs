@@ -6,6 +6,15 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>¿El sorteo de amigo secreto es gratis? | Sorteo de amigo secreto</title>
+    <link>https://gethandycalcs.pages.dev/es/amigo-secreto-sorteo/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
+    <description>¿El sorteo de amigo secreto es gratis? Sí. Sin registro, sin email y sin límite de nombres. Calculadora gratis, sin registro.</description>
+    <guid isPermaLink="false">handycalcs-calc-secretsanta-es-b</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-b.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-b.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Quitar tildes y acentos de un texto (gratis en línea)</title>
     <link>https://gethandycalcs.pages.dev/es/herramientas/quitar-acentos/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
     <description>Quita tildes y acentos de cualquier texto: á é í ó ú ü quedan como letras simples, con opción de mantener la ñ. Útil para nombres de archivo, enlaces y sistemas viejos.</description>
@@ -49,15 +58,6 @@
     <pubDate>Mon, 07 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Sorteo de amigo secreto gratis: sin email ni registro</title>
-    <link>https://gethandycalcs.pages.dev/es/amigo-secreto-sorteo/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Sorteo de amigo secreto (amigo invisible) gratis. Agrega los nombres, evita que las parejas se toquen, pon un presupuesto y recibe un link privado para cada persona.</description>
-    <guid isPermaLink="false">handycalcs-calc-secretsanta-es-a</guid>
-    <pubDate>Sun, 06 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-es-a.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

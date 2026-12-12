@@ -880,6 +880,40 @@
    "alt": "Patrón geométrico de estrellas de mosaico para colorear, lámina antiestrés en blanco y negro",
    "n": 77,
    "fecha": "2026-12-11"
+  },
+  {
+   "cat": "mandalas",
+   "k": 25,
+   "seed": 641452,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 25",
+   "slug": "mandala-para-colorear-025",
+   "alt": "Mandala para colorear número 25, dibujo de líneas en blanco y negro para imprimir",
+   "n": 81,
+   "fecha": "2026-12-12"
+  },
+  {
+   "cat": "paisajes",
+   "k": 16,
+   "seed": 633533,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 16",
+   "slug": "paisaje-montana-016",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 16",
+   "n": 80,
+   "fecha": "2026-12-12"
+  },
+  {
+   "cat": "animales",
+   "k": 24,
+   "seed": 625614,
+   "tipo": "animal",
+   "clave": "tortuga",
+   "titulo": "Dibujo de tortuga para colorear (2)",
+   "slug": "tortuga-para-colorear-2",
+   "alt": "Dibujo de la tortuga para colorear para niños, con el nombre en letras grandes",
+   "n": 79,
+   "fecha": "2026-12-12"
   }
  ]
 }

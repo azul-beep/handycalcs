@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Online Timer and Stopwatch With Alarm (Full Screen)</title>
+    <link>https://gethandycalcs.pages.dev/tools/online-timer/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Free countdown timer with alarm and stopwatch. One-tap 1, 5, 10, 25 and 60 minute timers, full screen for classrooms and meetings.</description>
+    <guid isPermaLink="false">handycalcs-tool-timer-en</guid>
+    <pubDate>Sat, 12 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-timer-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-timer-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Is this Secret Santa generator free? | Secret Santa Generator</title>
     <link>https://gethandycalcs.pages.dev/secret-santa-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
     <description>Is this Secret Santa generator free? Yes. No sign-up, no email and no limit on names. Free calculator, no sign-up.</description>
@@ -49,15 +58,6 @@
     <pubDate>Mon, 07 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-a.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Image Converter: PNG to JPG, JPG to PNG, WebP to JPG (Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/image-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Convert images between JPG, PNG and WebP in your browser: PNG to JPG, WebP to PNG, JPG to WebP and more. Free, private, many files at once.</description>
-    <guid isPermaLink="false">handycalcs-tool-convert-en</guid>
-    <pubDate>Sun, 06 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-convert-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

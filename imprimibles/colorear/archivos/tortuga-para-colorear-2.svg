@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 850 1100">
+<rect width="850" height="1100" fill="#fff"/>
+<defs><clipPath id="m625614"><rect x="60" y="70" width="730" height="960" rx="28"/></clipPath></defs>
+<g clip-path="url(#m625614)">
+<circle cx="257.2" cy="370.9" r="8.9" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="549.0" cy="347.0" r="16.3" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="672.1" cy="288.1" r="13.7" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200.9" cy="297.1" r="16.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="631.2" cy="287.4" r="15.1" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="581.8" cy="250.4" r="12.2" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60,960 Q200,920 330,955 T600,950 T800,940 L800,1040 L60,1040 Z" fill="#fff" stroke="#000" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0,975.0 C80.0,908.1 140.0,841.2 110.0,752.1 C150.0,841.2 100.0,908.1 132.0,975.0 Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200.0,975.0 C170.0,926.7 230.0,878.4 200.0,813.9 C240.0,878.4 190.0,926.7 222.0,975.0 Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640.0,975.0 C610.0,927.4 670.0,879.8 640.0,816.3 C680.0,879.8 630.0,927.4 662.0,975.0 Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M730.0,975.0 C700.0,920.2 760.0,865.4 730.0,792.3 C770.0,865.4 720.0,920.2 752.0,975.0 Z" fill="#fff" stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="393.0" cy="1009.9" rx="14.5" ry="8.0" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="415.8" cy="986.2" rx="14.2" ry="8.0" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="362.1" cy="1010.3" rx="15.4" ry="8.0" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="570.4" cy="999.1" rx="15.2" ry="8.0" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="295.7" cy="999.0" rx="21.7" ry="8.0" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(155.0,370.0) scale(2.7000)"><ellipse cx="42.0" cy="150.0" rx="14.0" ry="18.0" transform="rotate(25 42.0 150.0)" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="158.0" cy="150.0" rx="14.0" ry="18.0" transform="rotate(-25 158.0 150.0)" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M176,128 L196,136 L178,140 Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30.0" cy="112.0" r="22.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24.0" cy="106.0" r="6.0" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24.0" cy="106.6" r="3.3" fill="#000"/><circle cx="25.2" cy="105.1" r="1.1" fill="#fff"/><path d="M15.0,120.0 Q22.0,125.6 29.0,120.0" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/><path d="M38,140 C38,70 76,48 104,48 C140,48 176,76 176,140 Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><path d="M30,140 L184,140 Q186,152 176,152 L38,152 Q28,152 30,140Z" fill="#fff" stroke="#000" stroke-width="1.4814814814814814" stroke-linejoin="round" stroke-linecap="round"/><polygon points="125.1,107.0 106.0,118.0 86.9,107.0 86.9,85.0 106.0,74.0 125.1,85.0" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/><polygon points="79.0,125.5 66.0,133.0 53.0,125.5 53.0,110.5 66.0,103.0 79.0,110.5" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/><polygon points="159.0,125.5 146.0,133.0 133.0,125.5 133.0,110.5 146.0,103.0 159.0,110.5" fill="none" stroke="#000" stroke-width="1.3333333333333333" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="425" y="220.9" text-anchor="middle" font-family="Inter" font-weight="900" font-size="114.3" fill="#fff" stroke="#000" stroke-width="3.5" stroke-linejoin="round" letter-spacing="6">TORTUGA</text>
+</g>
+<rect x="60" y="70" width="730" height="960" rx="28" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="425" y="1072" text-anchor="middle" font-family="Inter" font-size="13" fill="#888">SITE_NAME · gratis para uso personal</text>
+</svg>
