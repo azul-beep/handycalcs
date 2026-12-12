@@ -14,6 +14,10 @@ control.json:
   ]
 }
 resultado por personaje: "OK" o "FALLA: motivo". fisica: "OK" o "FALLA: motivo".
+OBLIGATORIO desde 12 dic: "caras": {"Azu": [x0,y0,x1,y1], ...} (fracciones de la imagen) para CADA personaje:
+el control pone la cara recortada grande al lado de la cara de la hoja (elenco/caras.json) para compararlas de verdad.
+Personas de cuerpo entero: "cuerpo": {"Lauti": [y_arriba_cabeza, y_menton, y_pies]} (fracciones);
+falla si la proporción cabeza/cuerpo se aleja más de 30% de la hoja (cabeza gigante).
 
 Sale: control-<nombre>.jpg en la carpeta del reel, con una fila por imagen.
 Termina con código 1 y escribe NO SE ENTREGA si:
@@ -63,6 +67,23 @@ for nombre, ruta in spec['hojas'].items():
     else:
         problemas.append(f'falta la hoja de {nombre}: {ruta}')
 
+# Caras de las hojas (elenco/caras.json) y control de caras y proporciones (Azu 12 dic:
+# el control daba OK a personas que no eran Azu ni Lauti y a un Lauti de cabeza gigante,
+# porque mirando el cuadro entero en chico no se ve la cara).
+CARAS = {}
+_cj = os.path.join(ELENCO, 'caras.json')
+if os.path.exists(_cj):
+    CARAS = json.load(open(_cj))
+
+
+def recorte(ruta, caja, lado=300):
+    im = Image.open(ruta).convert('RGB')
+    w, h = im.size
+    c = im.crop((int(caja[0] * w), int(caja[1] * h), int(caja[2] * w), int(caja[3] * h)))
+    r = lado / c.height
+    return c.resize((max(1, int(c.width * r)), lado))
+
+
 filas = []
 for it in spec['imagenes']:
     ruta = os.path.join(d, it['img'])
@@ -80,6 +101,16 @@ for it in spec['imagenes']:
         elif not v.upper().startswith('OK'):
             problemas.append(f"{it['img']}: {p} {v}")
         estados.append((p, v or 'SIN REVISAR'))
+    caras = it.get('caras', {})
+    for p in it['personajes']:
+        if p not in caras:
+            problemas.append(f"{it['img']}: falta el recorte de cara de {p} (caras: [x0,y0,x1,y1])")
+    for p, (top, chin, pies) in it.get('cuerpo', {}).items():
+        ref = CARAS.get(p, {}).get('proporcion')
+        if ref:
+            prop = (chin - top) / max(1e-6, pies - top)
+            if prop > ref * 1.3 or prop < ref * 0.7:
+                problemas.append(f"{it['img']}: {p} cabeza/cuerpo {prop:.2f} vs hoja {ref:.2f} (proporciones mal)")
     fis = it.get('fisica', '')
     if not fis:
         problemas.append(f"{it['img']}: física sin revisar")
@@ -94,7 +125,7 @@ for it, im, est in filas:
     w = im.width + 30 + sum(hojas[p].width + 20 for p in it['personajes'] if p in hojas) + ANCHO_TXT
     ancho = max(ancho, w + 80)
 ancho = max(ancho, 1200)
-alto = 170 + len(filas) * (H + 60) + 40
+alto = 170 + len(filas) * (H + 60 + 340) + 40
 out = Image.new('RGB', (ancho, alto), '#F4EFE8')
 dr = ImageDraw.Draw(out)
 ok_total = not problemas
@@ -121,7 +152,22 @@ for it, im, est in filas:
         ty += 40
     if it.get('nota'):
         dr.text((x, ty + 10), it['nota'][:50], font=F, fill='#555')
-    y += H + 60
+    y += H + 40
+    x = 40
+    for p, caja in it.get('caras', {}).items():
+        try:
+            c = recorte(os.path.join(d, it['img']), caja)
+        except Exception:
+            continue
+        out.paste(c, (x, y)); dr.text((x, y + 302), p + ' (imagen)', font=F, fill='#2b2b2b'); x += c.width + 10
+        hc = CARAS.get(p, {}).get('cara')
+        hp = spec['hojas'].get(p)
+        if hc and hp and os.path.exists(hp):
+            c2 = recorte(hp, hc)
+            out.paste(c2, (x, y)); dr.text((x, y + 302), p + ' (hoja)', font=F, fill='#555'); x += c2.width + 40
+        else:
+            x += 30
+    y += 340
 
 nombre = os.path.splitext(os.path.basename(spec_path))[0]
 salida = os.path.join(d, f'{nombre}.jpg')
