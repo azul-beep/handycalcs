@@ -914,6 +914,29 @@
    "alt": "Dibujo de la tortuga para colorear para niños, con el nombre en letras grandes",
    "n": 79,
    "fecha": "2026-12-12"
+  },
+  {
+   "cat": "animales",
+   "k": 25,
+   "seed": 649371,
+   "tipo": "animal",
+   "clave": "conejo",
+   "titulo": "Dibujo de conejo para colorear (2)",
+   "slug": "conejo-para-colorear-2",
+   "alt": "Dibujo de el conejo para colorear para niños, con el nombre en letras grandes",
+   "n": 82,
+   "fecha": "2026-12-13"
+  },
+  {
+   "cat": "geometricos",
+   "k": 17,
+   "seed": 657290,
+   "tipo": "geo_escamas",
+   "titulo": "Patrón geométrico para colorear: Escamas (17)",
+   "slug": "patron-geometrico-017",
+   "alt": "Patrón geométrico de escamas para colorear, lámina antiestrés en blanco y negro",
+   "n": 83,
+   "fecha": "2026-12-13"
   }
  ]
 }
