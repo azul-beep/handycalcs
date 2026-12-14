@@ -6,6 +6,15 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>WhatsApp QR Code Generator With Pre-Filled Message (Free)</title>
+    <link>https://gethandycalcs.pages.dev/tools/whatsapp-qr-code-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Create a QR code that opens a WhatsApp chat with your number and a ready-to-send message. Ideal for shops, flyers and business cards. Free.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwa-en</guid>
+    <pubDate>Mon, 14 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>How much should I budget for Christmas? | Christmas Budget Calculator</title>
     <link>https://gethandycalcs.pages.dev/christmas-budget-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
     <description>How much should I budget for Christmas? Start from what you can pay in cash by December 25: what you have saved plus what you can set aside from your next paychecks. The calculator shows that number per paycheck. Free calculator, no sign-up.</description>
@@ -49,15 +58,6 @@
     <pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-en-b.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-en-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Random Number Generator (1-100, No Repeats, Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/random-number-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Pick random numbers between any minimum and maximum, one or many at once, with or without repeats. Great for raffles, lotteries and games.</description>
-    <guid isPermaLink="false">handycalcs-tool-randnum-en</guid>
-    <pubDate>Tue, 08 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-randnum-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-randnum-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
