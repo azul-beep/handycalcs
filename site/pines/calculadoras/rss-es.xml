@@ -6,6 +6,24 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Calculadora del porcentaje de costo de comida para restaurantes</title>
+    <link>https://gethandycalcs.pages.dev/es/calculadora-costo-de-comida/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Calcula el porcentaje de costo de comida de tu restaurante con inventario, compras y ventas. Mira el costo de lo vendido y si es sano.</description>
+    <guid isPermaLink="false">handycalcs-calc-foodcost-es-a</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Código QR de WhatsApp con mensaje listo para enviar (gratis)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/codigo-qr-whatsapp/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Crea un código QR que abre un chat de WhatsApp con tu número y un mensaje ya escrito. Ideal para negocios, volantes y tarjetas. Gratis.</description>
+    <guid isPermaLink="false">handycalcs-tool-qrwa-es</guid>
+    <pubDate>Tue, 15 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>¿Cuánto debería gastar en Navidad? | Presupuesto de Navidad</title>
     <link>https://gethandycalcs.pages.dev/es/presupuesto-de-navidad/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
     <description>¿Cuánto debería gastar en Navidad? Empieza por lo que puedes pagar en efectivo hasta el 25 de diciembre: lo ahorrado más lo que puedes separar de tus próximos cobros. La calculadora te muestra ese monto por cobro. Calculadora gratis, sin registro.</description>
@@ -40,24 +58,6 @@
     <pubDate>Fri, 11 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>¿Cuántas noches faltan para Navidad? | ¿Cuántos días faltan para Navidad?</title>
-    <link>https://gethandycalcs.pages.dev/es/cuantos-dias-faltan-para-navidad/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
-    <description>¿Cuántas noches faltan para Navidad? Son las noches que quedan antes de la mañana de Navidad. En Nochebuena falta una. Calculadora gratis, sin registro.</description>
-    <guid isPermaLink="false">handycalcs-calc-xmas-es-b</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-es-b.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-es-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Generador de números aleatorios (1 a 100, sin repetir, gratis)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/numero-aleatorio/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Elige números al azar entre un mínimo y un máximo, uno o muchos a la vez, con o sin repetir. Ideal para rifas, loterías y juegos.</description>
-    <guid isPermaLink="false">handycalcs-tool-randnum-es</guid>
-    <pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-randnum-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-randnum-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
