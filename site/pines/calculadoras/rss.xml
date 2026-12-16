@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Recipe Scaler: Double, Halve or Resize Any Recipe</title>
+    <link>https://gethandycalcs.pages.dev/recipe-scaler/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Resize any recipe to the servings you need. Paste the ingredient list and get every amount scaled, with kitchen-friendly fractions.</description>
+    <guid isPermaLink="false">handycalcs-calc-scaler-en-a</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Flip a Coin Online: Heads or Tails (Free, Fair)</title>
+    <link>https://gethandycalcs.pages.dev/tools/flip-a-coin/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Flip a virtual coin and get heads or tails with a fair 50/50 result. Keeps a count of heads and tails. Free, no ads in the way.</description>
+    <guid isPermaLink="false">handycalcs-tool-coin-en</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Calculadora del porcentaje de costo de comida para restaurantes</title>
     <link>https://gethandycalcs.pages.dev/es/calculadora-costo-de-comida/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Calcula el porcentaje de costo de comida de tu restaurante con inventario, compras y ventas. Mira el costo de lo vendido y si es sano.</description>
@@ -40,24 +58,6 @@
     <pubDate>Mon, 14 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>How much should I budget for Christmas? | Christmas Budget Calculator</title>
-    <link>https://gethandycalcs.pages.dev/christmas-budget-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
-    <description>How much should I budget for Christmas? Start from what you can pay in cash by December 25: what you have saved plus what you can set aside from your next paychecks. The calculator shows that number per paycheck. Free calculator, no sign-up.</description>
-    <guid isPermaLink="false">handycalcs-calc-xmasbudget-en-b</guid>
-    <pubDate>Sun, 13 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-b.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmasbudget-en-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Temporizador y cronómetro online con alarma (pantalla completa)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/temporizador-online/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Temporizador gratis con alarma y cronómetro. Temporizadores de 1, 5, 10, 25 y 60 minutos con un toque y pantalla completa para clases y reuniones.</description>
-    <guid isPermaLink="false">handycalcs-tool-timer-es</guid>
-    <pubDate>Sun, 13 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-timer-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-timer-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

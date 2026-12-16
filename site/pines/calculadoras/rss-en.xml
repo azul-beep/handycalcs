@@ -6,6 +6,24 @@
   <description>Free calculators and online tools for tips, pay, budgets, loans, QR codes, images and text.</description>
   <language>en</language>
   <item>
+    <title>Recipe Scaler: Double, Halve or Resize Any Recipe</title>
+    <link>https://gethandycalcs.pages.dev/recipe-scaler/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Resize any recipe to the servings you need. Paste the ingredient list and get every amount scaled, with kitchen-friendly fractions.</description>
+    <guid isPermaLink="false">handycalcs-calc-scaler-en-a</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Flip a Coin Online: Heads or Tails (Free, Fair)</title>
+    <link>https://gethandycalcs.pages.dev/tools/flip-a-coin/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Flip a virtual coin and get heads or tails with a fair 50/50 result. Keeps a count of heads and tails. Free, no ads in the way.</description>
+    <guid isPermaLink="false">handycalcs-tool-coin-en</guid>
+    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>WhatsApp QR Code Generator With Pre-Filled Message (Free)</title>
     <link>https://gethandycalcs.pages.dev/tools/whatsapp-qr-code-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
     <description>Create a QR code that opens a WhatsApp chat with your number and a ready-to-send message. Ideal for shops, flyers and business cards. Free.</description>
@@ -40,24 +58,6 @@
     <pubDate>Fri, 11 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-b.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-secretsanta-en-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Remove Accents From Text (é → e, ñ → n) Free Online</title>
-    <link>https://gethandycalcs.pages.dev/tools/remove-accents/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Strip accents and diacritics from any text: á é í ó ú ü ç ñ become plain letters. Useful for file names, URLs, usernames and old systems.</description>
-    <guid isPermaLink="false">handycalcs-tool-accents-en</guid>
-    <pubDate>Thu, 10 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-accents-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>How many sleeps until Christmas? | How Many Days Until Christmas?</title>
-    <link>https://gethandycalcs.pages.dev/how-many-days-until-christmas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
-    <description>How many sleeps until Christmas? Sleeps are the nights left before Christmas morning. On Christmas Eve there is one sleep left. Free calculator, no sign-up.</description>
-    <guid isPermaLink="false">handycalcs-calc-xmas-en-b</guid>
-    <pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-en-b.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-xmas-en-b.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
