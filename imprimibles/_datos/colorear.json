@@ -1027,6 +1027,29 @@
    "alt": "Paisaje de montañas con pinos y sol para colorear, número 18",
    "n": 90,
    "fecha": "2026-12-16"
+  },
+  {
+   "cat": "animales",
+   "k": 28,
+   "seed": 728561,
+   "tipo": "animal",
+   "clave": "oso",
+   "titulo": "Dibujo de oso para colorear (2)",
+   "slug": "oso-para-colorear-2",
+   "alt": "Dibujo de el oso para colorear para niños, con el nombre en letras grandes",
+   "n": 92,
+   "fecha": "2026-12-17"
+  },
+  {
+   "cat": "geometricos",
+   "k": 19,
+   "seed": 736480,
+   "tipo": "geo_hexagonos",
+   "titulo": "Patrón geométrico para colorear: Hexágonos (19)",
+   "slug": "patron-geometrico-019",
+   "alt": "Patrón geométrico de hexágonos para colorear, lámina antiestrés en blanco y negro",
+   "n": 93,
+   "fecha": "2026-12-17"
   }
  ]
 }
