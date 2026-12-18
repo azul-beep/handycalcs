@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Cooking Converter: Cups to Grams, Tbsp, Ml and Ounces</title>
+    <link>https://gethandycalcs.pages.dev/cooking-measurement-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Convert cups to grams, tablespoons, teaspoons, ml, ounces and pounds for flour, sugar, butter and more. Accurate kitchen conversions.</description>
+    <guid isPermaLink="false">handycalcs-calc-cooking-en-a</guid>
+    <pubDate>Fri, 18 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-cooking-en-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-cooking-en-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Online Dice Roller: Roll 1 to 10 Dice (d6, d20 and More)</title>
+    <link>https://gethandycalcs.pages.dev/tools/dice-roller/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Roll virtual dice online: 1 to 10 dice with 4, 6, 8, 10, 12, 20 or 100 sides, with the total. For board games, D&amp;D and classrooms.</description>
+    <guid isPermaLink="false">handycalcs-tool-dice-en</guid>
+    <pubDate>Fri, 18 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-dice-en.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-dice-en.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Ajustar porciones de una receta: duplicar o reducir</title>
     <link>https://gethandycalcs.pages.dev/es/ajustar-porciones-receta/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Ajusta cualquier receta a las porciones que necesitas. Pega la lista de ingredientes y obtén todas las cantidades con fracciones fáciles.</description>
@@ -40,24 +58,6 @@
     <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Calculadora del porcentaje de costo de comida para restaurantes</title>
-    <link>https://gethandycalcs.pages.dev/es/calculadora-costo-de-comida/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Calcula el porcentaje de costo de comida de tu restaurante con inventario, compras y ventas. Mira el costo de lo vendido y si es sano.</description>
-    <guid isPermaLink="false">handycalcs-calc-foodcost-es-a</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-es-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-foodcost-es-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Código QR de WhatsApp con mensaje listo para enviar (gratis)</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/codigo-qr-whatsapp/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Crea un código QR que abre un chat de WhatsApp con tu número y un mensaje ya escrito. Ideal para negocios, volantes y tarjetas. Gratis.</description>
-    <guid isPermaLink="false">handycalcs-tool-qrwa-es</guid>
-    <pubDate>Tue, 15 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-qrwa-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

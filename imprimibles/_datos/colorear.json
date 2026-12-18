@@ -1050,6 +1050,40 @@
    "alt": "Patrón geométrico de hexágonos para colorear, lámina antiestrés en blanco y negro",
    "n": 93,
    "fecha": "2026-12-17"
+  },
+  {
+   "cat": "mandalas",
+   "k": 29,
+   "seed": 744399,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 29",
+   "slug": "mandala-para-colorear-029",
+   "alt": "Mandala para colorear número 29, dibujo de líneas en blanco y negro para imprimir",
+   "n": 94,
+   "fecha": "2026-12-18"
+  },
+  {
+   "cat": "paisajes",
+   "k": 19,
+   "seed": 752318,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 19",
+   "slug": "paisaje-montana-019",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 19",
+   "n": 95,
+   "fecha": "2026-12-18"
+  },
+  {
+   "cat": "animales",
+   "k": 29,
+   "seed": 760237,
+   "tipo": "animal",
+   "clave": "pato",
+   "titulo": "Dibujo de pato para colorear (2)",
+   "slug": "pato-para-colorear-2",
+   "alt": "Dibujo de el pato para colorear para niños, con el nombre en letras grandes",
+   "n": 96,
+   "fecha": "2026-12-18"
   }
  ]
 }
