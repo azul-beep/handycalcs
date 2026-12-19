@@ -448,10 +448,12 @@ header .in{justify-content:center}.brand span{font-size:32px}.brand img{width:46
 
 def analytics():
     ga, px = CONFIG['ga4'], CONFIG['pixel']
-    js = "function wwLoad(){"
+    # Visitas: se cuentan por defecto (webs de EE.UU., se puede decir que no). Europa (por zona horaria) sigue pidiendo permiso.
+    js = "function wwGA(){if(window.wwGAok)return;window.wwGAok=1;"
     if ga:
         js += (f"var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id={ga}';document.head.appendChild(s);"
                f"window.dataLayer=window.dataLayer||[];window.gtag=function(){{dataLayer.push(arguments)}};gtag('js',new Date());gtag('config','{ga}');")
+    js += "}function wwLoad(){wwGA();"
     if px:
         js += ("!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
                "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
@@ -459,7 +461,7 @@ def analytics():
     if CONFIG['adsense_on']:
         js += "window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.pauseAdRequests=0;"
     js += "}"
-    js += """var c=localStorage.getItem('ww_cc');if(c==='y')wwLoad();else if(c!=='n'){document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('cc');b.style.display='block';
+    js += """var c=localStorage.getItem('ww_cc');if(c==='y')wwLoad();else if(c!=='n'){if(!navigator.globalPrivacyControl&&!/^(Europe|Atlantic\\/(Reykjavik|Canary|Madeira|Azores|Faroe))\\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''))wwGA();document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('cc');b.style.display='block';
 b.querySelector('.y').onclick=function(){localStorage.setItem('ww_cc','y');b.style.display='none';wwLoad();dispatchEvent(new Event('cc-done'))};b.querySelector('.n').onclick=function(){localStorage.setItem('ww_cc','n');b.style.display='none';dispatchEvent(new Event('cc-done'))}})}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-etsy]');if(a&&window.gtag)gtag('event','etsy_click',{item_id:a.getAttribute('data-etsy')});if(a&&window.fbq)fbq('trackCustom','EtsyClick');var f=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(f&&window.gtag)gtag('event','affiliate_click',{program:f.getAttribute('data-aff')||f.textContent.trim().slice(0,60),link_domain:f.hostname});if(f&&window.fbq)fbq('trackCustom','AffiliateClick');});"""
     ads = ''
@@ -1199,7 +1201,7 @@ def build(today):
     # privacidad, términos y 404
     page('/privacy/', 'Privacy Policy | Cozy Paws', 'How Cozy Paws uses cookies and data.', f"""<h1>Privacy policy</h1>
 <p>This website and its apps (including Paw Party) are run by {CONFIG['company']}, a sole proprietorship based in Utah, USA, under the Cozy Paws brand. We do not sell products on this site: purchases happen on Etsy, under Etsy's own privacy policy.</p>
-<p><b>Cookies and stats.</b> Only if you click OK in the cookie notice, we load Google Analytics (anonymous visit statistics) and the Meta Pixel (to measure ads and visits). If you click "No thanks", nothing is loaded. You can change your choice by clearing this site's data in your browser.</p>
+<p><b>Cookies and stats.</b> We use Google Analytics to count visits. If you click "No thanks", have Global Privacy Control on or visit from Europe, it only loads after you click OK. The Meta Pixel (to measure ads and visits) only loads if you click OK. You can change your choice by clearing this site's data in your browser.</p>
 <p><b>Ads.</b> We show ads from Google AdSense. Ads are only requested after you click OK in the cookie notice, and Google and its partners may then use cookies to show and measure them. See <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses data in ads</a>.</p>
 <p><b>Calculators and apps.</b> The pet tools and the Paw Party and Paw Diary apps run in your browser. What you enter (your pet's name, birthday, breed, weight, photos, diary notes, reminders, saved names) is stored only on your own device (browser storage) and is never sent to us. You can delete it at any time by deleting it in the app (Paw Diary has "Delete all my data") or clearing this site's data in your browser. We do not ask for your name, email or location in the tools.</p>
 """ + ("""<p><b>Email club.</b> If you join our email club, we store your email address (and the language of the form) with MailerLite, our email provider, to send you the free checklist, new gift drops and offers. Every email has an unsubscribe link. We never sell or share your email. To be removed, unsubscribe or write to us.</p>""" if CONFIG.get('mailerlite_action') else '') + (f"""<p><b>Optional accounts.</b> In Paw Party and Paw Diary you can choose to sign in (with Google or with a link sent to your email) to keep your data on all your devices. If you do, we store your email address and a copy of your app data (pets, small pet photo, diary notes, reminders and saved names) in Google Firebase (Firestore), in the United States. Diary photos are not uploaded. Only you can read your data. You can delete your account and the cloud copy at any time from the Account button in the app, or by writing to us.</p>""" if CONFIG.get('firebase') else '') + f"""<p><b>Affiliate links.</b> Some links on this site are affiliate links (for example Chewy, Petco, pet insurance companies, and BarkBox), sometimes through affiliate networks that send you on to the store. If you buy or sign up through them we may earn a commission, at no extra cost to you, and it never changes what we recommend. The store or network may set its own cookies when you click.</p>

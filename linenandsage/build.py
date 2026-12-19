@@ -88,10 +88,13 @@ footer{border-top:1px solid #e2ddd3;font-family:system-ui,sans-serif;font-size:1
 #ck{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;background:#fff;padding:16px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15);font-family:system-ui,sans-serif;font-size:14px}
 #ck button{margin:8px 8px 0 0;padding:8px 14px;border-radius:20px;border:1px solid #4f6b55;background:#fff;cursor:pointer}#ck .y{background:#4f6b55;color:#fff}"""
 
-TRACK = """<script>(function(){var C=%s;function load(){if(C.ga4){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+C.ga4;document.head.appendChild(s);
+# Visitas: Google Analytics cuenta por defecto (web de EE.UU.); si eligen "Only necessary", tienen Global Privacy Control
+# o están en Europa (zona horaria), solo carga si aceptan. El Píxel de Meta, solo si aceptan.
+TRACK = """<script>(function(){var C=%s;function ga(){if(window.lsGA||!C.ga4)return;window.lsGA=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+C.ga4;document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',C.ga4);}
+function load(){ga();
 if(C.pixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.pixel);fbq('track','PageView');}}
-var c=localStorage.getItem('ls_consent');if(c==='yes')load();
+var c=localStorage.getItem('ls_consent');if(c==='yes')load();else if(c!=='no'&&!navigator.globalPrivacyControl&&!/^(Europe|Atlantic\\/(Reykjavik|Canary|Madeira|Azores|Faroe))\\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''))ga();
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('ck');if(!c&&b)b.hidden=false;
 b&&b.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;var y=e.target.className==='y';localStorage.setItem('ls_consent',y?'yes':'no');b.hidden=true;if(y)load();});
 var r=document.getElementById('rc');r&&r.addEventListener('click',function(e){e.preventDefault();localStorage.removeItem('ls_consent');location.reload();});});})();</script>"""
@@ -110,7 +113,7 @@ def page(title, desc, path, body, img=None, ld=None, lang='en'):
 <header><a class="logo" href="/">Linen &amp; Sage</a><nav><a href="/#printables">Printables</a><a href="/#digital">Digital</a><a href="/favorites/">Favorites</a></nav></header>
 <main>{body}</main>
 <footer><span>© {datetime.date.today().year} {CONFIG['name']} · {CONFIG['company']}</span><span><a href="/privacy/">Privacy &amp; cookies</a> · <a href="#" id="rc">Cookie settings</a> · <a href="{CONFIG['pinterest']}">Pinterest</a> · <a href="/feed.xml">RSS</a> · <a href="mailto:{CONFIG['contact']}">Contact</a></span></footer>
-<div id="ck" hidden>We use cookies for statistics (Google Analytics) and to measure visits from ads (Meta Pixel), only if you accept. <a href="/privacy/">Privacy</a><br><button class="y">Accept</button><button class="n">Only necessary</button></div>
+<div id="ck" hidden>We use cookies to count visits (Google Analytics) and, only if you accept, to measure visits from ads (Meta Pixel). <a href="/privacy/">Privacy</a><br><button class="y">Accept</button><button class="n">Only necessary</button></div>
 </body></html>
 """
 
@@ -213,7 +216,7 @@ def main():
                     ld=[{'@context': 'https://schema.org', '@type': 'WebSite', 'name': CONFIG['name'], 'url': CONFIG['url'] + '/'}]))
     write('/privacy/', page(f"Privacy & cookies | {CONFIG['name']}", 'How Linen & Sage uses cookies and affiliate links.', '/privacy/',
         f'<h1>Privacy &amp; cookies</h1><p>{CONFIG["name"]} is run by {CONFIG["company"]} (Utah, USA). Contact: <a href="mailto:{CONFIG["contact"]}">{CONFIG["contact"]}</a>.</p>'
-        '<p>We do not ask for your name or email on this site. If you accept cookies, Google Analytics (visit statistics) and Meta Pixel (measuring visits from ads) load and collect usage data such as pages viewed, device and approximate location. If you choose "Only necessary", neither loads. Change your choice with "Cookie settings" at the bottom of every page.</p>'
+        '<p>We do not ask for your name or email on this site. Google Analytics counts visits and collects usage data such as pages viewed, device and approximate location. If you choose "Only necessary", have Global Privacy Control on or visit from Europe, it only loads after you accept. The Meta Pixel (measuring visits from ads) only loads if you accept. Change your choice with "Cookie settings" at the bottom of every page.</p>'
         '<p>Purchases happen on Payhip or Amazon, under their own privacy policies. Some links are affiliate links: as an Amazon Associate we earn from qualifying purchases.</p>'
         '<p>Depending on where you live you may ask to access or delete your data, or opt out of sale or sharing: write to us. We do not sell personal information.</p>'))
     # share image
