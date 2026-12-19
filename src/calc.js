@@ -60,7 +60,7 @@
       var name = { dec25: T('Christmas', 'Navidad'), dec24: T('Christmas Eve', 'Nochebuena'), dec31: T("New Year's Eve", 'Fin de año'), jan1: T("New Year's Day", 'Año Nuevo') }[ev];
       var dateTxt = target.toLocaleDateString(LOC, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
       if (now >= target) {
-        return { days: T('It\'s today! 🎄', '¡Es hoy! 🎄'), clock: (ev === 'dec25' || ev === 'dec24' ? T('Merry ', '¡Feliz ') : T('Happy ', '¡Feliz ')) + name + '!', sleeps: '0', weeks: '0', weekends: '0', weekday: dateTxt };
+        return { days: (ev === 'dec25' || ev === 'dec24') ? T('It\'s today! 🎄', '¡Es hoy! 🎄') : T('It\'s today! 🎉', '¡Es hoy! 🎉'), clock: (ev === 'dec25' || ev === 'dec24' ? T('Merry ', '¡Feliz ') : T('Happy ', '¡Feliz ')) + name + '!', sleeps: '0', weeks: '0', weekends: '0', weekday: dateTxt };
       }
       var today = new Date(y, now.getMonth(), now.getDate());
       var d = dayDiff(today, target), ms = target - now;
@@ -73,9 +73,34 @@
         days: d === 1 ? T('1 day', '1 día') : num(d, 0) + T(' days', ' días'),
         clock: dd + T(' d ', ' d ') + p2(hh) + ' h ' + p2(mm) + ' min ' + p2(ss) + ' s',
         sleeps: num(d, 0),
-        weeks: Math.floor(d / 7) + T(' weeks and ', ' semanas y ') + (d % 7) + T(d % 7 === 1 ? ' day' : ' days', d % 7 === 1 ? ' día' : ' días'),
+        weeks: Math.floor(d / 7) + (Math.floor(d / 7) === 1 ? T(' week and ', ' semana y ') : T(' weeks and ', ' semanas y ')) + (d % 7) + T(d % 7 === 1 ? ' day' : ' days', d % 7 === 1 ? ' día' : ' días'),
         weekends: num(sat, 0),
         weekday: dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)
+      };
+    },
+    // ---- New Year countdown: same clock as Christmas, its own page
+    newyear: function (v) { return CALCS.xmas({ event: v.event === 'dec31' ? 'dec31' : 'jan1' }); },
+    // ---- 52-week savings challenge
+    week52: function (v) {
+      var first = Math.max(0, v.first || 0), step = v.order === 'same' ? 0 : Math.max(0, v.step || 0), amts = [], i;
+      for (i = 0; i < 52; i++) amts.push(first + step * i);
+      if (v.order === 'down') amts.reverse();
+      var start = parseD(v.start) || new Date(), now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var total = 0, run = 0, rows = [], wk = Math.floor(dayDiff(start, today) / 7) + 1, sofar = 0;
+      for (i = 0; i < 52; i++) {
+        var d = new Date(start); d.setDate(d.getDate() + 7 * i);
+        run += amts[i]; total += amts[i]; if (i < wk) sofar = run;
+        rows.push(T('Week ', 'Semana ') + (i + 1) + ' · ' + d.toLocaleDateString(LOC, { month: 'short', day: 'numeric' }) + ' · ' + money(amts[i]) + ' (' + T('total ', 'total ') + money(run) + ')');
+      }
+      var nowTxt;
+      if (wk < 1) nowTxt = T('Starts on ', 'Empieza el ') + start.toLocaleDateString(LOC, { month: 'long', day: 'numeric' }) + ': ' + money(amts[0]);
+      else if (wk > 52) nowTxt = T('Challenge finished 🎉', 'Reto terminado 🎉');
+      else nowTxt = T('Week ', 'Semana ') + wk + ': ' + money(amts[wk - 1]);
+      return {
+        total: money(total), now: nowTxt,
+        sofar: wk < 1 ? money(0) : money(sofar),
+        biggest: money(Math.max.apply(null, amts)),
+        table: rows.join('\n')
       };
     },
     // ---- Secret Santa: random draw in the browser, one private link per person (match packed in the #hash)
@@ -319,7 +344,7 @@
       var d = dayDiff(a, b) + (v.incl === 'yes' ? 1 : 0), w = 0, c = new Date(a);
       for (var i = 0; i < d; i++) { var wd = c.getDay(); if (wd && wd < 6) w++; c.setDate(c.getDate() + 1); }
       var mm = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < a.getDate()) mm--;
-      return { days: num(d * sign, 0) + T(' days', ' días'), weeks: Math.floor(d / 7) + T(' weeks and ', ' semanas y ') + d % 7 + T(' days', ' días'),
+      return { days: num(d * sign, 0) + T(' days', ' días'), weeks: Math.floor(d / 7) + (Math.floor(d / 7) === 1 ? T(' week and ', ' semana y ') : T(' weeks and ', ' semanas y ')) + d % 7 + T(' days', ' días'),
         months: num(mm, 0) + T(' full months', ' meses completos') + ' (' + num(d / 365.2425, 2) + T(' years', ' años') + ')', work: num(w, 0) + T(' weekdays (Mon–Fri)', ' días hábiles (lun–vie)') };
     },
     sqft: function (v) {

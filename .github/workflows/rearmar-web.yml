@@ -35,7 +35,7 @@ jobs:
             if git diff --quiet -- site pines && [ -z "$(git ls-files --others --exclude-standard site pines)" ]; then
               echo "La web ya estaba al día"; exit 0
             fi
-            git add site pines
+            git add site pines lastmod.json
             git commit -m "Rearmar la web con los cambios de calculadoras $(date -u +%F)"
             git push origin HEAD:main && exit 0
             sleep 15
