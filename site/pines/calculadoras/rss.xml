@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Conversor de medidas de cocina: tazas a gramos, cucharadas y ml</title>
+    <link>https://gethandycalcs.pages.dev/es/conversor-medidas-de-cocina/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Pasa tazas a gramos, cucharadas, cucharaditas, ml, onzas y libras para harina, azúcar, mantequilla y más. Conversiones de cocina precisas.</description>
+    <guid isPermaLink="false">handycalcs-calc-cooking-es-a</guid>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-cooking-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-cooking-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Lanzar dados online: de 1 a 10 dados (d6, d20 y más)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/lanzar-dados/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Lanza dados virtuales: de 1 a 10 dados de 4, 6, 8, 10, 12, 20 o 100 caras, con el total. Para juegos de mesa, rol y clases.</description>
+    <guid isPermaLink="false">handycalcs-tool-dice-es</guid>
+    <pubDate>Sat, 19 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-dice-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-dice-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Cooking Converter: Cups to Grams, Tbsp, Ml and Ounces</title>
     <link>https://gethandycalcs.pages.dev/cooking-measurement-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Convert cups to grams, tablespoons, teaspoons, ml, ounces and pounds for flour, sugar, butter and more. Accurate kitchen conversions.</description>
@@ -40,24 +58,6 @@
     <pubDate>Thu, 17 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Recipe Scaler: Double, Halve or Resize Any Recipe</title>
-    <link>https://gethandycalcs.pages.dev/recipe-scaler/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Resize any recipe to the servings you need. Paste the ingredient list and get every amount scaled, with kitchen-friendly fractions.</description>
-    <guid isPermaLink="false">handycalcs-calc-scaler-en-a</guid>
-    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-scaler-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Flip a Coin Online: Heads or Tails (Free, Fair)</title>
-    <link>https://gethandycalcs.pages.dev/tools/flip-a-coin/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Flip a virtual coin and get heads or tails with a fair 50/50 result. Keeps a count of heads and tails. Free, no ads in the way.</description>
-    <guid isPermaLink="false">handycalcs-tool-coin-en</guid>
-    <pubDate>Wed, 16 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-coin-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
