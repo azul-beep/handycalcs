@@ -1,0 +1,246 @@
+{
+"calc:age": [
+"b1a57a2ab8484eb8",
+"2026-12-03"
+],
+"calc:autoloan": [
+"9295a610badd10fd",
+"2026-12-19"
+],
+"calc:bmi": [
+"0dc9a33ad6519a34",
+"2026-12-03"
+],
+"calc:budget": [
+"592a9d5453047d07",
+"2026-12-03"
+],
+"calc:calorie": [
+"9aa964764d18288e",
+"2026-12-03"
+],
+"calc:ccpayoff": [
+"513e8b0a59f9e78d",
+"2026-12-03"
+],
+"calc:compound": [
+"a52e74d846e09d0a",
+"2026-12-03"
+],
+"calc:cooking": [
+"99012a591d146492",
+"2026-12-03"
+],
+"calc:datediff": [
+"13d145f3596045c9",
+"2026-12-03"
+],
+"calc:discount": [
+"45dbae01959d9696",
+"2026-12-03"
+],
+"calc:finalgrade": [
+"ec4d5cb9a15293ba",
+"2026-12-03"
+],
+"calc:foodcost": [
+"f1903d6973192a02",
+"2026-12-03"
+],
+"calc:gas": [
+"1bc09ddd587fad7b",
+"2026-12-03"
+],
+"calc:gpa": [
+"b1f87445023a4f95",
+"2026-12-03"
+],
+"calc:hourly": [
+"6f97d506abc6b62a",
+"2026-12-03"
+],
+"calc:loan": [
+"bd19a140935880b5",
+"2026-12-03"
+],
+"calc:menuprice": [
+"9db7b2267553f803",
+"2026-12-03"
+],
+"calc:mortgage": [
+"f720cc86bf20f2fb",
+"2026-12-03"
+],
+"calc:newyear": [
+"16718ba581d72801",
+"2026-12-19"
+],
+"calc:oven": [
+"7e9ac5803ef231dc",
+"2026-12-03"
+],
+"calc:overtime": [
+"5b06a0597c88ebeb",
+"2026-12-03"
+],
+"calc:percent": [
+"e656181536055d66",
+"2026-12-03"
+],
+"calc:rule503020": [
+"1187f5e1f7eafc11",
+"2026-12-03"
+],
+"calc:salary": [
+"afed7535f347a285",
+"2026-12-03"
+],
+"calc:salestax": [
+"63f15b4126bcec59",
+"2026-12-03"
+],
+"calc:savings": [
+"5bd2da191f6d3f57",
+"2026-12-19"
+],
+"calc:scaler": [
+"576d0f8d5cbf33b5",
+"2026-12-03"
+],
+"calc:secretsanta": [
+"ca17ae0156185787",
+"2026-12-03"
+],
+"calc:split": [
+"6937d44a737fe699",
+"2026-12-03"
+],
+"calc:sqft": [
+"c6b64d0fcb3028d7",
+"2026-12-03"
+],
+"calc:timecard": [
+"3a446aa4f700d9bb",
+"2026-12-19"
+],
+"calc:tip": [
+"03f1d035674b1b62",
+"2026-12-03"
+],
+"calc:tipout": [
+"8513e0ef80dff2de",
+"2026-12-03"
+],
+"calc:week52": [
+"bd70f356b8cf34f2",
+"2026-12-19"
+],
+"calc:xmas": [
+"a426caff10bd21e1",
+"2026-12-19"
+],
+"calc:xmasbudget": [
+"2154e5a2b6ee84a4",
+"2026-12-19"
+],
+"tool:accents": [
+"f8536d159075d9bf",
+"2026-12-03"
+],
+"tool:breaks": [
+"fcde111dd1875e39",
+"2026-12-03"
+],
+"tool:case": [
+"6188cc0c91a3b448",
+"2026-12-03"
+],
+"tool:coin": [
+"5afb28a9d48db7fd",
+"2026-12-03"
+],
+"tool:compress": [
+"775b29fad9ce5493",
+"2026-12-03"
+],
+"tool:convert": [
+"7c11eae0dd8a861b",
+"2026-12-03"
+],
+"tool:dice": [
+"09eb3382399dc7d1",
+"2026-12-03"
+],
+"tool:giveaway": [
+"490ff325e290bc05",
+"2026-12-03"
+],
+"tool:invoice": [
+"c9531887c0211afd",
+"2026-12-03"
+],
+"tool:lorem": [
+"72c0e058b0301b5e",
+"2026-12-03"
+],
+"tool:names": [
+"188a7563783ec0b6",
+"2026-12-03"
+],
+"tool:palette": [
+"f4585b9b6179cbd1",
+"2026-12-03"
+],
+"tool:password": [
+"a1ccbabe68cb0cc7",
+"2026-12-03"
+],
+"tool:petage": [
+"7fc40fbb5f61acf1",
+"2026-12-03"
+],
+"tool:qr": [
+"77df32c90ede8a39",
+"2026-12-03"
+],
+"tool:qrwa": [
+"613479250bc1fda6",
+"2026-12-03"
+],
+"tool:qrwifi": [
+"e8ade99e13f235f4",
+"2026-12-03"
+],
+"tool:randnum": [
+"deaaaba18b4aab59",
+"2026-12-03"
+],
+"tool:resize": [
+"ed01acbe7f6efc3b",
+"2026-12-03"
+],
+"tool:teams": [
+"534142e11f548fa8",
+"2026-12-03"
+],
+"tool:timer": [
+"d34a03e7b212f98e",
+"2026-12-03"
+],
+"tool:tz": [
+"2f3c38d594a48cc2",
+"2026-12-03"
+],
+"tool:units": [
+"f6b68f5a776876c1",
+"2026-12-03"
+],
+"tool:wheel": [
+"6b0de878c6219020",
+"2026-12-03"
+],
+"tool:words": [
+"76bcc817f73b26de",
+"2026-12-03"
+]
+}

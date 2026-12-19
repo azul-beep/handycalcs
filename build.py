@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Static site generator for Handy Calcs. Run: python3 build.py  -> writes ./site/"""
-import html, json, os, shutil, sys, datetime
+import html, json, os, shutil, sys, datetime, hashlib
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from calcs import CALCS, CATS
 import afiliados as AF   # afiliados.json: links de afiliados además de Amazon (ver afiliados.py)
@@ -481,7 +481,7 @@ def calc_page(c, lang):
 <section class="content"><h2>{u['faq']}</h2>{faq}</section>
 <section class="content"><h2>{u['related']}</h2><div class="rels">{rel}</div></section>
 {embed_box(c, lang)}
-<p class="small upd">{'Updated' if lang == 'en' else 'Actualizado'}: {TODAY}</p>
+<p class="small upd">{'Updated' if lang == 'en' else 'Actualizado'}: {calc_date(c)}</p>
 """
     s += footer(lang) + '<script src="/calc.js?v=%s" defer></script>\n</body></html>\n' % CSS_VER
     return path, s
@@ -716,7 +716,7 @@ def tool_page(x, lang):
 {newsletter(lang)}
 <section class="content"><h2>{tu['faq']}</h2>{faq}</section>
 {'<section class="content"><h2>%s</h2><div class="rels">%s</div></section>' % (tu['more'], rel) if rel else ''}
-<p class="small upd">{'Updated' if lang == 'en' else 'Actualizado'}: {TODAY}</p>
+<p class="small upd">{'Updated' if lang == 'en' else 'Actualizado'}: {tool_date(x)}</p>
 """
     extra = '<script src="/vendor/qrcode.js?v=%s" defer></script>\n' % CSS_VER if x["engine"] == "qr" else ""
     s += footer(lang) + extra + '<script src="/tools.js?v=%s" defer></script>\n</body></html>\n' % CSS_VER
@@ -744,6 +744,24 @@ def write(path, content):
     fp = os.path.join(OUT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     with open(fp, "w", encoding="utf-8") as f: f.write(content)
+
+# ------------------------------ real "last updated" dates ------------------------------
+# lastmod.json keeps a hash of each calculator/tool definition and the day it last changed. Pages and the sitemap
+# show that date instead of today's, so Google sees a real date (a lastmod that changes every day gets ignored).
+LASTMOD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+try:
+    LASTMOD = json.load(open(LASTMOD_FILE, encoding="utf-8"))
+except (OSError, ValueError):
+    LASTMOD = {}
+def content_hash(obj):
+    return hashlib.sha1(json.dumps(obj, sort_keys=True, default=str, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+def content_date(key, obj):
+    h = content_hash(obj)
+    if LASTMOD.get(key, [None])[0] != h:
+        LASTMOD[key] = [h, TODAY]
+    return LASTMOD[key][1]
+def calc_date(c): return content_date("calc:" + c["id"], c)
+def tool_date(x): return max(content_date("tool:" + x["id"], x), tool_live(x).isoformat())
 
 def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -784,15 +802,15 @@ document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('
     write("/404.html", nf)
     # sitemap with hreflang
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    pairs = [(url("en"), url("es"))] + [(url("en", c["en"]["slug"]), url("es", c["es"]["slug"])) for c in CALCS] + \
-            [("/%s/" % k, "/es/%s/" % k) for k in ("about", "privacy", "cookies", "terms", "advertise")]
-    pairs += [(cal_paths(y)[1], cal_paths(y)[0]) for y in cal_ys]
+    pairs = [(url("en"), url("es"), TODAY)] + [(url("en", c["en"]["slug"]), url("es", c["es"]["slug"]), calc_date(c)) for c in CALCS] + \
+            [("/%s/" % k, "/es/%s/" % k, TODAY) for k in ("about", "privacy", "cookies", "terms", "advertise")]
+    pairs += [(cal_paths(y)[1], cal_paths(y)[0], TODAY) for y in cal_ys]
     if TOOLS_LIVE:
-        pairs += [(TOOL_UI["en"]["hub"], TOOL_UI["es"]["hub"])] + [(tool_url(x, "en"), tool_url(x, "es")) for x in TOOLS_LIVE]
-    for en_p, es_p in pairs:
+        pairs += [(TOOL_UI["en"]["hub"], TOOL_UI["es"]["hub"], TODAY)] + [(tool_url(x, "en"), tool_url(x, "es"), tool_date(x)) for x in TOOLS_LIVE]
+    for en_p, es_p, mod in pairs:
         for p in (en_p, es_p):
             sm.append('<url><loc>%s</loc><lastmod>%s</lastmod><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="es" href="%s"/></url>'
-                      % (abs_url(p), TODAY, abs_url(en_p), abs_url(es_p)))
+                      % (abs_url(p), mod, abs_url(en_p), abs_url(es_p)))
     if ARTICLES:
         sm.append("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (abs_url("/guides/"), TODAY))
         for a in ARTICLES:
@@ -806,6 +824,7 @@ document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('
     if CONFIG["adsense"]:
         write("/ads.txt", "google.com, %s, DIRECT, f08c47fec0942fa0\n" % CONFIG["adsense"].replace("ca-", ""))
     import importlib.util as _iu; _s = _iu.spec_from_file_location('aads', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools', 'aads.py')); _m = _iu.module_from_spec(_s); _s.loader.exec_module(_m); _m.aplicar('handycalcs', OUT)
+    json.dump(LASTMOD, open(LASTMOD_FILE, "w", encoding="utf-8"), indent=0, sort_keys=True, ensure_ascii=False)
     write("/_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Cache-Control: public, max-age=86400\n/*.js\n  Cache-Control: public, max-age=86400\n")
     print("Built %d pages into %s (guides %d/%d, tools %d/%d)" % (len(pages) + 1, OUT, len(ARTICLES), len(ALL_ARTICLES), len(TOOLS_LIVE), len(TL.TOOLS)))
 

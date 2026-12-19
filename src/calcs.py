@@ -42,7 +42,7 @@ CALCS = [
 dict(id="xmas", cat="holiday", aff="money", season=True, live=True,
  inputs=[S("event","Count down to","Cuenta regresiva para",[("dec25","Christmas Day (Dec 25)","Navidad (25 de dic.)"),("dec24","Christmas Eve (Dec 24)","Nochebuena (24 de dic.)"),("jan1","New Year's Day (Jan 1)","Año Nuevo (1 de ene.)"),("dec31","New Year's Eve (Dec 31)","Fin de año (31 de dic.)")],"dec25")],
  outputs=[O("days","Days left","Días que faltan",True),O("clock","Exact time left","Tiempo exacto que falta"),O("sleeps","Sleeps left","Noches que faltan"),O("weeks","In weeks","En semanas"),O("weekends","Weekends left to shop","Fines de semana para comprar"),O("weekday","The date","La fecha")],
- related=["xmasbudget","secretsanta","datediff"],
+ related=["xmasbudget","secretsanta","datediff","newyear"],
  en=dict(slug="how-many-days-until-christmas", title="How Many Days Until Christmas? Live Christmas Countdown",
   h1="How Many Days Until Christmas?", desc="Live Christmas countdown: days, hours, minutes and sleeps until December 25, plus how many weekends are left to shop. Also counts down to Christmas Eve and New Year.",
   intro="A live countdown to December 25 that ticks every second, with the sleeps and shopping weekends left.",
@@ -128,7 +128,7 @@ dict(id="xmasbudget", cat="holiday", aff="money", season=True,
          N("saved","Already saved for Christmas","Lo que ya tienes ahorrado",200,"1","$"),
          N("checks","Paychecks left before Christmas","Cobros que te quedan antes de Navidad",2,"1","","0")],
  outputs=[O("total","Total Christmas budget","Presupuesto total de Navidad",True),O("gifts","Gifts","Regalos"),O("left","Still to cover","Lo que te falta"),O("perCheck","Set aside from each paycheck","Separa de cada cobro"),O("split","Where the money goes","En qué se va la plata",pre=True)],
- related=["xmas","secretsanta","budget"],
+ related=["xmas","secretsanta","budget","week52"],
  en=dict(slug="christmas-budget-calculator", title="Christmas Budget Calculator: Plan Gifts, Food and Decor",
   h1="Christmas Budget Calculator", desc="Free Christmas budget calculator. List your gifts, add dinner, decorations and travel, and see the total, what is left to cover and how much to save from each paycheck.",
   intro="Add up gifts, dinner, decorations and travel, and see how much to set aside from each paycheck before December 25.",
@@ -159,6 +159,79 @@ dict(id="xmasbudget", cat="holiday", aff="money", season=True,
   faq=[("¿Cuánto debería gastar en Navidad?","Empieza por lo que puedes pagar en efectivo hasta el 25 de diciembre: lo ahorrado más lo que puedes separar de tus próximos cobros. La calculadora te muestra ese monto por cobro."),
        ("¿Cuánto gastar por persona en regalos?","No hay una regla. Muchas familias eligen un rango, como $25 a $50 por adulto y algo más para los niños. Anótalo por persona y verás tu promedio."),
        ("¿Se guardan mis datos?","No. Todo se calcula en tu dispositivo y no se envía nada.")])),
+
+# ---------------------------------------------------------------- NEW YEAR COUNTDOWN
+dict(id="newyear", cat="holiday", aff="money", season=True, live=True,
+ inputs=[S("event","Count down to","Cuenta regresiva para",[("jan1","Midnight, January 1","La medianoche del 1 de enero"),("dec31","New Year's Eve (Dec 31)","El 31 de diciembre")],"jan1")],
+ outputs=[O("days","Days left","Días que faltan",True),O("clock","Exact time left","Tiempo exacto que falta"),O("weeks","In weeks","En semanas"),O("weekday","The date","La fecha")],
+ related=["week52","savings","xmas"],
+ en=dict(slug="how-many-days-until-new-year", title="How Many Days Until New Year? Live Countdown to Midnight",
+  h1="How Many Days Until New Year?", desc="Live New Year countdown: days, hours, minutes and seconds until midnight on January 1, in your own time zone. Leave it on the TV for the last minute.",
+  intro="A live countdown to midnight on January 1 that ticks every second in your time zone.",
+  body="""<h2>How the countdown works</h2>
+<p>It counts from this second on your device to 12:00 AM on January 1 where you are. Someone in Los Angeles sees three more hours than someone in New York, which is right: midnight reaches each time zone at its own time.</p>
+<p>On January 1 it says Happy New Year for the whole day. From January 2 it starts counting to the next one.</p>
+<h2>Using it at a party</h2>
+<p>Open the page on a laptop connected to the TV and leave it there. It updates by itself every second, so you can shout the last ten seconds with everyone else. If the screen goes to sleep, tap it and the clock catches up on the spot.</p>
+<h2>Starting the year with a savings goal?</h2>
+<p>The 52-week savings challenge is the most popular one in January. Week 1 you put away $1, week 2 $2, and by the end of the year you have $1,378. The calculator below shows your own version with dates.</p>""",
+  faq=[("How many days until New Year?","The number at the top is today's answer, counted on your device in your time zone. It changes at midnight."),
+       ("Is the countdown in my time zone?","Yes. It uses your device's clock, so it counts to midnight where you are, not in New York or London."),
+       ("What day of the week is New Year's Day?","The last line of the result shows the full date with the day of the week.")]),
+ es=dict(slug="cuantos-dias-faltan-para-ano-nuevo", title="¿Cuántos días faltan para Año Nuevo? Cuenta regresiva en vivo",
+  h1="¿Cuántos días faltan para Año Nuevo?", desc="Cuenta regresiva para Año Nuevo en vivo: días, horas, minutos y segundos hasta la medianoche del 1 de enero, en tu zona horaria. Déjala en la tele para el último minuto.",
+  intro="Una cuenta regresiva en vivo hasta la medianoche del 1 de enero, segundo a segundo y en tu zona horaria.",
+  body="""<h2>Cómo funciona la cuenta regresiva</h2>
+<p>Cuenta desde este segundo, en tu dispositivo, hasta las 12:00 a. m. del 1 de enero donde estás. Si vives en Los Ángeles te faltan tres horas más que a tu familia en Nueva York, y está bien: la medianoche llega a cada zona horaria a su hora.</p>
+<p>El 1 de enero dice ¡Feliz Año Nuevo! todo el día. Desde el 2 de enero empieza a contar para el siguiente.</p>
+<h2>Para la fiesta</h2>
+<p>Abre la página en una computadora conectada a la tele y déjala ahí. Se actualiza sola cada segundo, así que pueden contar los últimos diez segundos todos juntos. Si la pantalla se apaga, tócala y el reloj se pone al día al instante.</p>
+<h2>¿Empiezas el año con una meta de ahorro?</h2>
+<p>El reto de ahorro de 52 semanas es el más buscado en enero. La semana 1 guardas $1, la semana 2 guardas $2, y a fin de año juntas $1,378. La calculadora de abajo arma tu propia tabla con fechas.</p>""",
+  faq=[("¿Cuántos días faltan para Año Nuevo?","El número de arriba es la respuesta de hoy, contada en tu dispositivo y en tu zona horaria. Cambia a la medianoche."),
+       ("¿La cuenta regresiva usa mi zona horaria?","Sí. Usa el reloj de tu dispositivo, así que cuenta hasta la medianoche donde estás tú."),
+       ("¿Qué día de la semana cae el 1 de enero?","La última línea del resultado muestra la fecha completa con el día de la semana.")])),
+
+# ---------------------------------------------------------------- 52-WEEK SAVINGS CHALLENGE
+dict(id="week52", cat="money", aff="money", season=True,
+ inputs=[N("first","Week 1 amount","Lo que guardas la semana 1",1,"1","$"),
+         N("step","Add this much each week","Lo que sumas cada semana",1,"1","$"),
+         S("order","Order","Orden",[("up","Classic: low to high","Clásico: de menos a más"),("down","Reverse: high to low","Al revés: de más a menos"),("same","Same amount every week","Igual todas las semanas")],"up"),
+         D("start","Start date","Fecha de inicio","today")],
+ outputs=[O("total","Saved after 52 weeks","Ahorro al final de las 52 semanas",True),O("now","This week","Esta semana"),O("sofar","Saved by the end of this week","Ahorrado al terminar esta semana"),O("biggest","Biggest week","La semana más cara"),O("table","Week by week","Semana por semana",pre=True)],
+ related=["savings","budget","rule503020"],
+ en=dict(slug="52-week-savings-challenge", title="52-Week Savings Challenge Calculator and Chart with Dates",
+  h1="52-Week Savings Challenge Calculator", desc="Plan the 52-week money challenge: $1 the first week, $52 the last, $1,378 in a year. Change the amounts, try the reverse version and get the chart with dates.",
+  intro="Put away a little more each week and finish the year with $1,378. Change the amounts and get your own chart with dates.",
+  body="""<h2>How the 52-week challenge works</h2>
+<p>Week 1 you save $1. Week 2, $2. Week 3, $3. Every week you add one dollar, and in week 52 you put away $52. Added up, that is <strong>$1,378</strong> in a year without ever saving more than $52 at once.</p>
+<p>Want more? Start at $2 and add $2 a week (the "double" challenge) and you end with $2,756. Start at $5 and add $5 and it is $6,890.</p>
+<h2>Why many people do it in reverse</h2>
+<p>The classic version leaves the expensive weeks for November and December, right when gifts and holiday trips come up. In the reverse version you pay $52 in January, when the resolution is fresh, and only $1 by Christmas. The total is the same.</p>
+<h2>Making it stick</h2>
+<ol><li>Pick one day of the week, ideally payday, and move the money that day.</li>
+<li>Use a separate savings account so the money is out of sight. Many banks let you set an automatic transfer.</li>
+<li>Copy the week-by-week chart into your notes or print it and cross off each week.</li>
+<li>Missed a week? Do two the next week, or move on and add the missing amount at the end.</li></ol>""",
+  faq=[("How much do you save with the 52-week challenge?","$1,378 with the classic version: $1 in week 1, $2 in week 2, up to $52 in week 52."),
+       ("Can I start the 52-week challenge in the middle of the year?","Yes. Pick any start date and the chart shows the date of each of your 52 weeks."),
+       ("Does it include interest?","No. It only adds what you put in. In a high-yield savings account you would earn a little more.")]),
+ es=dict(slug="reto-de-ahorro-52-semanas", title="Reto de ahorro de 52 semanas: calculadora y tabla con fechas",
+  h1="Reto de ahorro de 52 semanas", desc="Arma tu reto de ahorro de 52 semanas: $1 la primera semana, $52 la última y $1,378 al año. Cambia los montos, pruébalo al revés y saca la tabla con fechas.",
+  intro="Guarda un poco más cada semana y termina el año con $1,378. Cambia los montos y saca tu propia tabla con fechas.",
+  body="""<h2>Cómo funciona el reto de 52 semanas</h2>
+<p>La semana 1 guardas $1. La semana 2, $2. La semana 3, $3. Cada semana sumas un dólar, y en la semana 52 guardas $52. Todo junto da <strong>$1,378</strong> en un año, sin guardar nunca más de $52 de una vez.</p>
+<p>¿Quieres más? Empieza con $2 y suma $2 por semana (el reto "doble") y terminas con $2,756. Con $5 y sumando $5, son $6,890.</p>
+<h2>Por qué muchos lo hacen al revés</h2>
+<p>En la versión clásica las semanas más caras caen en noviembre y diciembre, justo cuando llegan los regalos y los viajes de fin de año. Al revés pagas $52 en enero, cuando las ganas están frescas, y $1 para Navidad. El total es el mismo.</p>
+<h2>Para no abandonarlo</h2>
+<ol><li>Elige un día de la semana, mejor el día que cobras, y separa la plata ese día.</li>
+<li>Usa una cuenta de ahorro aparte para no verla. Muchos bancos te dejan programar una transferencia automática.</li>
+<li>Copia la tabla semana por semana en tus notas o imprímela y tacha cada semana.</li>
+<li>¿Te saltaste una semana? Haz dos la semana siguiente, o sigue y agrega lo que faltó al final.</li></ol>""",
+  faq=[("¿Cuánto se ahorra con el reto de 52 semanas?","$1,378 con la versión clásica: $1 la semana 1, $2 la semana 2, hasta $52 la semana 52."),
+       ("¿Puedo empezar el reto a mitad de año?","Sí. Elige cualquier fecha de inicio y la tabla muestra la fecha de cada una de tus 52 semanas."),
+       ("¿Incluye intereses?","No. Solo suma lo que guardas. En una cuenta de ahorro de alto rendimiento ganarías un poco más.")])),
 
 # ---------------------------------------------------------------- TIP
 dict(id="tip", cat="restaurant", aff="restaurant",
@@ -673,7 +746,7 @@ dict(id="savings", cat="money", aff="money",
          N("monthly","Monthly deposit","Depósito mensual",400,"10","$"),
          N("rate","Annual interest (savings account)","Interés anual (cuenta de ahorro)",4,"0.1","%")],
  outputs=[O("months","Months to reach it","Meses para llegar",True),O("date","Goal reached in","Llegas en"),O("contrib","Total you deposit","Total que depositas")],
- related=["budget","rule503020","loan"],
+ related=["budget","rule503020","loan","week52"],
  en=dict(slug="savings-goal-calculator", title="Savings Goal Calculator: How Long to Save for It",
   h1="Savings Goal Calculator", desc="Find out how many months it takes to reach a savings goal with monthly deposits and interest. Plan an emergency fund, a trip or a down payment.",
   intro="Find out when you will reach your goal: an emergency fund, a car, a trip or a down payment.",
@@ -987,7 +1060,7 @@ dict(id="autoloan", cat="money", aff="money",
   faq=[("What is a good APR for a car loan?","It depends on your credit score and whether the car is new or used. Borrowers with excellent credit get the lowest rates; used cars and lower scores pay more. Compare at least two offers."),
        ("Should I include sales tax in the loan?","You can pay it upfront to borrow less, or roll it into the loan. Rolling it in is common but you pay interest on it."),
        ("Is it better to pay cash or finance?","If the loan APR is higher than what your savings earn, paying cash (or a larger down payment) saves money. Keep an emergency fund first.")]),
- es=dict(slug="calculadora-prestamo-de-auto", title="Calculadora de préstamo de auto: cuota con impuesto, entrega y cargos",
+ es=dict(slug="calculadora-prestamo-de-auto", title="Calculadora de préstamo de auto: cuota mensual con impuestos",
   h1="Calculadora de préstamo de auto", desc="Calcula la cuota mensual del auto con impuesto de venta, auto en parte de pago, pago inicial y cargos. Compara plazos de 36 a 84 meses.",
   intro="Calcula la cuota mensual del auto con todo lo que suma el concesionario: impuesto, cargos, auto en parte de pago y pago inicial.",
   body="""<h2>Cómo se calcula la cuota</h2>
@@ -1069,7 +1142,7 @@ dict(id="timecard", cat="work", aff="work",
   faq=[("Are breaks paid?","Under federal rules, short breaks of 5 to 20 minutes are paid, while meal breaks of 30 minutes or more where you are fully relieved can be unpaid. Enter only the unpaid minutes."),
        ("How do I calculate hours worked between two times?","Subtract the start time from the end time and then the unpaid break. 8:30 to 17:15 is 8 h 45 m; minus 30 minutes of lunch is 8 h 15 m, or 8.25 hours."),
        ("Does it work for night shifts?","Yes. If the end time is earlier than the start time, the calculator assumes the shift ended the next day.")]),
- es=dict(slug="calculadora-de-horas-trabajadas", title="Calculadora de horas trabajadas: horas de la semana con descansos y extras",
+ es=dict(slug="calculadora-de-horas-trabajadas", title="Calculadora de horas trabajadas con descansos y horas extra",
   h1="Calculadora de horas trabajadas", desc="Calculadora de horas trabajadas gratis: pon la hora de entrada y salida de cada día, resta el almuerzo y mira el total de horas, las horas extra y el pago.",
   intro="Suma tus horas de la semana con la hora de entrada y salida de cada día, con descansos sin pago, horas extra y sueldo.",
   body="""<h2>Cómo se usa</h2>
