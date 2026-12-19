@@ -18,14 +18,18 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Blue, una chica animada de trenza rubia, junto al título Blue en Automático">
 <meta name="twitter:card" content="summary_large_image">
-<!-- GA4 y Píxel de Meta: se activan solo si la persona acepta cookies. Reemplazar los ID cuando existan. -->
+<!-- GA4 cuenta visitas por defecto (en Europa solo si acepta); Píxel de Meta solo si acepta cookies. -->
 <script>
 const GA4_ID = 'G-8ELL0ZNG9Q', PIXEL_ID = 'PENDIENTE';
-function activarMedicion(){
-  if (GA4_ID.indexOf('PENDIENTE') < 0) {
+function activarVisitas(){
+  if (window.gaOn || GA4_ID.indexOf('PENDIENTE') >= 0) return; window.gaOn = true;
+  {
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID; document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', GA4_ID);
   }
+}
+function activarMedicion(){
+  activarVisitas();
   if (PIXEL_ID.indexOf('PENDIENTE') < 0) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID); fbq('track', 'PageView');
@@ -409,7 +413,7 @@ Dime qué herramienta gratis usar (Google Apps Script, GitHub Actions, Zapier gr
 </main>
 <div class="aads" style="width:100%;margin:24px auto 0;text-align:center"><iframe data-aa="2463942" src="//acceptable.a-ads.com/2463942/?size=Adaptive" title="Advertisement" loading="lazy" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;display:block;margin:auto"></iframe></div><footer>
 <h2>Privacidad y cookies</h2>
-<p>Esta página no pide datos personales. Si aceptas cookies, usa Google Analytics y el Píxel de Meta para contar visitas, saber qué videos traen gente y cuántos clics recibe cada herramienta. Puedes cambiar de opinión borrando los datos del sitio en tu navegador. Contenido educativo: no es asesoramiento financiero ni promete ingresos.</p>
+<p>Esta página no pide datos personales. Usa Google Analytics para contar visitas y cuántos clics recibe cada herramienta (si eliges "No, gracias" o estás en Europa, solo con tu permiso). El Píxel de Meta, solo si aceptas. Puedes cambiar de opinión borrando los datos del sitio en tu navegador. Contenido educativo: no es asesoramiento financiero ni promete ingresos.</p>
 <p>Links de afiliado: algunos botones de “Herramientas que uso” son links de afiliado. Si te suscribes con ellos, recibo una comisión sin costo extra para ti.</p>
 <p>Blue es un personaje animado; su voz y sus videos se hacen con inteligencia artificial.</p>
 <p>Diseño web: <a href="https://skyesolutionsai.com" target="_blank" rel="noopener">Skye Solutions AI</a></p>
@@ -418,7 +422,7 @@ Dime qué herramienta gratis usar (Google Apps Script, GitHub Actions, Zapier gr
 <button class="si" onclick="decidir('si')">Aceptar</button><button class="no" onclick="decidir('no')">No, gracias</button></div>
 <script>
 function decidir(v){ localStorage.setItem('cookies', v); document.getElementById('cookies').style.display = 'none'; if (v === 'si') activarMedicion(); }
-const c = localStorage.getItem('cookies'); if (c === 'si') activarMedicion(); else if (!c) document.getElementById('cookies').style.display = 'block';
+const c = localStorage.getItem('cookies'); if (c === 'si') activarMedicion(); else if (!c) { if (!/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '')) activarVisitas(); document.getElementById('cookies').style.display = 'block'; }
 document.querySelectorAll('pre').forEach(p => { const b = document.createElement('button'); b.className = 'copiar'; b.textContent = 'Copiar';
   b.onclick = () => { navigator.clipboard.writeText(p.innerText.replace(/Copiar$|¡Copiado!$/, '').trim()); b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar', 1500); }; p.appendChild(b); });
 

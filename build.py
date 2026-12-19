@@ -537,7 +537,7 @@ def legal(lang, key):
     T["privacy"] = dict(
       en=("Privacy Policy", f"""<p>Last updated: {TODAY}. This policy explains what data {E(c['name'])} ({abs_url('/')}), operated by {E(c['owner'])}, collects and why.</p>
 <h2>Numbers you type</h2><p>All calculations happen on your device. The values you enter are not sent to us or stored.</p>
-<h2>Analytics</h2><p>If you accept cookies, we use Google Analytics 4 to count visits and see which calculators are used. Google may collect your IP address (shortened), device and browser information, and pages visited. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
+<h2>Analytics</h2><p>We use Google Analytics 4 to count visits and see which calculators are used. Google may collect your IP address (shortened), device and browser information, and pages visited. If you choose "Necessary only", turn on Global Privacy Control or visit from Europe, it only runs if you accept. See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
 <h2>Advertising</h2><p>We show ads through Google AdSense. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can turn off personalized ads at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. If you choose "Necessary only", we ask Google to show non-personalized ads. Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
 <h2>Meta Pixel</h2><p>If you accept cookies, we use the Meta Pixel to measure visits that come from Facebook or Instagram ads. See <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta's privacy policy</a>.</p>
 <h2>Affiliate links</h2><p>Some pages contain affiliate links. If you buy through them we may earn a commission. The partner may set its own cookies when you click. As an Amazon Associate we earn from qualifying purchases.</p>
@@ -546,7 +546,7 @@ def legal(lang, key):
 <h2>Contact</h2><p><a href="mailto:{mail}">{mail}</a></p>"""),
       es=("Política de privacidad", f"""<p>Última actualización: {TODAY}. Esta política explica qué datos recoge {E(c['name'])} ({abs_url('/es/')}), operado por {E(c['owner'])}, y para qué.</p>
 <h2>Los números que escribes</h2><p>Todos los cálculos se hacen en tu dispositivo. Los valores que ingresas no se nos envían ni se guardan.</p>
-<h2>Estadísticas</h2><p>Si aceptas las cookies, usamos Google Analytics 4 para contar visitas y ver qué calculadoras se usan. Google puede recoger tu dirección IP (acortada), datos del dispositivo y del navegador, y las páginas visitadas. Mira la <a href="https://policies.google.com/privacy?hl=es" rel="noopener">política de privacidad de Google</a>.</p>
+<h2>Estadísticas</h2><p>Usamos Google Analytics 4 para contar visitas y ver qué calculadoras se usan. Google puede recoger tu dirección IP (acortada), datos del dispositivo y del navegador, y las páginas visitadas. Si eliges "Solo necesarias", usas Global Privacy Control o nos visitas desde Europa, solo funciona si aceptas. Mira la <a href="https://policies.google.com/privacy?hl=es" rel="noopener">política de privacidad de Google</a>.</p>
 <h2>Publicidad</h2><p>Mostramos anuncios de Google AdSense. Google y sus socios usan cookies para mostrar anuncios según tus visitas a este y otros sitios. Puedes desactivar los anuncios personalizados en <a href="https://adssettings.google.com" rel="noopener">Configuración de anuncios de Google</a> o en <a href="https://www.aboutads.info" rel="noopener">aboutads.info</a>. Si eliges "Solo necesarias", le pedimos a Google que muestre anuncios no personalizados. Más información sobre <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">cómo usa Google los datos de sitios asociados</a>.</p>
 <h2>Píxel de Meta</h2><p>Si aceptas las cookies, usamos el Píxel de Meta para medir las visitas que llegan desde anuncios de Facebook o Instagram. Mira la <a href="https://www.facebook.com/privacy/policy/" rel="noopener">política de privacidad de Meta</a>.</p>
 <h2>Enlaces de afiliados</h2><p>Algunas páginas tienen enlaces de afiliados. Si compras a través de ellos podemos ganar una comisión. El socio puede usar sus propias cookies cuando haces clic. Como afiliados de Amazon, ganamos con las compras que califican.</p>
@@ -557,14 +557,14 @@ def legal(lang, key):
       en=("Cookie Policy", f"""<p>Cookies are small files a website saves in your browser. This is how {E(c['name'])} uses them.</p>
 <table><tr><th>Cookie / storage</th><th>Who</th><th>Purpose</th><th>When</th></tr>
 <tr><td>hc_consent (local storage)</td><td>Us</td><td>Remembers your cookie choice</td><td>Always</td></tr>
-<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Visit statistics (up to 2 years)</td><td>Only if you accept</td></tr>
+<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Visit statistics (up to 2 years)</td><td>Unless you choose "Necessary only" (in Europe, only if you accept)</td></tr>
 <tr><td>_fbp</td><td>Meta</td><td>Ad measurement (3 months)</td><td>Only if you accept</td></tr>
 <tr><td>__gads, __gpi, IDE and others</td><td>Google AdSense</td><td>Show and measure ads; personalized only if you accept</td><td>When ads are shown</td></tr></table>
 <p>Change your choice: <a href="#" data-reset-cookies>open cookie settings</a>. You can also delete cookies in your browser settings.</p>"""),
       es=("Política de cookies", f"""<p>Las cookies son archivos niños que un sitio guarda en tu navegador. Así las usa {E(c['name'])}.</p>
 <table><tr><th>Cookie / almacenamiento</th><th>Quién</th><th>Para qué</th><th>Cuándo</th></tr>
 <tr><td>hc_consent (almacenamiento local)</td><td>Nosotros</td><td>Recordar tu elección de cookies</td><td>Siempre</td></tr>
-<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Estadísticas de visitas (hasta 2 años)</td><td>Solo si aceptas</td></tr>
+<tr><td>_ga, _ga_*</td><td>Google Analytics</td><td>Estadísticas de visitas (hasta 2 años)</td><td>Salvo que elijas "Solo necesarias" (en Europa, solo si aceptas)</td></tr>
 <tr><td>_fbp</td><td>Meta</td><td>Medición de anuncios (3 meses)</td><td>Solo si aceptas</td></tr>
 <tr><td>__gads, __gpi, IDE y otras</td><td>Google AdSense</td><td>Mostrar y medir anuncios; personalizados solo si aceptas</td><td>Cuando hay anuncios</td></tr></table>
 <p>Cambiar tu elección: <a href="#" data-reset-cookies>abrir configuración de cookies</a>. También puedes borrar las cookies desde tu navegador.</p>"""))

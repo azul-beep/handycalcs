@@ -1,4 +1,4 @@
-"""Pines diarios de Cozy Paws: 2 pines NUEVOS por día de productos que ya están en Etsy.
+"""Pines diarios de Cozy Paws: 5 pines NUEVOS por día de productos que ya están en Etsy.
 
 Por qué: el feed.xml solo sacaba UN pin por producto (el día que aparecía en Etsy). Si no había productos nuevos,
 ese día Pinterest no recibía nada. Pinterest premia cuentas que suben pines nuevos seguido ("fresh pins": imagen nueva)
@@ -19,7 +19,7 @@ import json
 import os
 import re
 
-POR_DIA = 2
+POR_DIA = 5  # 19 dic: de 2 a 5 para traer más gente (Pinterest premia pines nuevos seguido)
 # Fotos con ambiente de cada producto (todas las fotos de Etsy, no solo la portada). Las elige todos los días la
 # memoria de Cozy en crux-report (tools/cozypaws_memoria.py, con la clave de Etsy) y las publica acá:
 FOTOS_URL = 'https://thecruxreport.netlify.app/cozypaws/estadisticas/fotos-pinterest.json'
