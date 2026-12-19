@@ -130,7 +130,13 @@ def pin_maker(DATA):
     return pin
 
 
-def build_seo(page, config, OUT, DATA, today, stamps):
+# cómo nombran los listados de Etsy a cada raza (para mostrar productos de esa raza en su página)
+BREED_WORDS = {'Labrador Retriever': r'labrador', 'French Bulldog': r'french bulldog|frenchie', 'Pembroke Welsh Corgi': r'corgi',
+               'Golden Retriever': r'golden retriever', 'Bernese Mountain Dog': r'bernese', 'Dachshund': r'dachshund|wiener',
+               'Siberian Husky': r'husky', 'German Shepherd': r'german shepherd', 'Poodle (Standard)': r'poodle'}
+
+
+def build_seo(page, config, OUT, DATA, today, stamps, picks=None):
     """Escribe las páginas que ya tocan por el goteo. Devuelve (urls para el sitemap, items para el feed)."""
     urls, items = [], []
     shop = {s['id']: s['url'] for s in stamps}
@@ -193,6 +199,7 @@ def build_seo(page, config, OUT, DATA, today, stamps):
                 f'<table><tr><th>Your {pet}</th><th>Calories a day</th><th>Cups a day</th></tr>{food}</table>'
                 f'<p>Water: about {water} a day. Treats: under 10% of daily calories. {"Puppies" if not cat else "Kittens"} need 2 to 3 times more per pound.</p>'
                 '<p class="note">General information only, not veterinary advice. Ask your vet before changing your pet\'s diet.</p>'
+                + (picks(BREED_WORDS.get(b['en'], re.escape(n.lower())), pet, f'Gifts for {n} lovers', 'breed-' + b['slug']) if picks else '')
                 + shop_box(sid) + app_links
                 + '<h2>Questions</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq) + '</div>'
                 + '<h2>More breeds</h2><div class="pills">' + ''.join(f'<a href="/breeds/{o["slug"]}/">{E(o["en"])}</a>' for o in [o for o in live_b if o is not b][-30:]) + '</div>')
@@ -233,6 +240,7 @@ def build_seo(page, config, OUT, DATA, today, stamps):
                 '<h2>Tips for picking a name</h2><ol class="tips"><li>Short names (one or two syllables) are easier to learn.</li>'
                 '<li>Avoid names that sound like commands, like "Kit" (sit) or "Bo" (no).</li><li>Say it out loud a few times: you will be calling it for years.</li>'
                 '<li>Give it a few days. Changing the name early is fine.</li></ol>'
+                + (picks(None, pet, f'Gifts for new {pet} parents', 'names-' + x['slug']) if picks else '')
                 + shop_box('dog-mom-club' if pet == 'dog' else 'cat-mom-club') + app_links
                 + (f'<h2>More name lists</h2><div class="pills">{others}</div>' if others else ''))
         ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': title, 'numberOfItems': len(x['names']),

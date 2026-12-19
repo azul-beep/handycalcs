@@ -829,7 +829,47 @@ def productos_etsy(etsy, today):
         p['texto'] = (f"An original Cozy Paws design on a {p['kind'].lower()}, made to order by our print partner. "
                       "A cozy gift for people who love their pets like family, and an easy pick for Christmas, birthdays and new pet parents.")
         out.append(p)
+    # dos listados con el mismo nombre corto (ej. dos Golden Retriever Beanie) tenían el mismo <title> en Google:
+    # al título de la página se le suma la primera parte del título de Etsy que los diferencia
+    por_nombre = {}
+    for p in out:
+        por_nombre.setdefault(p['short'], []).append(p)
+    for p in out:
+        p['seo_title'] = p['short']
+        gemelos = [o for o in por_nombre[p['short']] if o is not p]
+        if gemelos:
+            otras = {x for o in gemelos for x in o['tags']}
+            propia = next((x for x in [y.strip() for y in p['titulo'].split(',')[1:]] if x.lower() not in otras), '')
+            if propia:
+                p['seo_title'] = f"{p['short']}, {propia}"[:70]
     return out
+
+
+def picks(prods, words, pet, h2, key, n=4):
+    """Bloque de productos reales para páginas de contenido (razas, nombres, blog): primero los que nombran
+    la raza o el tema, después regalos para perro o gato, sin repetir tipo de producto. Cada tarjeta va a su
+    página, que lleva al listado de Etsy. key cambia el orden del relleno para que no todas muestren lo mismo."""
+    if not prods:
+        return ''
+    nombre = lambda p: p['short'].lower()
+    propios = [p for p in prods if words and re.search(words, nombre(p))]
+    gira = lambda xs: xs[sum(map(ord, key)) % max(len(xs), 1):] + xs[:sum(map(ord, key)) % max(len(xs), 1)]
+    rx = {'dog': r'\b(dog|dogs|puppy|woofmas|good boy)\b', 'cat': r'\b(cat|cats)\b'}.get(pet, r'\b(dog|cat|dogs|cats|puppy)\b')
+    otra_raza = r'labrador|golden|french bulldog|frenchie|corgi|dachshund|beagle|basset|bernese|pug|pyrenees|greyhound|maine coon|ragdoll|husky|poodle|shepherd'
+    especie = gira([p for p in prods if p not in propios and re.search(rx, nombre(p)) and not re.search(otra_raza, nombre(p))])
+    generico = gira([p for p in prods if p not in propios and p not in especie and re.search(r'\bpet\b', nombre(p))])
+    resto = especie + generico
+    sel, tipos, disenos = [], set(), set()
+    for p in propios + resto:
+        diseno = p['short'].lower().rsplit(' ', 1)[0]
+        if (p['kind'] in tipos or diseno in disenos) and p not in propios[:2]:
+            continue
+        sel.append(p); tipos.add(p['kind']); disenos.add(diseno)
+        if len(sel) == n:
+            break
+    if len(sel) < 2:
+        return ''
+    return f'<h2>{E(h2)}</h2>{grid(sel)}<p><a class="btn" href="{CONFIG["shop"]}" data-etsy="picks-{E(key)}">See the whole shop on Etsy</a></p>'
 
 
 def make_images(all_prods, guides_live, tools_live, today=None):
@@ -1029,8 +1069,14 @@ def build(today):
     premio = DRAW_PRIZE(today)
     if premio:
         rack_html += ('' if rack_html else f'<style>{rack.CSS}</style>') + rack.draw(premio, CONFIG['mailerlite_action']) + f'<script>{rack.DRAW_JS}</script>'
+    # Navidad: pasado el último día de envío, arriba van los imprimibles (llegan al instante por mail de Etsy)
+    ultimo = ''
+    imprimibles = [p for p in prods if p['kind'].startswith('Printable')]
+    if CONFIG['christmas_cutoff'] < today <= dt.date(today.year, 12, 25) and len(imprimibles) >= 2:
+        ultimo = ('<h2>Last-minute Christmas gifts: instant download</h2><p class="lead">Too late for shipping? These are printable PDFs. '
+                  'Etsy emails the file right after you buy, so you can print it tonight.</p>' + grid(imprimibles[:4]))
     if prods:
-        shop = f'<h2>New in the shop</h2>{grid(prods[:12])}'
+        shop = ultimo + f'<h2>New in the shop</h2>{grid(prods[:12])}'
     else:
         shop = ''
     if upcoming and len(prods) < 8:
@@ -1088,6 +1134,7 @@ def build(today):
         in_guides = ''.join(f'<a href="/gifts/{g["id"]}/">{E(g["h1"])}</a>' for g, ps in guides_live if p in ps)
         body = (f'<div class="prod"><img src="/img/p/{p["sku"]}.jpg" alt="{E(p["short"])}" width="900" height="900"><div>'
                 f'<div class="kind">{E(p["kind"])}</div><h1>{E(p["short"])}</h1><p class="bigprice">${E(p["precio"])}</p><p>{E(p["texto"])}</p>'
+                + (('<p><b>From the listing:</b> ' + E('; '.join(x.strip() for x in p['titulo'].split(',')[1:] if x.strip())) + '.</p>') if ',' in p['titulo'] else '')
                 + (f'<ul class="perks"><li>Printable PDF with an original Cozy Paws design</li><li>Instant download after purchase on Etsy</li><li>Print at home or at any print shop, as many times as you need</li>'
                    if p['kind'].startswith('Printable') else
                    f'<ul class="perks"><li>{E(p["kind"])} with an original Cozy Paws design</li><li>Printed on demand in the USA</li><li>Ships from our production partner (Printify)</li>'
@@ -1098,7 +1145,9 @@ def build(today):
         ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['short'], 'description': p['texto'], 'image': f'{CONFIG["url"]}/img/p/{p["sku"]}.jpg',
               'brand': {'@type': 'Brand', 'name': 'Cozy Paws'}, 'sku': p['sku'],
               'offers': {'@type': 'Offer', 'price': p['precio'], 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': p['etsy']}}
-        page(f'/p/{p["slug"]}/', f'{p["short"]} | Cozy Paws', p['titulo'][:155], body, today, image=f'/img/pin/{p["sku"]}.jpg', jsonld=ld)
+        partes = [x.strip() for x in p['titulo'].split(',')[1:3] if x.strip()]
+        desc_p = f"{p['short']}, ${p['precio']}. " + ('. '.join(partes) + '. ' if partes else '') + 'Original Cozy Paws design, sold on Etsy.'
+        page(f'/p/{p["slug"]}/', f'{p.get("seo_title", p["short"])} | Cozy Paws', desc_p[:158], body, today, image=f'/img/pin/{p["sku"]}.jpg', jsonld=ld)
         urls.append((f'/p/{p["slug"]}/', p['live']))
 
     # herramientas
@@ -1126,12 +1175,14 @@ def build(today):
     urls += cpapps.build_diary(OUT, CONFIG, all_prods, today)
     # páginas por raza y listas de nombres (goteo 1+1 por día; cada una con pin en el feed): cozypaws/apps/seo_pages.py
     from apps import seo_pages
-    seo_urls, seo_items, nb, nn, tb, tn = seo_pages.build_seo(page, CONFIG, OUT, DATA, today, cpapps.stamp_links(CONFIG, all_prods, today))
+    seo_urls, seo_items, nb, nn, tb, tn = seo_pages.build_seo(page, CONFIG, OUT, DATA, today, cpapps.stamp_links(CONFIG, all_prods, today),
+                                                            picks=lambda *a, **k: picks(prods, *a, **k))
     urls += seo_urls
     print(f'razas {nb}/{tb}, listas de nombres {nn}/{tn}')
     # artículos (goteo 1 por día desde el 16 nov; textos ya escritos en cozypaws/articulos/; cada uno con pin en el feed): cozypaws/apps/articulos.py
     from apps import articulos
-    blog_urls, blog_items, na = articulos.build_blog(page, CONFIG, OUT, DATA, today, seo_pages.pin_maker)
+    blog_urls, blog_items, na = articulos.build_blog(page, CONFIG, OUT, DATA, today, seo_pages.pin_maker,
+                                                       picks=lambda *a, **k: picks(prods, *a, **k))
     urls += blog_urls
     print(f'artículos {na}/{len(articulos.load())}')
     # cada artículo también sale como post e historia en Instagram y Facebook (imágenes acá; publica social.py)
