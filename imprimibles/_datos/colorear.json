@@ -1140,6 +1140,29 @@
    "alt": "Paisaje de montañas con pinos y sol para colorear, número 20",
    "n": 100,
    "fecha": "2026-12-20"
+  },
+  {
+   "cat": "geometricos",
+   "k": 21,
+   "seed": 815670,
+   "tipo": "geo_truchet",
+   "titulo": "Patrón geométrico para colorear: Laberinto de curvas (21)",
+   "slug": "patron-geometrico-021",
+   "alt": "Patrón geométrico de laberinto de curvas para colorear, lámina antiestrés en blanco y negro",
+   "n": 103,
+   "fecha": "2026-12-21"
+  },
+  {
+   "cat": "animales",
+   "k": 31,
+   "seed": 807751,
+   "tipo": "animal",
+   "clave": "rana",
+   "titulo": "Dibujo de rana para colorear (2)",
+   "slug": "rana-para-colorear-2",
+   "alt": "Dibujo de la rana para colorear para niños, con el nombre en letras grandes",
+   "n": 102,
+   "fecha": "2026-12-21"
   }
  ]
 }
