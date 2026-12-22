@@ -1163,6 +1163,40 @@
    "alt": "Dibujo de la rana para colorear para niños, con el nombre en letras grandes",
    "n": 102,
    "fecha": "2026-12-21"
+  },
+  {
+   "cat": "mandalas",
+   "k": 32,
+   "seed": 823589,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 32",
+   "slug": "mandala-para-colorear-032",
+   "alt": "Mandala para colorear número 32, dibujo de líneas en blanco y negro para imprimir",
+   "n": 104,
+   "fecha": "2026-12-22"
+  },
+  {
+   "cat": "paisajes",
+   "k": 21,
+   "seed": 831508,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 21",
+   "slug": "paisaje-montana-021",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 21",
+   "n": 105,
+   "fecha": "2026-12-22"
+  },
+  {
+   "cat": "animales",
+   "k": 32,
+   "seed": 839427,
+   "tipo": "animal",
+   "clave": "perro",
+   "titulo": "Dibujo de perro para colorear (2)",
+   "slug": "perro-para-colorear-2",
+   "alt": "Dibujo de el perro para colorear para niños, con el nombre en letras grandes",
+   "n": 106,
+   "fecha": "2026-12-22"
   }
  ]
 }
