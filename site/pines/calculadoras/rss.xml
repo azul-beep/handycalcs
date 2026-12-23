@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Reto de ahorro de 52 semanas: calculadora y tabla con fechas</title>
+    <link>https://gethandycalcs.pages.dev/es/reto-de-ahorro-52-semanas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Arma tu reto de ahorro de 52 semanas: $1 la primera semana, $52 la última y $1,378 al año. Cambia los montos, pruébalo al revés y saca la tabla con fechas.</description>
+    <guid isPermaLink="false">handycalcs-calc-week52-es-a</guid>
+    <pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de texto de relleno y lorem ipsum en español</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-texto-de-relleno/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Genera texto de relleno en español o lorem ipsum en latín, por párrafos, oraciones o palabras. Cópialo con un clic. Gratis para diseñadores.</description>
+    <guid isPermaLink="false">handycalcs-tool-lorem-es</guid>
+    <pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-lorem-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-lorem-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>52-Week Savings Challenge Calculator and Chart with Dates</title>
     <link>https://gethandycalcs.pages.dev/52-week-savings-challenge/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Plan the 52-week money challenge: $1 the first week, $52 the last, $1,378 in a year. Change the amounts, try the reverse version and get the chart with dates.</description>
@@ -40,24 +58,6 @@
     <pubDate>Mon, 21 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-breaks-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-breaks-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>How Many Days Until New Year? Live Countdown to Midnight</title>
-    <link>https://gethandycalcs.pages.dev/how-many-days-until-new-year/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Live New Year countdown: days, hours, minutes and seconds until midnight on January 1, in your own time zone. Leave it on the TV for the last minute.</description>
-    <guid isPermaLink="false">handycalcs-calc-newyear-en-a</guid>
-    <pubDate>Sun, 20 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-newyear-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-newyear-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Remove Line Breaks From Text (Fix PDF Copy-Paste)</title>
-    <link>https://gethandycalcs.pages.dev/tools/remove-line-breaks/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Remove line breaks and extra spaces from text copied from PDFs, emails or websites. Keep paragraphs or make one line. Free and instant.</description>
-    <guid isPermaLink="false">handycalcs-tool-breaks-en</guid>
-    <pubDate>Sun, 20 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-breaks-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-breaks-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
