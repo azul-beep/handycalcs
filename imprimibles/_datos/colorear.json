@@ -1219,6 +1219,40 @@
    "alt": "Patrón geométrico de estrellas de mosaico para colorear, lámina antiestrés en blanco y negro",
    "n": 107,
    "fecha": "2026-12-23"
+  },
+  {
+   "cat": "animales",
+   "k": 33,
+   "seed": 863184,
+   "tipo": "animal",
+   "clave": "abeja",
+   "titulo": "Dibujo de abeja para colorear (2)",
+   "slug": "abeja-para-colorear-2",
+   "alt": "Dibujo de la abeja para colorear para niños, con el nombre en letras grandes",
+   "n": 109,
+   "fecha": "2026-12-24"
+  },
+  {
+   "cat": "mandalas",
+   "k": 34,
+   "seed": 879022,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 34",
+   "slug": "mandala-para-colorear-034",
+   "alt": "Mandala para colorear número 34, dibujo de líneas en blanco y negro para imprimir",
+   "n": 111,
+   "fecha": "2026-12-24"
+  },
+  {
+   "cat": "paisajes",
+   "k": 22,
+   "seed": 871103,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 22",
+   "slug": "paisaje-montana-022",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 22",
+   "n": 110,
+   "fecha": "2026-12-24"
   }
  ]
 }
