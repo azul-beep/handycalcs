@@ -1253,6 +1253,29 @@
    "alt": "Paisaje de montañas con pinos y sol para colorear, número 22",
    "n": 110,
    "fecha": "2026-12-24"
+  },
+  {
+   "cat": "animales",
+   "k": 34,
+   "seed": 886941,
+   "tipo": "animal",
+   "clave": "ballena",
+   "titulo": "Dibujo de ballena para colorear (2)",
+   "slug": "ballena-para-colorear-2",
+   "alt": "Dibujo de la ballena para colorear para niños, con el nombre en letras grandes",
+   "n": 112,
+   "fecha": "2026-12-25"
+  },
+  {
+   "cat": "geometricos",
+   "k": 23,
+   "seed": 894860,
+   "tipo": "geo_escamas",
+   "titulo": "Patrón geométrico para colorear: Escamas (23)",
+   "slug": "patron-geometrico-023",
+   "alt": "Patrón geométrico de escamas para colorear, lámina antiestrés en blanco y negro",
+   "n": 113,
+   "fecha": "2026-12-25"
   }
  ]
 }
