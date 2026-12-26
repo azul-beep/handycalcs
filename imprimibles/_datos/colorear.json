@@ -1276,6 +1276,40 @@
    "alt": "Patrón geométrico de escamas para colorear, lámina antiestrés en blanco y negro",
    "n": 113,
    "fecha": "2026-12-25"
+  },
+  {
+   "cat": "animales",
+   "k": 35,
+   "seed": 918617,
+   "tipo": "animal",
+   "clave": "cerdo",
+   "titulo": "Dibujo de cerdo para colorear (2)",
+   "slug": "cerdo-para-colorear-2",
+   "alt": "Dibujo de el cerdo para colorear para niños, con el nombre en letras grandes",
+   "n": 116,
+   "fecha": "2026-12-26"
+  },
+  {
+   "cat": "mandalas",
+   "k": 35,
+   "seed": 902779,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 35",
+   "slug": "mandala-para-colorear-035",
+   "alt": "Mandala para colorear número 35, dibujo de líneas en blanco y negro para imprimir",
+   "n": 114,
+   "fecha": "2026-12-26"
+  },
+  {
+   "cat": "paisajes",
+   "k": 23,
+   "seed": 910698,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 23",
+   "slug": "paisaje-montana-023",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 23",
+   "n": 115,
+   "fecha": "2026-12-26"
   }
  ]
 }
