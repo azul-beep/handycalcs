@@ -1332,6 +1332,40 @@
    "alt": "Patrón geométrico de ondas para colorear, lámina antiestrés en blanco y negro",
    "n": 117,
    "fecha": "2026-12-27"
+  },
+  {
+   "cat": "mandalas",
+   "k": 37,
+   "seed": 958212,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 37",
+   "slug": "mandala-para-colorear-037",
+   "alt": "Mandala para colorear número 37, dibujo de líneas en blanco y negro para imprimir",
+   "n": 121,
+   "fecha": "2026-12-28"
+  },
+  {
+   "cat": "paisajes",
+   "k": 24,
+   "seed": 950293,
+   "tipo": "paisaje",
+   "titulo": "Paisaje de montaña para colorear n.º 24",
+   "slug": "paisaje-montana-024",
+   "alt": "Paisaje de montañas con pinos y sol para colorear, número 24",
+   "n": 120,
+   "fecha": "2026-12-28"
+  },
+  {
+   "cat": "animales",
+   "k": 36,
+   "seed": 942374,
+   "tipo": "animal",
+   "clave": "pajaro",
+   "titulo": "Dibujo de pájaro para colorear (2)",
+   "slug": "pajaro-para-colorear-2",
+   "alt": "Dibujo de el pájaro para colorear para niños, con el nombre en letras grandes",
+   "n": 119,
+   "fecha": "2026-12-28"
   }
  ]
 }
