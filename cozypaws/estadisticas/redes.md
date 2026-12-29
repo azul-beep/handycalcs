@@ -1,4 +1,4 @@
-# Cozy Paws en redes (28 Dec 2026, 16:40 hora de Utah)
+# Cozy Paws en redes (29 Dec 2026, 14:04 hora de Utah)
 
 Lo arma solo GitHub Actions todos los días (cozypaws/estadisticas.py). "Ayer" = últimas 24 horas. "-" = sin dato.
 
