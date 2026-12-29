@@ -1366,6 +1366,29 @@
    "alt": "Dibujo de el pájaro para colorear para niños, con el nombre en letras grandes",
    "n": 119,
    "fecha": "2026-12-28"
+  },
+  {
+   "cat": "animales",
+   "k": 37,
+   "seed": 966131,
+   "tipo": "animal",
+   "clave": "mariquita",
+   "titulo": "Dibujo de mariquita para colorear (2)",
+   "slug": "mariquita-para-colorear-2",
+   "alt": "Dibujo de la mariquita para colorear para niños, con el nombre en letras grandes",
+   "n": 122,
+   "fecha": "2026-12-29"
+  },
+  {
+   "cat": "geometricos",
+   "k": 25,
+   "seed": 974050,
+   "tipo": "geo_hexagonos",
+   "titulo": "Patrón geométrico para colorear: Hexágonos (25)",
+   "slug": "patron-geometrico-025",
+   "alt": "Patrón geométrico de hexágonos para colorear, lámina antiestrés en blanco y negro",
+   "n": 123,
+   "fecha": "2026-12-29"
   }
  ]
 }

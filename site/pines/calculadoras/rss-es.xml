@@ -6,6 +6,24 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Conversor de temperatura del horno: Fahrenheit a Celsius</title>
+    <link>https://gethandycalcs.pages.dev/es/conversor-temperatura-horno/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Pasa temperaturas de horno de Fahrenheit a Celsius y al revés, con equivalencias para horno con ventilador y gas mark.</description>
+    <guid isPermaLink="false">handycalcs-calc-oven-es-a</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de paletas de colores con códigos HEX (gratis)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-paletas-de-colores/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Crea paletas de colores con un toque: análogos, complementarios, tríada, monocromática o pastel. Fija los colores que te gustan y copia HEX, RGB, HSL o CSS. Gratis.</description>
+    <guid isPermaLink="false">handycalcs-tool-palette-es</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>¿Cuánto se ahorra con el reto de 52 semanas? | Reto de ahorro de 52 semanas</title>
     <link>https://gethandycalcs.pages.dev/es/reto-de-ahorro-52-semanas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
     <description>¿Cuánto se ahorra con el reto de 52 semanas? $1,378 con la versión clásica: $1 la semana 1, $2 la semana 2, hasta $52 la semana 52. Calculadora gratis, sin registro.</description>
@@ -40,24 +58,6 @@
     <pubDate>Fri, 25 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-units-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-units-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Reto de ahorro de 52 semanas: calculadora y tabla con fechas</title>
-    <link>https://gethandycalcs.pages.dev/es/reto-de-ahorro-52-semanas/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Arma tu reto de ahorro de 52 semanas: $1 la primera semana, $52 la última y $1,378 al año. Cambia los montos, pruébalo al revés y saca la tabla con fechas.</description>
-    <guid isPermaLink="false">handycalcs-calc-week52-es-a</guid>
-    <pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-es-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-es-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Generador de texto de relleno y lorem ipsum en español</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-texto-de-relleno/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Genera texto de relleno en español o lorem ipsum en latín, por párrafos, oraciones o palabras. Cópialo con un clic. Gratis para diseñadores.</description>
-    <guid isPermaLink="false">handycalcs-tool-lorem-es</guid>
-    <pubDate>Wed, 23 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-lorem-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-lorem-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

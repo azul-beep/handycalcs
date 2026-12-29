@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Conversor de temperatura del horno: Fahrenheit a Celsius</title>
+    <link>https://gethandycalcs.pages.dev/es/conversor-temperatura-horno/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Pasa temperaturas de horno de Fahrenheit a Celsius y al revés, con equivalencias para horno con ventilador y gas mark.</description>
+    <guid isPermaLink="false">handycalcs-calc-oven-es-a</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de paletas de colores con códigos HEX (gratis)</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-paletas-de-colores/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Crea paletas de colores con un toque: análogos, complementarios, tríada, monocromática o pastel. Fija los colores que te gustan y copia HEX, RGB, HSL o CSS. Gratis.</description>
+    <guid isPermaLink="false">handycalcs-tool-palette-es</guid>
+    <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Oven Temperature Converter: Fahrenheit to Celsius</title>
     <link>https://gethandycalcs.pages.dev/oven-temperature-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Convert oven temperatures between Fahrenheit and Celsius, with fan oven and gas mark equivalents. 350°F, 375°F, 400°F and more.</description>
@@ -40,24 +58,6 @@
     <pubDate>Sun, 27 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>How much do you save with the 52-week challenge? | 52-Week Savings Challenge Calculator</title>
-    <link>https://gethandycalcs.pages.dev/52-week-savings-challenge/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
-    <description>How much do you save with the 52-week challenge? $1,378 with the classic version: $1 in week 1, $2 in week 2, up to $52 in week 52. Free calculator, no sign-up.</description>
-    <guid isPermaLink="false">handycalcs-calc-week52-en-b</guid>
-    <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-en-b.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-week52-en-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Time Zone Converter: What Time Is It There? (Free)</title>
-    <link>https://gethandycalcs.pages.dev/tools/time-zone-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Convert a time between time zones and cities: Mountain, Pacific, Eastern, Mexico, Colombia, Argentina, Spain, London, Tokyo and more. Daylight saving included.</description>
-    <guid isPermaLink="false">handycalcs-tool-tz-en</guid>
-    <pubDate>Sat, 26 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
