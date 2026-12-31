@@ -6,6 +6,24 @@
   <description>Free calculators in English and Spanish.</description>
   <language>en</language>
   <item>
+    <title>Calculadora de sueldo por hora a anual y mensual</title>
+    <link>https://gethandycalcs.pages.dev/es/sueldo-por-hora-a-anual/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Pasa tu pago por hora a sueldo anual, mensual, quincenal y semanal. Mira cuánto son $15, $20 o $25 la hora por año, antes de impuestos.</description>
+    <guid isPermaLink="false">handycalcs-calc-hourly-es-a</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-hourly-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-hourly-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de nombres: para perros, gatos, bebés y negocios</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-nombres/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Encuentra el nombre ideal: nombres lindos para perros y gatos, nombres de bebé populares en español e inglés e ideas de nombres para negocios. Filtra por letra y guarda favoritos.</description>
+    <guid isPermaLink="false">handycalcs-tool-names-es</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-names-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-names-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Hourly to Salary Calculator: What Is My Hourly Wage per Year?</title>
     <link>https://gethandycalcs.pages.dev/hourly-to-salary-calculator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Convert an hourly wage to yearly, monthly, biweekly and weekly pay. See what $15, $20 or $25 an hour is per year before taxes.</description>
@@ -40,24 +58,6 @@
     <pubDate>Tue, 29 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Oven Temperature Converter: Fahrenheit to Celsius</title>
-    <link>https://gethandycalcs.pages.dev/oven-temperature-converter/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
-    <description>Convert oven temperatures between Fahrenheit and Celsius, with fan oven and gas mark equivalents. 350°F, 375°F, 400°F and more.</description>
-    <guid isPermaLink="false">handycalcs-calc-oven-en-a</guid>
-    <pubDate>Mon, 28 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-en-a.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-oven-en-a.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Color Palette Generator: Beautiful Color Schemes With HEX Codes</title>
-    <link>https://gethandycalcs.pages.dev/tools/color-palette-generator/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Generate color palettes in one tap: analogous, complementary, triadic, monochrome or pastel. Lock the colors you like, copy HEX, RGB, HSL or CSS. Free.</description>
-    <guid isPermaLink="false">handycalcs-tool-palette-en</guid>
-    <pubDate>Mon, 28 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-en.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-palette-en.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>

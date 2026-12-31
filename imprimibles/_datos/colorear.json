@@ -1423,6 +1423,28 @@
    "alt": "Dibujo de el ratón para colorear para niños, con el nombre en letras grandes",
    "n": 126,
    "fecha": "2026-12-30"
+  },
+  {
+   "cat": "mandalas",
+   "k": 39,
+   "seed": 1013645,
+   "tipo": "mandala",
+   "titulo": "Mandala para colorear n.º 39",
+   "slug": "mandala-para-colorear-039",
+   "alt": "Mandala para colorear número 39, dibujo de líneas en blanco y negro para imprimir",
+   "n": 128,
+   "fecha": "2026-12-31"
+  },
+  {
+   "cat": "geometricos",
+   "k": 26,
+   "seed": 1005726,
+   "tipo": "geo_flor_de_vida",
+   "titulo": "Patrón geométrico para colorear: Flor de la vida (26)",
+   "slug": "patron-geometrico-026",
+   "alt": "Patrón geométrico de flor de la vida para colorear, lámina antiestrés en blanco y negro",
+   "n": 127,
+   "fecha": "2026-12-31"
   }
  ]
 }

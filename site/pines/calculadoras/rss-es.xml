@@ -6,6 +6,24 @@
   <description>Calculadoras y herramientas gratis para propinas, sueldos, presupuestos, préstamos, códigos QR, imágenes y texto.</description>
   <language>es</language>
   <item>
+    <title>Calculadora de sueldo por hora a anual y mensual</title>
+    <link>https://gethandycalcs.pages.dev/es/sueldo-por-hora-a-anual/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
+    <description>Pasa tu pago por hora a sueldo anual, mensual, quincenal y semanal. Mira cuánto son $15, $20 o $25 la hora por año, antes de impuestos.</description>
+    <guid isPermaLink="false">handycalcs-calc-hourly-es-a</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-hourly-es-a.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-hourly-es-a.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Generador de nombres: para perros, gatos, bebés y negocios</title>
+    <link>https://gethandycalcs.pages.dev/es/herramientas/generador-de-nombres/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
+    <description>Encuentra el nombre ideal: nombres lindos para perros y gatos, nombres de bebé populares en español e inglés e ideas de nombres para negocios. Filtra por letra y guarda favoritos.</description>
+    <guid isPermaLink="false">handycalcs-tool-names-es</guid>
+    <pubDate>Thu, 31 Dec 2026 15:00:00 +0000</pubDate>
+    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-names-es.jpg" type="image/jpeg" length="0"/>
+    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-names-es.jpg" medium="image" type="image/jpeg"/>
+  </item>
+  <item>
     <title>Conversor de temperatura del horno: Fahrenheit a Celsius</title>
     <link>https://gethandycalcs.pages.dev/es/conversor-temperatura-horno/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-a</link>
     <description>Pasa temperaturas de horno de Fahrenheit a Celsius y al revés, con equivalencias para horno con ventilador y gas mark.</description>
@@ -40,24 +58,6 @@
     <pubDate>Sun, 27 Dec 2026 15:00:00 +0000</pubDate>
     <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-es.jpg" type="image/jpeg" length="0"/>
     <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-tz-es.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>¿Cuántos días faltan para Año Nuevo? | ¿Cuántos días faltan para Año Nuevo?</title>
-    <link>https://gethandycalcs.pages.dev/es/cuantos-dias-faltan-para-ano-nuevo/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-calc-b</link>
-    <description>¿Cuántos días faltan para Año Nuevo? El número de arriba es la respuesta de hoy, contada en tu dispositivo y en tu zona horaria. Cambia a la medianoche. Calculadora gratis, sin registro.</description>
-    <guid isPermaLink="false">handycalcs-calc-newyear-es-b</guid>
-    <pubDate>Fri, 25 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-newyear-es-b.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/calc-newyear-es-b.jpg" medium="image" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>Convertidor de unidades: longitud, peso, volumen, temperatura y más</title>
-    <link>https://gethandycalcs.pages.dev/es/herramientas/convertidor-de-unidades/?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=pin-tool</link>
-    <description>Convierte pies a metros, libras a kilos, tazas a mL, °F a °C, acres, millas por hora y tamaños de archivo. Resultado al instante en todas las unidades. Gratis.</description>
-    <guid isPermaLink="false">handycalcs-tool-units-es</guid>
-    <pubDate>Fri, 25 Dec 2026 15:00:00 +0000</pubDate>
-    <enclosure url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-units-es.jpg" type="image/jpeg" length="0"/>
-    <media:content url="https://gethandycalcs.pages.dev/pines/calculadoras/img/tool-units-es.jpg" medium="image" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
