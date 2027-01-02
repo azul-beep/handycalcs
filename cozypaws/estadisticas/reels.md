@@ -1,4 +1,4 @@
-# Reels de Cozy Paws: qué funciona (01 Jan 2027)
+# Reels de Cozy Paws: qué funciona (02 Jan 2027)
 
 Lo arma GitHub solo todos los días (cozypaws/reels.py). Leer ANTES de escribir el próximo guion.
 
